@@ -21,7 +21,7 @@
   box-shadow:0 12px 26px rgba(10,0,2,.55),0 0 0 1px rgba(223,193,186,.7)}
 .bw-card::before{content:"";position:absolute;left:-36px;top:-36px;width:356px;height:416px;background:url(lace-frame.webp) 0 0/356px 416px no-repeat;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(10,0,2,.45))}
 .bw-body{padding:50px 22px 0}
-.bw-title{display:block;width:176px;height:auto;margin:0 auto 12px}
+.bw-title{display:block;margin:0 0 8px;font-size:38px;font-weight:600;line-height:1.5;color:#591114;text-align:center}
 .bw-kick{margin:0 0 8px;font-size:13px;font-weight:500;line-height:1.8;color:#8a4a4c}
 .bw-desc{margin:0;font-size:14.2px;font-weight:400;line-height:1.95}
 .bw-env-front{position:absolute;left:0;bottom:0;width:372px;height:196.3px;z-index:3;pointer-events:none}

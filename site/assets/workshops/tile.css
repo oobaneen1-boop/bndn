@@ -1,0 +1,23 @@
+/* بندن · غلاف ورش الفن داخل شبكة البرامج، وتعديل شبكة .soon حتى تتوازن */
+.soon{grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){.soon{grid-template-columns:1fr 1fr;align-items:stretch}.soon>.c{display:flex;flex-direction:column;justify-content:center}.soon>.c .ph{flex:1;min-height:90px}}
+.bwc{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#f8ede5;overflow:hidden;
+  border-radius:24px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(89,17,20,.16);-webkit-tap-highlight-color:transparent;
+  background:#591114 url(tex.webp);background-size:336px 954px;transition:transform .15s}
+.bwc:active{transform:translateY(1px)}
+.bwc::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 40% at 50% 38%,rgba(243,190,140,.14),rgba(0,0,0,0) 70%),radial-gradient(130% 80% at 50% 50%,rgba(0,0,0,0) 55%,rgba(25,2,5,.45) 100%)}
+.bwc>*{position:relative}
+.bwc-lace{align-self:stretch;height:28px;background:url(lace-top.webp) repeat-x 50% 0/300px 28.6px;flex:none}
+.bwc-lace.bwc-lb{transform:scaleY(-1);margin-top:22px}
+.bwc-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
+.bwc-logo{display:block;height:30px;width:auto;opacity:.92}
+.bwc-tag{display:inline-block;font-size:12px;line-height:1.7;padding:2px 12px;border-radius:999px;background:#dfc1ba;color:#591114;font-weight:500}
+.bwc-arch{display:block;position:relative;z-index:1;width:156px;height:189px;margin:42px 0 0;border-radius:78px 78px 9px 9px;
+  background:#f6e9dc url(paper.jpg);background-size:204px auto;box-shadow:0 10px 20px rgba(10,0,2,.5),0 0 0 1px rgba(223,193,186,.7)}
+.bwc-arch::before{content:"";position:absolute;left:-19.8px;top:-19.8px;width:196px;height:229px;background:url(lace-frame.webp) 0 0/196px 229px no-repeat;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(10,0,2,.45))}
+.bwc-in{display:block;padding:30px 14px 0;text-align:center;color:#591114}
+.bwc .bwc-title{display:block;font-size:25px;font-weight:600;line-height:1.5;color:#591114;margin:0 0 6px}
+.bwc .bwc-kick{display:block;font-size:11px;line-height:1.8;text-wrap:balance;font-weight:500;color:#8a4a4c}
+.bwc-kick b{display:block;font-weight:inherit;white-space:nowrap}
+.bwc-kick i{display:none}
+.bwc .bwc-btn{width:calc(100% - 44px);margin:40px 22px 24px;font-size:16.5px;color:#591114}
