@@ -50,3 +50,31 @@
   background:radial-gradient(circle at 30% 30%,#fff 0 25%,rgba(255,236,226,.75) 60%,rgba(255,226,214,.4));box-shadow:0 0 6px rgba(255,226,210,.7)}
 @media (prefers-reduced-motion:reduce){.bw-bub{will-change:auto}.bw-bub.bw-shimmer{animation:none}}
 @media (max-width:400px){.bw-stack{width:calc(100% - 18px)}}
+
+/* ===== نموذج «تريدين نبلغج بموعد الورشة الجاية؟» (صفحة /workshops/) ===== */
+.bw-opt{position:relative;width:372px;max-width:calc(100% - 36px);margin:6px auto 34px;padding:0 22px 26px;overflow:hidden;text-align:center;border-radius:26px;
+  background:linear-gradient(rgba(255,236,226,.13),rgba(255,226,214,.07)),rgba(40,4,8,.35);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1.2px solid rgba(255,240,232,.5);
+  box-shadow:0 16px 32px rgba(20,0,4,.45),inset 0 0 26px rgba(255,200,190,.14),inset 0 0 2px rgba(255,255,255,.8)}
+.bw-opt-lace{height:28px;margin:0 -22px 18px;background:url(lace-top.webp) repeat-x 50% 0/300px 28.6px}
+.bw .bw-opt h2{font-size:23px;line-height:1.6;margin:0 0 6px;text-wrap:balance}
+.bw-opt-sub{margin:0 0 18px;font-size:14.2px;line-height:1.9;color:#f3d6cc}
+.bw-opt-f{display:block;text-align:start;margin:0 0 12px}
+.bw-opt-f span{display:block;margin:0 4px 4px;font-size:13.5px;color:#dfc1ba;font-weight:500}
+.bw-opt-f input{display:block;width:100%;height:52px;padding:0 16px;border-radius:16px;border:1.5px solid transparent;background:#f8ede5;color:#591114;
+  font-family:inherit;font-size:16px;font-weight:400;text-align:right;-webkit-appearance:none;appearance:none;box-shadow:inset 0 2px 6px rgba(89,17,20,.12)}
+.bw-opt-f input::placeholder{color:#591114;opacity:.38;text-align:right}
+.bw-opt-f input:focus{outline:none;border-color:#dfc1ba;box-shadow:0 0 0 3px rgba(223,193,186,.45)}
+.bw-opt-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bw-opt-msg{min-height:1.9em;margin:2px 0 6px;font-size:14px;line-height:1.9;color:#f3d6cc}
+.bw-opt-msg.bad{color:#ffd9cf;font-weight:500}
+.bw-opt-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:999px;background:#f8ede5;color:#591114;font-family:inherit;font-size:16.5px;font-weight:600;
+  box-shadow:0 8px 22px rgba(20,0,5,.3);cursor:pointer;transition:transform .15s}
+.bw-opt-btn:active{transform:translateY(1px)}
+.bw-opt-btn:disabled{opacity:.7;cursor:default}
+.bw-opt-note{margin:12px 0 0;font-size:12.5px;line-height:1.8;color:#dfc1ba}
+.bw-opt-done{padding:18px 4px 6px}
+.bw-opt-done b{display:block;font-size:20px;font-weight:600;color:#f8ede5;margin-bottom:4px}
+.bw-opt-done span{font-size:14.5px;color:#f3d6cc}
+.bw-opt.is-done .bw-opt-sub,.bw-opt.is-done .bw-opt-f,.bw-opt.is-done .bw-opt-msg,.bw-opt.is-done .bw-opt-btn,.bw-opt.is-done .bw-opt-note{display:none}
+.bw-opt.is-done h2{display:none}.bw-opt.is-done .bw-opt-done{padding:10px 4px 6px}
