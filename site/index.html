@@ -229,6 +229,242 @@ footer .logo{height:40px;color:var(--red)}
   .acc .sh{text-align:right}
   .end h2{font-size:34px}
 }
+
+
+/* ===== About Baneen card ===== */
+@font-face{font-family:Sultani;src:url(assets/Sultani-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+.about-baneen{padding:72px 0 32px;position:relative}
+.about-baneen .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.about-card{
+  position:relative;
+  overflow:visible;
+  display:grid;
+  grid-template-columns:1fr 148px;
+  grid-template-areas:
+    "text photo"
+    "stats stats";
+  gap:14px 16px;
+  align-items:start;
+  padding:0 16px 16px;
+  border-radius:28px;
+  background:#fffaf7;
+  border:1px solid rgba(89,17,20,.16);
+  box-shadow:0 18px 50px rgba(89,17,20,.10);
+  color:#591114;
+}
+.about-photo{grid-area:photo;align-self:end;position:relative;margin-top:-56px;z-index:2;width:100%}
+.about-text{grid-area:text;min-width:0;padding-top:18px}
+.about-stats{grid-area:stats;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+
+.about-spoiler{
+  display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;
+  position:relative;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;
+  border-radius:0;
+}
+.about-spoiler:focus{outline:none}
+.about-spoiler:focus-visible{outline:2px solid #591114;outline-offset:4px;border-radius:8px}
+.about-spoiler-img{
+  width:100%;height:auto;display:block;
+  filter:blur(26px) brightness(1.06) saturate(1.05);
+  transform:scale(1.12);
+  transform-origin:center 40%;
+  transition:filter .7s ease, transform .7s ease;
+  user-select:none;-webkit-user-drag:none;pointer-events:none;
+  will-change:filter,transform;
+}
+.about-spoiler.is-revealed .about-spoiler-img{
+  filter:none;
+  transform:none;
+  filter:drop-shadow(0 14px 24px rgba(89,17,20,.18));
+}
+.about-spoiler-veil{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  -webkit-mask:url(assets/baneen-cutout.png) center / contain no-repeat;
+  mask:url(assets/baneen-cutout.png) center / contain no-repeat;
+  opacity:1;transition:opacity .55s ease;
+}
+.about-spoiler-veil::before{
+  content:"";position:absolute;inset:-50%;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);
+  animation:about-shimmer 2.6s ease-in-out infinite;
+}
+.about-spoiler-veil::after{
+  content:"";position:absolute;width:3px;height:3px;border-radius:50%;left:42%;top:28%;
+  background:rgba(255,255,255,.95);
+  box-shadow:
+    18px 30px 0 0.5px rgba(255,255,255,.85),
+    -16px 46px 0 0 rgba(255,255,255,.7),
+    22px 70px 0 1px rgba(255,255,255,.9),
+    -10px 88px 0 0 rgba(255,255,255,.6),
+    8px 110px 0 .5px rgba(255,255,255,.8),
+    28px 14px 0 0 rgba(255,255,255,.65),
+    -20px 8px 0 0 rgba(255,255,255,.75),
+    4px 54px 0 0 rgba(255,255,255,.55),
+    30px 96px 0 0 rgba(255,255,255,.7),
+    -8px 24px 0 .5px rgba(255,255,255,.8);
+  animation:about-sparkle 3.2s ease-in-out infinite;
+}
+.about-spoiler-hint{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:2;pointer-events:none;
+  display:grid;place-items:center;
+  width:52px;height:52px;
+  color:rgba(248,237,229,.7);
+  filter:drop-shadow(0 2px 10px rgba(89,17,20,.18));
+  animation:about-tap-pulse 2.4s ease-in-out infinite;
+}
+.about-spoiler-hint::before,
+.about-spoiler-hint::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid rgba(248,237,229,.38);
+  pointer-events:none;
+}
+.about-spoiler-hint::before{animation:about-tap-ring 2.4s ease-out infinite}
+.about-spoiler-hint::after{inset:-7px;border-color:rgba(248,237,229,.22);animation:about-tap-ring 2.4s ease-out .55s infinite}
+.about-tap-icon{width:28px;height:28px;display:block;position:relative;z-index:1;opacity:.9}
+@keyframes about-tap-pulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.72}
+  50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}
+}
+@keyframes about-tap-ring{
+  0%{transform:scale(.85);opacity:.7}
+  100%{transform:scale(1.45);opacity:0}
+}
+.about-spoiler.is-revealed .about-spoiler-veil,
+.about-spoiler.is-revealed .about-spoiler-hint{opacity:0;pointer-events:none}
+.about-spoiler.is-revealed{cursor:default}
+
+@keyframes about-shimmer{
+  0%{transform:translateX(35%) rotate(8deg)}
+  100%{transform:translateX(-35%) rotate(8deg)}
+}
+@keyframes about-sparkle{
+  0%,100%{opacity:.55;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-spoiler-img{transition-duration:.2s}
+  .about-spoiler-veil::before,.about-spoiler-veil::after,.about-spoiler-hint,.about-spoiler-hint::before,.about-spoiler-hint::after{animation:none}
+}
+
+.about-title{
+  margin:0 0 4px;
+  font-family:Sultani,"خط سلطاني عريض",serif;
+  font-weight:700;
+  font-size:40px;
+  line-height:1.4;
+  color:#591114;
+  letter-spacing:0;
+}
+.about-role{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0 0 10px;
+  font-weight:500;
+  font-size:13.5px;
+  color:#8a4a4c;
+  line-height:1;
+}
+.about-role .wordmark{
+  display:inline-block;
+  height:22px;
+  width:auto;
+  aspect-ratio:1027/502;
+  background:#591114;
+  -webkit-mask:url(assets/logo.svg) center/contain no-repeat;
+  mask:url(assets/logo.svg) center/contain no-repeat;
+  flex:0 0 auto;
+  translate:0 1px;
+}
+.about-tagline{
+  margin:0 0 14px;
+  font-weight:400;
+  font-size:14.5px;
+  line-height:1.75;
+  color:#591114;
+  max-width:28em;
+}
+.about-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:6px 20px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:500;
+  font-size:15px;
+  background:#591114;
+  color:#f8ede5;
+  box-shadow:0 6px 16px rgba(89,17,20,.25);
+  border:1px solid transparent;
+  margin-bottom:2px;
+}
+.about-cta:active{transform:translateY(1px)}
+.about-cta .arr{font-size:1.05em;line-height:1;translate:0 1px}
+
+.about-stat{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  text-align:center;
+  padding:9px 3px 8px;
+  border-radius:16px;
+  background:rgba(248,237,229,.9);
+  border:1px solid rgba(89,17,20,.12);
+  min-height:86px;
+}
+.about-stat svg{width:18px;height:18px;color:#591114;margin-bottom:1px;flex:none}
+.about-stat .num{
+  font-weight:600;
+  font-size:16.5px;
+  line-height:1.2;
+  color:#591114;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+.about-stat .num .star{width:13px;height:13px;margin-left:2px;translate:0 1px;display:inline;vertical-align:-1px}
+.about-stat .lbl{
+  font-weight:400;
+  font-size:10.5px;
+  line-height:1.35;
+  color:#8a4a4c;
+}
+
+@media(min-width:700px){
+  .about-baneen{padding:96px 0 48px}
+  .about-card{
+    grid-template-columns:1fr 340px;
+    grid-template-areas:
+      "text photo"
+      "stats photo";
+    gap:16px 44px;
+    padding:0 40px 28px 28px;
+    border-radius:36px;
+    align-items:start;
+  }
+  .about-photo{margin-top:-96px;margin-bottom:-20px}
+  .about-text{padding-top:36px}
+  .about-title{font-size:68px;line-height:1.35;margin-bottom:6px}
+  .about-role{font-size:16px;margin-bottom:14px;gap:9px}
+  .about-role .wordmark{height:28px}
+  .about-tagline{font-size:18px;line-height:1.85;margin-bottom:20px}
+  .about-cta{min-height:50px;padding:10px 26px;font-size:16.5px}
+  .about-stats{gap:12px;align-self:start;margin-top:6px}
+  .about-stat{min-height:102px;padding:14px 8px 12px;border-radius:20px;gap:3px}
+  .about-stat svg{width:24px;height:24px}
+  .about-stat .num{font-size:24px}
+  .about-stat .num .star{width:16px;height:16px}
+  .about-stat .lbl{font-size:13px}
+  .about-spoiler-img{filter:blur(36px) brightness(1.06) saturate(1.05);transform:scale(1.1)}
+  .about-spoiler.is-revealed .about-spoiler-img{filter:drop-shadow(0 14px 24px rgba(89,17,20,.18));transform:none}
+  .about-spoiler-hint{width:64px;height:64px}
+  .about-tap-icon{width:34px;height:34px}
+}
 </style>
 <link rel="stylesheet" href="assets/bndn-countdown.css">
 <link rel="stylesheet" href="bd-lang/bd-lang.css">
@@ -294,6 +530,47 @@ footer .logo{height:40px;color:var(--red)}
     <a class="chip" href="https://instagram.com/thebndn" target="_blank" rel="noopener"><i></i>إنستغرام</a>
   </div>
 </div></div>
+
+<section class="about-baneen" id="about" aria-label="عن بنين">
+  <div class="wrap">
+    <article class="about-card">
+      <div class="about-photo">
+        <button type="button" class="about-spoiler" aria-expanded="false" aria-controls="about-photo-img" aria-label="دوسي حتى تشوفين الصورة">
+          <img id="about-photo-img" class="about-spoiler-img" src="assets/baneen-cutout.png" alt="بنين" width="987" height="1095">
+          <span class="about-spoiler-veil" aria-hidden="true"></span>
+          <span class="about-spoiler-hint" aria-hidden="true">
+            <svg class="about-tap-icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+              <path d="M30.4 8.6c-1.2 0-2.2.8-2.5 1.9-.3-1.4-1.5-2.4-3-2.4-1.2 0-2.3.8-2.7 1.9-.3-1.3-1.5-2.3-2.9-2.3-1.7 0-3 1.4-3 3.1v14.2l-3.1-2.2c-1.4-1-3.3-.8-4.4.5-1.1 1.3-.9 3.2.5 4.3l11.8 9c1.2.9 2.7 1.4 4.2 1.4h4.2c3.3 0 6-2.6 6.2-5.8l.7-11.3c.1-2-.8-3.8-2.5-4.6-.5-.3-1-.4-1.5-.4-.4 0-.8.1-1.2.2V11.8c0-1.8-1.4-3.2-3.2-3.2Z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="about-text">
+        <h2 class="about-title">بـنـيـن</h2>
+        <p class="about-role">مؤسسة <span class="wordmark" role="img" aria-label="بندن"></span></p>
+        <p class="about-tagline">أساعدج تعيشين حياة بجودة أفضل، وبشكل مرن ومرح وسهل.</p>
+        <a class="about-cta" href="#programs">البرامج <span class="arr" aria-hidden="true">←</span></a>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 20 8l-8 4.4L4 8l8-4.4Z"/><path d="M20 12.2 12 16.6 4 12.2"/><path d="M20 16.2 12 20.6 4 16.2"/></svg>
+          <span class="num">+20</span>
+          <span class="lbl">ورش وبرامج</span>
+        </div>
+        <div class="about-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="2.4"/><circle cx="16" cy="9.2" r="2.1"/><path d="M3.8 18.5c.4-3 2.4-4.6 5.2-4.6s4.8 1.6 5.2 4.6"/><path d="M13.6 13.9c1.7-.4 3.5.3 4.6 2.6"/></svg>
+          <span class="num">+100</span>
+          <span class="lbl">متدربة</span>
+        </div>
+        <div class="about-stat">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 14.6 9l6.1.6-4.6 4.1 1.4 6-5.5-3.2-5.5 3.2 1.4-6L3.3 9.6 9.4 9 12 3.4Z"/></svg>
+          <span class="num">4.5</span>
+          <span class="lbl">تقييم المشتركات</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
 <!-- PROGRAMS -->
 <section class="s" id="programs">
@@ -512,5 +789,20 @@ ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('f
 <script src="assets/bndn-countdown.js"></script>
 <script src="bd-lang/bd-lang.js" defer></script>
 <script data-goatcounter="https://thebndn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){
+  document.querySelectorAll('.about-spoiler').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.classList.contains('is-revealed')) return;
+      btn.classList.add('is-revealed');
+      btn.setAttribute('aria-expanded', 'true');
+      var hint = btn.querySelector('.about-spoiler-hint');
+      if (hint) hint.setAttribute('aria-hidden', 'true');
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
