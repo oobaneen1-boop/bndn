@@ -1,5 +1,7 @@
-/* مدة الانتظار بعد لمسة (نقرة) على الفقاعة قبل ما تنفجر. غيّريها من هنا فقط. */
+/* مدة الانتظار بعد الضغط على الفقاعة قبل ما تنفجر. غيّريها من هنا فقط. */
 var POP_DELAY_MS = 60000;
+/* مسافة الحركة اللي بعدها تُعتبر سحب (مو ضغطة). أكبر من اهتزاز لمسة الموبايل. */
+var TAP_SLOP_PX = 24;
 
 /* فقاعات الشهادات: تطفو بهدوء، تنسحب باللمس أو الماوس، وتكمل بزخم ونابض ناعم.
    لا يوجد أي رسم لإصبع أو يد. */
@@ -14,7 +16,7 @@ var POP_DELAY_MS = 60000;
       return {el: el, x:0, y:0, hx:0, hy:0, vx:0, vy:0, w:0, h:0, rot:0, drag:false,
               ph: Math.random()*6.28, f1: .5+Math.random()*.4, f2: .4+Math.random()*.4, amp: 4+Math.random()*3,
               tx:0, ty:0, lx:0, ly:0, lt:0, ox:0, oy:0, tilt: ((i%3)-1)*1.2,
-              pop:0, dead:false, sc:1, popStart:0, sx:0, sy:0, st:0, mv:0};
+              pop:0, dead:false, sc:1, popStart:0, sx:0, sy:0, st:0, mv:0, arm:false};
     });
 
     function size(){
@@ -130,6 +132,13 @@ var POP_DELAY_MS = 60000;
       b.t1 = setTimeout(function(){ if(!b.dead) b.el.classList.add('bw-shimmer'); }, delay-lead);
       b.t2 = setTimeout(function(){ burst(b); }, delay);
     }
+    function cancelArm(b){
+      if(b.pop!==1 || !b.arm) return;
+      b.arm = false; b.pop = 0;
+      if(b.t1) clearTimeout(b.t1);
+      if(b.t2) clearTimeout(b.t2);
+      b.el.classList.remove('bw-shimmer');
+    }
     function burst(b){
       if(b.pop===2||b.dead) return;
       b.pop = 2; b.popStart = performance.now(); b.drag = false;
@@ -159,10 +168,12 @@ var POP_DELAY_MS = 60000;
         b.sx = e.clientX; b.sy = e.clientY; b.st = performance.now(); b.mv = 0;
         b.tx = b.x; b.ty = b.y; b.drag = true; b.vx = b.vy = 0;
         el.style.zIndex = ++z; el.classList.add('bw-is-drag'); e.preventDefault();
+        if(b.pop===0){ b.arm = true; schedulePop(b); }
       });
       el.addEventListener('pointermove', function(e){
         if(e.pointerId!==pid) return;
         b.mv = Math.max(b.mv, Math.hypot(e.clientX-b.sx, e.clientY-b.sy));
+        if(b.mv >= TAP_SLOP_PX) cancelArm(b);
         var r = stage.getBoundingClientRect();
         b.tx = Math.max(2, Math.min(W-b.w-2, e.clientX - r.left - offx));
         b.ty = Math.max(2, Math.min(H-b.h-2, e.clientY - r.top - offy));
@@ -170,17 +181,14 @@ var POP_DELAY_MS = 60000;
       function end(e){
         if(e.pointerId!==pid) return;
         pid = null; b.drag = false; el.classList.remove('bw-is-drag');
+        if(b.mv >= TAP_SLOP_PX) cancelArm(b);
+        b.arm = false;   // الضغطة ثبتت العدّ؛ سحب لاحق ما يلغيه
         var m = 1500; b.vx = Math.max(-m, Math.min(m, b.vx)); b.vy = Math.max(-m, Math.min(m, b.vy));
         b.hx = Math.max(2,Math.min(W-b.w-2,b.x+b.vx*.6)); b.hy = Math.max(2,Math.min(H-b.h-2,b.y+b.vy*.6));
       }
-      el.addEventListener('pointerup', function(e){
-        if(e.pointerId!==pid) return;
-        var tap = b.mv < 8 && (performance.now()-b.st) < 700;   // لمسة تقريباً بلا حركة فقط، السحب ما ينفجر
-        end(e);
-        if(tap) schedulePop(b);
-      });
+      el.addEventListener('pointerup', end);
       el.addEventListener('pointercancel', end);
-      el.addEventListener('lostpointercapture', function(e){ if(pid!==null) end({pointerId:pid}); });
+      el.addEventListener('lostpointercapture', function(e){ if(pid!==null) end(e); });
     });
 
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(stage.clientWidth!==W) layout(); }, 150); });
