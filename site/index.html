@@ -257,30 +257,23 @@ footer .logo{height:40px;color:var(--red)}
 .about-stats{grid-area:stats;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
 
 .about-spoiler{
-  display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;
+  display:block;width:100%;padding:0;border:0;background:rgba(255,250,247,.01);cursor:pointer;
   position:relative;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;
-  border-radius:0;
+  border-radius:0;aspect-ratio:987/1095;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 .about-spoiler:focus{outline:none}
 .about-spoiler:focus-visible{outline:2px solid #591114;outline-offset:4px;border-radius:8px}
 .about-spoiler-img{
-  width:100%;height:auto;display:block;
-  filter:blur(26px) brightness(1.06) saturate(1.05);
-  transform:scale(1.12);
-  transform-origin:center 40%;
-  transition:filter .7s ease, transform .7s ease;
+  width:100%;height:auto;display:block;aspect-ratio:987/1095;
   user-select:none;-webkit-user-drag:none;pointer-events:none;
-  will-change:filter,transform;
-}
-.about-spoiler.is-revealed .about-spoiler-img{
-  filter:none;
-  transform:none;
-  filter:drop-shadow(0 14px 24px rgba(89,17,20,.18));
 }
 .about-spoiler-veil{
   position:absolute;inset:0;pointer-events:none;overflow:hidden;
   -webkit-mask:url(assets/baneen-cutout.png) center / contain no-repeat;
   mask:url(assets/baneen-cutout.png) center / contain no-repeat;
+  background:rgba(255,250,247,.28);
+  -webkit-backdrop-filter:blur(18px) brightness(1.06) saturate(1.05);
+  backdrop-filter:blur(18px) brightness(1.06) saturate(1.05);
   opacity:1;transition:opacity .55s ease;
 }
 .about-spoiler-veil::before{
@@ -460,8 +453,8 @@ footer .logo{height:40px;color:var(--red)}
   .about-stat .num{font-size:24px}
   .about-stat .num .star{width:16px;height:16px}
   .about-stat .lbl{font-size:13px}
-  .about-spoiler-img{filter:blur(36px) brightness(1.06) saturate(1.05);transform:scale(1.1)}
-  .about-spoiler.is-revealed .about-spoiler-img{filter:drop-shadow(0 14px 24px rgba(89,17,20,.18));transform:none}
+  .about-spoiler-veil{-webkit-backdrop-filter:blur(22px) brightness(1.06) saturate(1.05);backdrop-filter:blur(22px) brightness(1.06) saturate(1.05)}
+  .about-spoiler.is-revealed .about-spoiler-img{filter:drop-shadow(0 14px 24px rgba(89,17,20,.18))}
   .about-spoiler-hint{width:64px;height:64px}
   .about-tap-icon{width:34px;height:34px}
 }
@@ -537,7 +530,10 @@ footer .logo{height:40px;color:var(--red)}
     <article class="about-card">
       <div class="about-photo">
         <button type="button" class="about-spoiler" aria-expanded="false" aria-controls="about-photo-img" aria-label="دوسي حتى تشوفين الصورة">
-          <img id="about-photo-img" class="about-spoiler-img" src="assets/baneen-cutout.png" alt="بنين" width="987" height="1095">
+          <picture>
+            <source type="image/webp" srcset="assets/baneen-cutout.webp">
+            <img id="about-photo-img" class="about-spoiler-img" src="assets/baneen-cutout.png" alt="بنين" width="987" height="1095" decoding="async">
+          </picture>
           <span class="about-spoiler-veil" aria-hidden="true"></span>
           <span class="about-spoiler-hint" aria-hidden="true">
             <svg class="about-tap-icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
@@ -799,13 +795,15 @@ ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('f
 <script>
 (function(){
   document.querySelectorAll('.about-spoiler').forEach(function(btn){
-    btn.addEventListener('click', function(){
+    function reveal(){
       if (btn.classList.contains('is-revealed')) return;
       btn.classList.add('is-revealed');
       btn.setAttribute('aria-expanded', 'true');
       var hint = btn.querySelector('.about-spoiler-hint');
       if (hint) hint.setAttribute('aria-hidden', 'true');
-    });
+    }
+    btn.addEventListener('click', reveal);
+    btn.addEventListener('pointerup', reveal);
   });
 })();
 </script>
