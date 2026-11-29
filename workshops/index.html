@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نقاط قوتك · ورش الفن | بندن</title>
-<meta name="description" content="ورشة جماعية: رسم وكتابة، نكتشف بيها نقاط قوتنا. من ورش بندن الفنية.">
+<meta name="description" content="ورشة نقاط قوتك: الجمعة ١١ كانون الأول ٢٠٢٦، الساعة ٤ عصراً بتوقيت بغداد. رسم وكتابة، نكتشف بيها نقاط قوتنا.">
 <meta name="theme-color" content="#591114">
 <link rel="icon" href="../site/assets/favicon.ico" sizes="any">
 <link rel="canonical" href="https://thebndn.com/workshops/">
@@ -34,6 +34,7 @@ body{margin:0;background:#591114;font-family:"IBM Plex Sans Arabic",sans-serif;f
       <div class="bw-card"><div class="bw-body">
         <h1 class="bw-title">نقاط قوتك</h1>
         <p class="bw-kick">ورشة جماعية · رسم وكتابة · نكتشف بيها نقاط قوتنا</p>
+        <p class="bw-date">الموعد: الجمعة ١١ كانون الأول ٢٠٢٦<br>الساعة ٤ عصراً بتوقيت بغداد</p>
         <p class="bw-desc">بهاي الورشة تناولنا نقاط القوة اللي بداخل كل وحدة بينا، وطلّعناها من اللاوعي بالرسم والكتابة 🎨 كل وحدة طلعلها رمز يعبّر عنها، وعرفت منه شنو اللي يقوّيها وشلون تحافظ عليه بيومها.</p>
       </div></div>
       <div class="bw-env-front"><svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
@@ -58,15 +59,15 @@ body{margin:0;background:#591114;font-family:"IBM Plex Sans Arabic",sans-serif;f
     </div>
     <form class="bw-opt" id="bw-opt" novalidate autocomplete="on" aria-labelledby="bw-opt-h">
       <div class="bw-opt-lace" aria-hidden="true"></div>
-      <h2 id="bw-opt-h">تريدين نبلغج بموعد الورشة الجاية؟</h2>
-      <p class="bw-opt-sub">اتركي رقم الواتساب أو الإيميل، ويكفي واحد منهم، ونبلغج بس يتحدد الموعد.</p>
+      <h2 id="bw-opt-h">تريدين نبلغج بتفاصيل ورشة نقاط قوتك؟</h2>
+      <p class="bw-opt-sub">الجمعة ١١ كانون الأول، الساعة ٤ عصراً بتوقيت بغداد. اتركي رقم الواتساب أو الإيميل، ويكفي واحد منهم.</p>
       <label class="bw-opt-f"><span>رقم الواتساب</span><input type="tel" name="whatsapp" id="bw-wa" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+964 770 000 0000" maxlength="40"></label>
       <label class="bw-opt-f"><span>الإيميل</span><input type="email" name="email" id="bw-em" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@email.com" maxlength="120"></label>
       <input type="text" id="bw-hp" class="bw-opt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="bw-opt-msg" id="bw-opt-msg" role="status" aria-live="polite"></p>
       <button type="submit" class="bw-opt-btn" id="bw-opt-btn">بلّغيني</button>
-      <p class="bw-opt-note">نستخدمهم بس نبلّغج بموعد الورشة، وما نشاركهم ويّا أحد.</p>
-      <div class="bw-opt-done" id="bw-opt-done" hidden><b>وصلنا، شكراً إلج</b><span>راح نبلّغج بموعد الورشة الجاية.</span></div>
+      <p class="bw-opt-note">نستخدمهم بس نبلّغج بتفاصيل الورشة، وما نشاركهم ويّا أحد.</p>
+      <div class="bw-opt-done" id="bw-opt-done" hidden><b>وصلنا، شكراً إلج</b><span>راح نبلّغج بتفاصيل الورشة.</span></div>
     </form>
   </div>
   <div class="bw-lace bw-b"></div>
@@ -87,7 +88,7 @@ f.addEventListener("submit",function(e){
   if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){say("الإيميل مو واضح، تأكدي منه.",true);em.focus();return}
   busy=true;btn.disabled=true;btn.textContent="لحظة…";say("");
   fetch(ENDPOINT,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({form:"workshop-invite",version:"2026-11-28",consent:true,hp:document.getElementById("bw-hp").value||"",submittedAt:new Date().toISOString(),answers:{whatsapp:w,email:m,workshop:"نقاط قوتك",source:"workshops-page"}})})
+    body:JSON.stringify({form:"workshop-invite",version:"2026-11-29",consent:true,hp:document.getElementById("bw-hp").value||"",submittedAt:new Date().toISOString(),answers:{whatsapp:w,email:m,workshop:"نقاط قوتك",source:"workshops-page"}})})
   .then(function(r){return r.json()}).then(function(j){
     if(!j||!j.ok) throw new Error(j&&j.why||"fail");
     f.classList.add("is-done"); done.hidden=false;

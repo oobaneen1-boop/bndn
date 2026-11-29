@@ -15,9 +15,10 @@
 .bwc-arch{display:block;position:relative;z-index:1;width:156px;height:189px;margin:42px 0 0;border-radius:78px 78px 9px 9px;
   background:#f6e9dc url(paper.jpg);background-size:204px auto;box-shadow:0 10px 20px rgba(10,0,2,.5),0 0 0 1px rgba(223,193,186,.7)}
 .bwc-arch::before{content:"";position:absolute;left:-19.8px;top:-19.8px;width:196px;height:229px;background:url(lace-frame.webp) 0 0/196px 229px no-repeat;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(10,0,2,.45))}
-.bwc-in{display:block;padding:30px 14px 0;text-align:center;color:#591114}
-.bwc .bwc-title{display:block;font-size:25px;font-weight:600;line-height:1.5;color:#591114;margin:0 0 6px}
-.bwc .bwc-kick{display:block;font-size:11px;line-height:1.8;text-wrap:balance;font-weight:500;color:#8a4a4c}
+.bwc-in{display:block;padding:24px 14px 0;text-align:center;color:#591114}
+.bwc .bwc-title{display:block;font-size:25px;font-weight:600;line-height:1.5;color:#591114;margin:0 0 4px}
+.bwc .bwc-date{display:block;font-size:11px;font-weight:500;line-height:1.65;color:#591114;margin:0 0 6px;text-wrap:balance}
+.bwc .bwc-kick{display:block;font-size:11px;line-height:1.75;text-wrap:balance;font-weight:500;color:#8a4a4c}
 .bwc-kick b{display:block;font-weight:inherit;white-space:nowrap}
 .bwc-kick i{display:none}
 .bwc .bwc-btn{width:calc(100% - 44px);margin:40px 22px 24px;font-size:16.5px;color:#591114}
