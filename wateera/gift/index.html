@@ -351,6 +351,7 @@ footer{padding:22px 0 6px;text-align:center}
 (function(){
 var b=document.body, scenes=[s1,s2,s3], cur=0, busy=false;
 var GIRLS={
+  nouf:{name:'نوف'},
   nahla:{
     name:'نهلة',
     power:'تذكري: إنتِ القوة',
@@ -371,7 +372,9 @@ var GIRLS={
     close:'مع حبي وتقديري لچ،',
     sign:'بنين',
     ps:'وتذكري إني بُعد مسج واحد عنچ، وراح أكون وياچ متى ما اخترتي.'
-  }
+  },
+  aisha:{name:'عايشة'},
+  maha:{name:'مها'}
 };
 // Real access codes must NOT be stored in GIRLS (this file is public once deployed).
 // Pass each girl's code only on her private link: ?g=nahla&c=word-1234
@@ -407,13 +410,15 @@ var who=document.getElementById('who');
 var letterEl=document.getElementById('letter');
 if(girl){
   who.textContent='يا '+girl.name;
-  letterEl.classList.add('has-letter');
-  var body=document.getElementById('letterBody');
-  girl.paras.forEach(function(txt){ var p=document.createElement('p'); p.textContent=txt; body.appendChild(p); });
-  var cl=document.createElement('p'); cl.className='close'; cl.textContent=girl.close; body.appendChild(cl);
-  var sg=document.createElement('p'); sg.className='sign'; sg.textContent=girl.sign; body.appendChild(sg);
-  var ps=document.createElement('p'); ps.className='ps'; ps.textContent=girl.ps; body.appendChild(ps);
-  document.getElementById('powerLine').textContent=girl.power;
+  if(girl.paras){
+    letterEl.classList.add('has-letter');
+    var body=document.getElementById('letterBody');
+    girl.paras.forEach(function(txt){ var p=document.createElement('p'); p.textContent=txt; body.appendChild(p); });
+    var cl=document.createElement('p'); cl.className='close'; cl.textContent=girl.close; body.appendChild(cl);
+    var sg=document.createElement('p'); sg.className='sign'; sg.textContent=girl.sign; body.appendChild(sg);
+    var ps=document.createElement('p'); ps.className='ps'; ps.textContent=girl.ps; body.appendChild(ps);
+    document.getElementById('powerLine').textContent=girl.power;
+  }
   var s1btn=document.getElementById('s1');
   if(s1btn) s1btn.setAttribute('aria-label','أهلاً بيچ يا '+girl.name+'، اضغطي للمتابعة');
 } else if(nameQ){
