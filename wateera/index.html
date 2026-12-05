@@ -218,9 +218,10 @@ footer .wordmark{display:inline-block;height:26px;width:auto;vertical-align:midd
 .gq-card.on{visibility:visible}
 .gq-shard{pointer-events:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0;padding-top:26px;
   background:
-    radial-gradient(130% 80% at 14% -6%,rgba(255,255,255,.26),rgba(255,255,255,0) 52%),
-    linear-gradient(150deg,rgba(255,226,216,.34),rgba(170,70,76,.55) 62%,rgba(110,180,170,.22));
+    radial-gradient(130% 80% at 14% -6%,rgba(255,255,255,.22),rgba(255,255,255,0) 52%),
+    linear-gradient(150deg,rgba(255,230,222,.34),rgba(185,84,90,.5) 62%,rgba(120,190,180,.26));
   box-shadow:none;transform-style:preserve-3d}
+.gq-shard .gq-mark,.gq-shard .gq-t,.gq-shard .gq-by{opacity:.8}
 .gq-shard>.gq-sheen,.gq-shard>.gq-rim,.gq-shard::before{display:none}
 .gq-shard svg.gq-sv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
 .gq-shards{position:absolute;inset:0;z-index:3;pointer-events:none;transform-style:preserve-3d}
@@ -421,12 +422,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(
 /* ---- radial impact geometry: rays + concentric rings -> irregular glass shards ---- */
 var NS='http://www.w3.org/2000/svg',uid=0,R=Math.random;
 function geom(W,H,ix,iy){
-  var mob=W<460,N=mob?7:9,rr=[.075,.17,.34,1.25],D=Math.hypot(W,H),K=rr.length,a0=R()*6.283,ang=[],i,k;
+  var mob=W<460,N=mob?8:10,rr=[.034,.078,.145,.26,.46,1.3],D=Math.hypot(W,H),K=rr.length,a0=R()*6.283,ang=[],i,k;
   var tot=0,ws=[];for(i=0;i<N;i++){ws[i]=.65+R()*.7;tot+=ws[i]}
   var acc=a0;for(i=0;i<N;i++){ang[i]=acc;acc+=ws[i]/tot*6.283}
   var P=[];
   for(i=0;i<N;i++){P[i]=[[ix,iy]];var dx=Math.cos(ang[i]),dy=Math.sin(ang[i]);
-    for(k=0;k<K;k++){var r=rr[k]*D*(k==K-1?1:(.82+R()*.4)),w=k==K-1?0:(R()-.5)*(6+k*6);
+    for(k=0;k<K;k++){var r=rr[k]*D*(k==K-1?1:(.86+R()*.3)),w=k==K-1?0:(R()-.5)*r*.28;
       P[i].push([ix+dx*r-dy*w,iy+dy*r+dx*w])}}
   var cells=[];
   for(i=0;i<N;i++){var j=(i+1)%N;
@@ -440,14 +441,19 @@ function geom(W,H,ix,iy){
   return {P:P,N:N,K:K,cells:cells}}
 function pts(poly){return poly.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
 function crackSVG(g,W,H){var s=document.createElementNS(NS,'svg');s.setAttribute('class','gq-crack');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('preserveAspectRatio','none');
-  var items=[],P=g.P,i,k;
-  function add(pts_,w,delay,dur,op){var p=document.createElementNS(NS,'path');p.setAttribute('d','M'+pts_.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L'));p.setAttribute('pathLength','1');
-    p.style.strokeDasharray='1';p.style.strokeDashoffset='1';p.style.strokeWidth=w;p.style.opacity=op;s.appendChild(p);items.push({p:p,delay:delay,dur:dur})}
-  for(i=0;i<g.N;i++){var line=[];for(k=0;k<=g.K;k++)line.push(P[i][k]);add(line,1.5-.0,R()*50,230+R()*90,.95)}
-  for(k=1;k<g.K;k++){for(i=0;i<g.N;i++){var j=(i+1)%g.N;if(k==g.K-1&&R()<.0)continue;add([P[i][k],P[j][k]],1.1,150+k*85+R()*60,150,.8)}}
-  /* tiny hairline branches */
-  for(i=0;i<g.N;i++){var b=P[i][2],e=P[(i+1)%g.N][2];var m=[(b[0]+e[0])/2+(R()-.5)*10,(b[1]+e[1])/2+(R()-.5)*10];add([[(b[0]+m[0])/2,(b[1]+m[1])/2],[m[0]+(R()-.5)*26,m[1]+(R()-.5)*26]],.7,260+R()*80,160,.6)}
-  return {el:s,items:items}}
+  var items=[],hl=[],P=g.P,i,k;
+  function mk(pts_,w,op,color){var p=document.createElementNS(NS,'path');p.setAttribute('d','M'+pts_.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L'));p.setAttribute('pathLength','1');
+    p.style.strokeWidth=w;p.style.opacity=op;if(color)p.style.stroke=color;s.appendChild(p);return p}
+  function add(pts_,w,delay,dur,op){var p=mk(pts_,w,op);p.style.strokeDasharray='1';p.style.strokeDashoffset='1';items.push({p:p,delay:delay,dur:dur});return p}
+  for(i=0;i<g.N;i++){var line=[];for(k=0;k<=g.K;k++)line.push(P[i][k]);
+    var dly=R()*40,dur=240+R()*80;add(line,.75,dly,dur,.9);
+    /* bright highlight that runs along the crack */
+    var h=mk(line,1.7,1,'#fff');h.style.strokeDasharray='.05 1';h.style.strokeDashoffset='.05';hl.push({p:h,delay:dly+60,dur:dur+180})}
+  for(k=1;k<g.K;k++){for(i=0;i<g.N;i++){var j=(i+1)%g.N;add([P[i][k],P[j][k]],.55,110+k*60+R()*50,140,.7)}}
+  for(i=0;i<g.N;i++){var b=P[i][3],e=P[(i+1)%g.N][3];var m=[(b[0]+e[0])/2+(R()-.5)*8,(b[1]+e[1])/2+(R()-.5)*8];add([[(b[0]+m[0])/2,(b[1]+m[1])/2],[m[0]+(R()-.5)*22,m[1]+(R()-.5)*22]],.45,230+R()*80,150,.55)}
+  /* glints sitting on a few crack vertices */
+  var gl=[];for(i=0;i<g.N;i++){if(R()<.55){var q=P[i][1+((R()*3)|0)];var c=document.createElementNS(NS,'g');c.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')');c.setAttribute('opacity','0');c.innerHTML='<path d="M0-6V6M-6 0H6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><circle r="1.6" fill="#fff"/>';s.appendChild(c);gl.push(c)}}
+  return {el:s,items:items,hl:hl,gl:gl}}
 function makeShards(card,g,W,H,ix,iy){
   var wrap=document.createElement('div');wrap.className='gq-shards';var list=[],maxd=1;
   g.cells.forEach(function(c){c.d=Math.hypot(c.cx-ix,c.cy-iy);if(c.d>maxd)maxd=c.d});
@@ -459,10 +465,16 @@ function makeShards(card,g,W,H,ix,iy){
     /* glass edge + own reflection + glint on each shard */
     var id='gqg'+(++uid),sv=document.createElementNS(NS,'svg');sv.setAttribute('class','gq-sv');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('preserveAspectRatio','none');
     var ga=R()*360,v=c.poly[(R()*c.poly.length)|0];
-    sv.innerHTML='<defs><linearGradient id="'+id+'" gradientTransform="rotate('+ga.toFixed(0)+' .5 .5)"><stop offset="0" stop-color="#fff" stop-opacity="'+(.12+R()*.3).toFixed(2)+'"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9ff3e1" stop-opacity="'+(.05+R()*.2).toFixed(2)+'"/></linearGradient></defs>'
-      +'<polygon points="'+pts(c.poly)+'" fill="url(#'+id+')" stroke="rgba(130,230,210,.45)" stroke-width="4" stroke-linejoin="round"/>'
-      +'<polygon points="'+pts(c.poly)+'" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="1.3" stroke-linejoin="round"/>'
-      +'<g class="gl" transform="translate('+v[0].toFixed(1)+' '+v[1].toFixed(1)+')" opacity="0"><path d="M0-7V7M-7 0H7" stroke="#fff" stroke-width="1" stroke-linecap="round"/><circle r="2.2" fill="#fff"/></g>';
+    var bb=c.poly.reduce(function(m,p){return [Math.min(m[0],p[0]),Math.min(m[1],p[1]),Math.max(m[2],p[0]),Math.max(m[3],p[1])]},[1e9,1e9,-1e9,-1e9]);
+    var ca=R()*6.283,mx=(bb[0]+bb[2])/2,my=(bb[1]+bb[3])/2,rad=Math.max(8,Math.hypot(bb[2]-bb[0],bb[3]-bb[1])/2),
+        x1=mx-Math.cos(ca)*rad,y1=my-Math.sin(ca)*rad,x2=mx+Math.cos(ca)*rad,y2=my+Math.sin(ca)*rad,PT=pts(c.poly);
+    sv.innerHTML='<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"><stop offset="0" stop-color="#fff" stop-opacity="'+(.28+R()*.3).toFixed(2)+'"/><stop offset=".55" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#a6f5e6" stop-opacity="'+(.1+R()*.14).toFixed(2)+'"/></linearGradient>'
+      +'<linearGradient id="'+id+'e" gradientUnits="userSpaceOnUse" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#bff7ee" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs>'
+      +'<polygon points="'+PT+'" fill="url(#'+id+')"/>'
+      +'<polygon points="'+PT+'" fill="none" stroke="rgba(150,235,220,.3)" stroke-width="7" stroke-linejoin="round"/>'
+      +'<polygon points="'+PT+'" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linejoin="round"/>'
+      +'<polygon points="'+PT+'" fill="none" stroke="url(#'+id+'e)" stroke-width="1" stroke-linejoin="round"/>'
+      +'<g class="gl" transform="translate('+v[0].toFixed(1)+' '+v[1].toFixed(1)+')" opacity="0"><path d="M0-6V6M-6 0H6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><circle r="1.8" fill="#fff"/></g>';
     s.appendChild(sv);wrap.appendChild(s);
     var ang=Math.atan2(c.cy-iy,c.cx-ix),near=1-c.d/maxd,small=Math.min(1,9000/(c.area+400));
     list.push({el:s,gl:sv.querySelector('.gl'),cx:c.cx,cy:c.cy,
@@ -521,6 +533,10 @@ function go(n,manual){
   setTimeout(function(){
     flash.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(.9)',offset:.25},{opacity:0,transform:'scale(1.5)'}],{duration:420,easing:'ease-out',fill:'forwards'});
     crack.items.forEach(function(o){o.p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:o.dur,delay:o.delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})});
+    crack.hl.forEach(function(o){o.p.animate([{strokeDashoffset:.05,opacity:1},{strokeDashoffset:-1,opacity:.2}],{duration:o.dur,delay:o.delay,easing:'cubic-bezier(.3,.5,.4,1)',fill:'forwards'})});
+    crack.gl.forEach(function(c,i){c.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.15)',offset:.35},{opacity:0,transform:'scale(.4)'}],{duration:320,delay:160+i*55,fill:'forwards'})});
+    /* impact jolt: short damped shake of the whole pane (transform only) */
+    deck.animate([{transform:'translate3d(0,0,0) rotate(0)'},{transform:'translate3d(3.5px,-2.5px,0) rotate(.45deg)',offset:.14},{transform:'translate3d(-3px,2px,0) rotate(-.4deg)',offset:.32},{transform:'translate3d(2px,-1.2px,0) rotate(.25deg)',offset:.52},{transform:'translate3d(-1.1px,.7px,0) rotate(-.12deg)',offset:.74},{transform:'translate3d(0,0,0) rotate(0)'}],{duration:340,easing:'ease-out'});
   },IMP);
   var BREAK=TURN;
   setTimeout(function(){
