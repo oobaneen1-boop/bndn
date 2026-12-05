@@ -165,6 +165,15 @@ body[data-s="2"] .bg:after,body[data-s="3"] .bg:after{background:linear-gradient
 .cover .wordmark{background:var(--cream);height:14px}
 .cover span{font-family:Sultani,serif;font-size:.82rem;line-height:1.35;text-align:center;padding:0 6px}
 .book p{font-size:.92rem;color:#7a3e40}
+/* gift code: shown only when this girl's private link carries ?c= — never commit real codes in the JS map */
+.codebox{display:none;width:100%;margin:2px 0 8px;padding:12px 12px 10px;border:1px solid rgba(89,17,20,.28);text-align:center}
+.has-code .codebox{display:block}
+.codebox .lbl{display:block;font-size:.78rem;letter-spacing:.08em;color:#7a3e40;margin-bottom:6px}
+.codebox .val{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.2rem;letter-spacing:.12em;font-weight:600;color:var(--red);display:block;margin:0 0 8px}
+.codebox .copy{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 16px;border-radius:999px;border:1px solid rgba(89,17,20,.4);background:transparent;color:var(--red);font:500 .85rem "IBM Plex Sans Arabic";cursor:pointer}
+.codebox .hint{display:block;margin:8px 0 0;font-size:.8rem;color:#7a3e40;line-height:1.7;min-height:1.4em}
+.has-code .book p{display:none}
+.has-code #dlBook{display:none}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{flex:1 1 120px;display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:8px 14px;border-radius:999px;font:500 .98rem "IBM Plex Sans Arabic";text-decoration:none;background:var(--red) url(../../site/assets/velvet.jpg);background-size:240px auto;color:var(--cream);border:1.5px solid var(--red)}
 .btn.ghost{background:transparent;color:var(--red)}
@@ -291,12 +300,18 @@ footer{padding:22px 0 6px;text-align:center}
         <h2>الكتيّب هدية منّي</h2>
         <div class="book">
           <div class="cover"><span class="wordmark" role="img" aria-label="بندن"></span><span>فنّ الفراغ</span></div>
-          <p>تكدرين تفتحينه هنا، أو تنزّلين نسخة وتحتفظين بيها.</p>
+          <p id="bookBlurb">تكدرين تفتحينه هنا، أو تنزّلين نسخة وتحتفظين بيها.</p>
         </div>
-        <!-- Faragh booklet: live free sampler at /faragh/ (works with no code). Full paid booklet is locked at /r/88onhchb6y/ and needs a personal access code — do not bypass. -->
+        <!-- Full booklet: https://thebndn.com/r/88onhchb6y/ (needs a personal code). Free fallback: /faragh/. Codes are passed on the girl's private link as ?c= and must not be committed in this file. -->
+        <div class="codebox" id="codeBox">
+          <span class="lbl">رمزچ الخاص</span>
+          <span class="val" id="codeVal" dir="ltr"></span>
+          <button type="button" class="copy" id="copyCode">انسخيه</button>
+          <span class="hint" id="codeHint"></span>
+        </div>
         <div class="btns">
-          <a class="btn" href="../../faragh/">افتحي الكتيّب</a>
-          <a class="btn ghost" href="../../faragh/kors-fan-alfaragh-free.pdf" download="kors-fan-alfaragh.pdf">نزّلي نسخة</a>
+          <a class="btn" id="openBook" href="../../faragh/">افتحي الكتيّب</a>
+          <a class="btn ghost" id="dlBook" href="../../faragh/kors-fan-alfaragh-free.pdf" download="kors-fan-alfaragh.pdf">نزّلي نسخة</a>
         </div>
       </div>
     </section>
@@ -358,13 +373,36 @@ var GIRLS={
     ps:'وتذكري إني بُعد مسج واحد عنچ، وراح أكون وياچ متى ما اخترتي.'
   }
 };
-var slug='', nameQ='';
+// Real access codes must NOT be stored in GIRLS (this file is public once deployed).
+// Pass each girl's code only on her private link: ?g=nahla&c=word-1234
+var slug='', nameQ='', codeQ='';
 try{
   var q=new URLSearchParams(location.search);
   slug=(q.get('g')||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);
   nameQ=(q.get('n')||'').trim().slice(0,24);
+  codeQ=(q.get('c')||q.get('code')||'').trim();
 }catch(e){}
 var girl=GIRLS[slug]||null;
+var giftCode=((codeQ||(girl&&girl.code)||'').toLowerCase());
+if(!/^[a-z]+-[0-9]{4}$/.test(giftCode)) giftCode='';
+var FULL_BOOK='https://thebndn.com/r/88onhchb6y/';
+function copyCode(okMsg){
+  if(!giftCode) return Promise.resolve(false);
+  var done=function(){ var h=document.getElementById('codeHint'); if(h) h.textContent=okMsg||'نسخت رمزچ. الصقيه بصفحة الكتيّب لما تنفتح.'; return true; };
+  if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(giftCode).then(done).catch(function(){ return false; });
+  try{ var ta=document.createElement('textarea'); ta.value=giftCode; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(done()); }catch(e){ return Promise.resolve(false); }
+}
+if(giftCode){
+  document.querySelector('.booklet').classList.add('has-code');
+  document.getElementById('codeVal').textContent=giftCode;
+  document.getElementById('openBook').href=FULL_BOOK;
+  document.getElementById('openBook').rel='noopener';
+  document.getElementById('copyCode').addEventListener('click',function(){ copyCode('نسخت رمزچ 🤍'); });
+  document.getElementById('openBook').addEventListener('click',function(ev){
+    ev.preventDefault();
+    copyCode('نسخت رمزچ. الصقيه بصفحة الكتيّب لما تنفتح.').then(function(){ location.href=FULL_BOOK; });
+  });
+}
 var who=document.getElementById('who');
 var letterEl=document.getElementById('letter');
 if(girl){
