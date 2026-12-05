@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="theme-color" content="#f8ede5">
+  <title>حسابي | بندن</title>
+  <link rel="icon" href="../site/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../account/styles.css">
+</head>
+<body class="acct">
+<header>
+  <div class="wrap">
+    <a href="../site/" aria-label="بندن"><span class="logo"></span></a>
+    <nav class="desk">
+      <a href="../site/#programs">البرامج</a><a href="../faragh/">الكتيّب</a><a href="../account/" aria-current="page">حسابي</a>
+    </nav>
+    <div class="hd-end" id="hdEnd"></div>
+  </div>
+</header>
+<main class="account">
+  <div class="account-wrap wrap">
+    <p class="flash" id="flash" role="status" hidden></p>
+    <div class="loading" id="loading" aria-live="polite"><span></span>لحظة، نجهّز حسابچ…</div>
+
+    <section class="hello" id="hello" hidden aria-label="ترحيب">
+      <div class="hello-t">
+        <p class="greet">أهلاً بيچ</p>
+        <h1 class="sultani" id="hName"></h1>
+        <p class="belong" id="hBelong" hidden>إنتِ من بنات وتيرة 🤍</p>
+      </div>
+      <div class="av" id="hAv" aria-hidden="true"></div>
+    </section>
+
+    <div class="grid" id="grid" hidden>
+      <div class="col">
+        <article class="card letter" id="letterCard" hidden>
+          <p class="lbl">رسالتچ</p>
+          <p class="eyebrow">من بنين إلچ</p>
+          <div class="letter-wrap" id="letterWrap"><div class="letter-body" id="letterBody"></div></div>
+          <p class="power-line" id="powerLine"></p>
+          <button class="btn line small" type="button" id="letterMore" aria-expanded="false">اقرئي الرسالة كاملة</button>
+        </article>
+
+      </div>
+
+      <div class="col">
+        <article class="card" id="bookCard">
+          <div class="book">
+            <img src="../site/assets/cover.webp" alt="غلاف كتيّب فنّ الفراغ" width="1100" height="1556">
+            <div>
+              <p class="lbl">كتيّبچ</p>
+              <h2>فنّ الفراغ</h2>
+              <div id="bookYes" hidden>
+                <p>الكتيّب الكامل مربوط بحسابچ. يفتح على جهازين كحد أقصى.</p>
+                <button class="btn small" type="button" id="openBook">افتحي الكتيّب الكامل</button>
+                <p class="err" id="bookErr" role="alert" hidden></p>
+              </div>
+              <div id="bookNo" hidden>
+                <p>بعدچ ما عندچ الكتيّب الكامل. تقدرين تقرين النسخة المجانية، أو تربطين رمزچ تحت.</p>
+                <a class="btn line small" href="../faragh/">النسخة المجانية</a>
+              </div>
+            </div>
+          </div>
+          <details class="addcode" id="addCode">
+            <summary>عندچ رمز كتيّب أو هدية؟</summary>
+            <form id="codeForm" novalidate>
+              <label class="field"><span>الرمز</span><input id="codeIn" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="مثل: word-2345" maxlength="24"></label>
+              <p class="err" id="codeErr" role="alert" hidden></p>
+              <button class="btn small" type="submit" id="codeGo">اربطي الرمز بحسابچ</button>
+            </form>
+          </details>
+        </article>
+
+        <article class="card">
+          <p class="lbl">برامجي</p>
+          <div class="prog-list" id="progs"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <span class="logo" aria-hidden="true"></span>
+  <nav class="flinks"><a href="../site/">الرئيسية</a><a href="../account/">حسابي</a><a href="https://wa.me/9647892957772" rel="noopener">الدعم</a></nav>
+</footer>
+<script src="../account/config.js"></script>
+<script src="../account/js/api.js"></script>
+<script src="../wateera/gift/girls.js"></script>
+<script src="../account/js/account.js"></script>
+</body>
+</html>
