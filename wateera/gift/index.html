@@ -79,6 +79,8 @@ body[data-s="2"] .bg:after,body[data-s="3"] .bg:after{background:linear-gradient
 .letter-body .close{margin:1.25em 0 0;font-weight:400}
 .letter-body .sign{margin:.1em 0 0;font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.2rem;line-height:1.6;font-weight:700}
 .letter-body .ps{margin:1.15em 0 0;font-size:.86rem;line-height:1.95;color:#7a3e40}
+.letter-body a{color:inherit;text-decoration:underline;text-decoration-color:#dfc1ba;text-underline-offset:.22em;text-decoration-thickness:1px;border-radius:2px;-webkit-tap-highlight-color:rgba(89,17,20,.15)}
+.letter-body a:hover,.letter-body a:focus-visible{color:#7a3e40;text-decoration-color:var(--red);outline:none}
 .power-line{display:none;width:100%;text-align:center;font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.22rem;line-height:1.65;color:var(--red);padding:6px 0 0;flex:none}
 .belong{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.25rem;color:var(--red);line-height:1.6;flex:none}
 .has-letter .sheet-in{justify-content:flex-start;align-items:stretch;gap:12px;padding:7% 8% 14%;text-align:start}
@@ -364,7 +366,8 @@ var GIRLS={
       'تذكري دائماً أني ببعد عنچ دائماً بخطوة واحدة أنك ترسلي مسج وراح أكون معچ.'
     ],
     close:'مع حبي وتقديري لچ،',
-    sign:'بنين'
+    sign:'بنين',
+    links:{'«علمودچ»':'https://thebndn.com/vip/'}
   },
   nahla:{
     name:'نهلة',
@@ -458,7 +461,25 @@ if(girl){
   if(girl.paras){
     letterEl.classList.add('has-letter');
     var body=document.getElementById('letterBody');
-    girl.paras.forEach(function(txt){ var p=document.createElement('p'); p.textContent=txt; body.appendChild(p); });
+    girl.paras.forEach(function(txt){
+      var p=document.createElement('p');
+      var links=girl.links, keys=links&&Object.keys(links);
+      if(keys&&keys.length){
+        var re=new RegExp('('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')','g');
+        var last=0,m;
+        while((m=re.exec(txt))){
+          if(m.index>last) p.appendChild(document.createTextNode(txt.slice(last,m.index)));
+          var a=document.createElement('a');
+          a.href=links[m[1]]; a.textContent=m[1];
+          a.target='_blank'; a.rel='noopener noreferrer';
+          p.appendChild(a);
+          last=m.index+m[1].length;
+        }
+        if(last<txt.length) p.appendChild(document.createTextNode(txt.slice(last)));
+        if(!p.childNodes.length) p.textContent=txt;
+      }else p.textContent=txt;
+      body.appendChild(p);
+    });
     if(girl.close){ var cl=document.createElement('p'); cl.className='close'; cl.textContent=girl.close; body.appendChild(cl); }
     if(girl.sign){ var sg=document.createElement('p'); sg.className='sign'; sg.textContent=girl.sign; body.appendChild(sg); }
     if(girl.ps){ var ps=document.createElement('p'); ps.className='close'; ps.textContent=girl.ps; body.appendChild(ps); }
