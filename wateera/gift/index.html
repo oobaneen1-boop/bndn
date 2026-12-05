@@ -89,11 +89,14 @@ h2{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-weight:700;font-size:1.
 .ticket:after{content:"";position:absolute;inset:10px;border:1px solid rgba(89,17,20,.35);border-radius:2px;pointer-events:none;z-index:2}
 .t-serial,.t-main,.t-stub{position:relative;z-index:1}
 .t-serial{flex:0 0 36px;padding:10px 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:500;color:var(--red);opacity:.85}
-.t-main{flex:1;padding:14px 12px 12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
-.t-main .wordmark{height:16px;background:var(--red);margin-bottom:2px;opacity:.85}
-.t-main h2{font-size:1.55rem;margin:0 0 2px}
-.t-tag{font-size:.82rem;color:#7a3e40;margin:0 0 8px}
-.t-fields{display:flex;flex-wrap:nowrap;justify-content:space-around;gap:6px;width:100%;margin-top:6px}
+.t-main{flex:1;padding:10px 8px 10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-width:0}
+.t-body{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;width:100%}
+.t-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.t-main .wordmark{height:20px;background:var(--red);margin:0 0 4px;opacity:1}
+.t-main h2{font-size:1.42rem;margin:0 0 1px}
+.t-tag{font-size:.78rem;color:#7a3e40;margin:0}
+.t-tower{flex:0 0 auto;height:96px;width:auto;display:block}
+.t-fields{display:flex;flex-wrap:nowrap;justify-content:space-around;gap:6px;width:100%;margin-top:2px}
 .t-field{text-align:center;flex:1;min-width:0}
 .t-field b{display:block;font-size:.62rem;font-weight:500;letter-spacing:.06em;color:#7a3e40;margin-bottom:1px}
 .t-field span{display:block;font-size:.9rem;font-weight:500}
@@ -103,8 +106,10 @@ h2{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-weight:700;font-size:1.
 .t-enter{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.15rem;line-height:1.2}
 .t-bars{width:52px;height:28px;background:repeating-linear-gradient(90deg,var(--red) 0 1.5px,transparent 1.5px 3.1px,var(--red) 3.1px 4.2px,transparent 4.2px 5.6px,var(--red) 5.6px 6.4px,transparent 6.4px 8.2px);opacity:.88}
 @media(min-width:900px){
-  .ticket{width:480px;min-height:186px}
-  .t-main h2{font-size:1.75rem}
+  .ticket{width:500px;min-height:200px}
+  .t-main h2{font-size:1.65rem}
+  .t-tower{height:112px}
+  .t-main .wordmark{height:22px}
 }
 footer{padding:22px 0 8px;text-align:center}
 footer .wordmark{height:24px;opacity:.7}
@@ -172,13 +177,18 @@ footer .wordmark{height:24px;opacity:.7}
   <a class="item ticket" href="../../vip/">
     <div class="t-serial" aria-hidden="true">وتيرة</div>
     <div class="t-main">
-      <span class="wordmark" role="img" aria-label="بندن"></span>
-      <h2>علمودك</h2>
-      <p class="t-tag">تذكرة خاصة لبنات وتيرة</p>
+      <div class="t-body">
+        <div class="t-copy">
+          <span class="wordmark" role="img" aria-label="بندن"></span>
+          <h2>علمودك</h2>
+          <p class="t-tag">تذكرة خاصة لبنات وتيرة</p>
+        </div>
+        <img class="t-tower" src="assets/bigben.svg" alt="">
+      </div>
       <div class="t-fields">
         <div class="t-field"><b>النوع</b><span>خصم</span></div>
         <div class="t-field"><b>الدعوة</b><span>شخصية</span></div>
-        <div class="t-field"><b>التخفيض</b><span class="t-slot" title="المبلغ بعد ما يتحدد"></span></div>
+        <div class="t-field"><b>التخفيض</b><span>6٪</span></div>
       </div>
     </div>
     <span class="t-stub">
