@@ -65,14 +65,25 @@ body[data-s="2"] .bg:after,body[data-s="3"] .bg:after{background:linear-gradient
 .letter.untied .tied{opacity:0;pointer-events:none}
 .sheet{position:absolute;left:50%;top:0;height:100%;aspect-ratio:224/409;transform:translateX(-50%);background:var(--cream) url(../../site/assets/paper.jpg) center/cover;color:var(--red);border-radius:18px;padding:7px;box-shadow:0 26px 40px -12px rgba(0,0,0,.6);pointer-events:none;z-index:1}
 .letter.untied .sheet{pointer-events:auto}
-.sheet-in{height:100%;border:1px solid rgba(89,17,20,.3);padding:6% 7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;overflow:auto}
-.sheet-in:before{content:"";width:46px;height:1px;background:rgba(89,17,20,.4)}
-.eyebrow{font-size:.78rem;letter-spacing:.08em;color:#7a3e40}
+.sheet-in{height:100%;border:1px solid rgba(89,17,20,.3);padding:6% 7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(89,17,20,.35) transparent}
+.sheet-in:before{content:"";width:46px;height:1px;background:rgba(89,17,20,.4);flex:none}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;color:#7a3e40;flex:none}
 .slot{width:100%;border:1px dashed rgba(89,17,20,.35);padding:22px 14px;font-size:.92rem;color:#7a3e40;background:rgba(223,193,186,.14)}
 .slot strong{display:block;color:var(--red);font-weight:500;margin-bottom:4px}
 .slot.letter-slot{min-height:150px;display:flex;flex-direction:column;justify-content:center}
 .slot.power-slot{padding:16px 14px}
-.belong{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.25rem;color:var(--red);line-height:1.6}
+.letter-body{display:none;width:100%;text-align:start;font-size:.92rem;font-weight:400;line-height:2.05;color:var(--red)}
+.letter-body p{margin:0 0 .9em}
+.letter-body .close{margin:1.25em 0 0;font-weight:400}
+.letter-body .sign{margin:.1em 0 0;font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.2rem;line-height:1.6;font-weight:700}
+.letter-body .ps{margin:1.15em 0 0;font-size:.86rem;line-height:1.95;color:#7a3e40}
+.power-line{display:none;width:100%;text-align:center;font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.22rem;line-height:1.65;color:var(--red);padding:6px 0 0;flex:none}
+.belong{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-size:1.25rem;color:var(--red);line-height:1.6;flex:none}
+.has-letter .sheet-in{justify-content:flex-start;align-items:stretch;gap:12px;padding:7% 8% 14%;text-align:start}
+.has-letter .sheet-in:before,.has-letter .eyebrow,.has-letter .belong,.has-letter .power-line{text-align:center;align-self:center}
+.has-letter .letter-body,.has-letter .power-line{display:block}
+.has-letter .slot{display:none}
+.has-letter .sheet:after{content:"";position:absolute;left:7px;right:7px;bottom:7px;height:42px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,rgba(248,237,229,0),var(--cream) 85%);pointer-events:none}
 .s2 .cue{margin-top:14px}
 
 /* scene 3: the gift */
@@ -179,10 +190,11 @@ footer{padding:22px 0 6px;text-align:center}
     <div class="sheet">
       <div class="sheet-in">
         <div class="eyebrow">من بنين إلچ</div>
-        <!-- PLACEHOLDER: Baneen writes her own letter here -->
+        <!-- PLACEHOLDER: shown only when there is no letter for this link -->
         <div class="slot letter-slot"><strong>[مكان رسالة بنين]</strong>هنا تنكتب رسالتها بخطها.</div>
-        <!-- PLACEHOLDER: Baneen writes the strength reminder -->
+        <div class="letter-body" id="letterBody"></div>
         <div class="slot power-slot"><strong>[تذكير بقوتچ]</strong>تكتبه بنين بنفسها.</div>
+        <p class="power-line" id="powerLine"></p>
         <p class="belong">إنتِ من بنات وتيرة 🤍</p>
       </div>
     </div>
@@ -253,10 +265,55 @@ footer{padding:22px 0 6px;text-align:center}
 <script>
 (function(){
 var b=document.body, scenes=[s1,s2,s3], cur=0, busy=false;
-// name from ?n=
-var n=''; try{ n=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,24); }catch(e){}
+var GIRLS={
+  nahla:{
+    name:'نهلة',
+    power:'تذكري: إنتِ القوة',
+    paras:[
+      'مرحبا نهلة، كيف حالچ؟ يارب تكونين بخير.',
+      'كل اللي أحبه أنو تكون هذه الرسالة رفيقتچ بكل طريقچ القادم.',
+      'أحب أقولچ أنو تذكري دائماً إنتِ شخص رهيب، شخص شجاع، شخص ياخذ خطوات رغم كل اللي مر فيچ.',
+      'خليني أذكرچ أنك بتكوني قوية يوم إنتِ تستدعين هذه القوة. نهلة اللي تطمحين تكونيها هي إنتِ بالنهاية، وكل خطواتچ مهما كانت راح تقربچ منها.',
+      'اختاري خيار أنو أبسط شي بيومچ تاخذي يقودچ للي تحبي وتحبين تكوني.',
+      'تذكري نهلة، دائماً تستاهل مكان أفضل وناس أحسن ومكان أجمل وأكثر أمان. تذكري إنتِ إنتِ، لو كيف ما كنتِ. وتذكري أنو هذه اللي هي إنتِ هي الخير والبركة والجمال وين ما تكون.',
+      'تذكري أنك إنسانة جيدة ومحبة وشجاعة، وتذكري أنك سيدة حياتچ، ومحد له السلطة عليچ إلا لو إنتِ حبيتي تسلميها له.',
+      'تذكري إنتِ الأصل، وكيف إنتِ من كثر ما قوية اخترتي أنك تسلّمين قوتچ للخارج، لأن ظنّوك أنو قوتچ لو أخذتيها ممكن راح تدميرهم. بس تذكري تقدرين تختارين من تستعيدين قوتچ، راح الكل يعيش بخيرچ ونورچ وطاقتچ.',
+      'تذكري إنتِ القوة، وهذه القوة راح تخدم حياتچ وتخدم اللي حواليج. داري هذه القوة وحبيها واختاريها، واختاري أنك تعيشيها وإنتِ مرتاحة وحابة وبسهولة ويسر، واختاري أنك من الآن تجسّدين هذه القوة.',
+      'أعرف ممكن يساورچ الهم والخوف أنو كيف يا ترى ومنين أبدي. أحب أذكّرچ إنتِ ما تحتاجين تاخذين خطوات أكثر، إنتِ محتاجة تعيشين هذه القوة.',
+      'تذكري هناك بداخلج دايماً موجودة نهلة الحبيبة، القوية، الآمنة، اللي عايشة حياتها خارج الصراعات، لأن هي ببساطة تؤمن وتعرف أنو اللي تريده موجود وبين أديها بعد، والشي الوحيد اللي تسوي هو أنو عايشة فقط....',
+      'أتمنى لچ أطيب الأمنيات والتحيات. أتمنى لچ أنو الحب يرافقچ ويكون رفيق دربچ. عسى أن تلقي ما تريديه بنهاية الطريق، وعسى تكون النهاية تستاهل كل هذا المبتغى والسعي.'
+    ],
+    close:'مع حبي وتقديري لچ،',
+    sign:'بنين',
+    ps:'وتذكري إني بُعد مسج واحد عنچ، وراح أكون وياچ متى ما اخترتي.'
+  }
+};
+var slug='', nameQ='';
+try{
+  var q=new URLSearchParams(location.search);
+  slug=(q.get('g')||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);
+  nameQ=(q.get('n')||'').trim().slice(0,24);
+}catch(e){}
+var girl=GIRLS[slug]||null;
 var who=document.getElementById('who');
-if(n){ who.textContent='يا '+n; } else { who.style.display='none'; document.querySelector('.s1 small').classList.add('solo'); }
+var letterEl=document.getElementById('letter');
+if(girl){
+  who.textContent='يا '+girl.name;
+  letterEl.classList.add('has-letter');
+  var body=document.getElementById('letterBody');
+  girl.paras.forEach(function(txt){ var p=document.createElement('p'); p.textContent=txt; body.appendChild(p); });
+  var cl=document.createElement('p'); cl.className='close'; cl.textContent=girl.close; body.appendChild(cl);
+  var sg=document.createElement('p'); sg.className='sign'; sg.textContent=girl.sign; body.appendChild(sg);
+  var ps=document.createElement('p'); ps.className='ps'; ps.textContent=girl.ps; body.appendChild(ps);
+  document.getElementById('powerLine').textContent=girl.power;
+  var s1btn=document.getElementById('s1');
+  if(s1btn) s1btn.setAttribute('aria-label','أهلاً بيچ يا '+girl.name+'، اضغطي للمتابعة');
+} else if(nameQ){
+  who.textContent='يا '+nameQ;
+} else {
+  who.style.display='none';
+  document.querySelector('.s1 small').classList.add('solo');
+}
 function go(i){
   if(busy||i===cur) return; busy=true;
   scenes[cur].classList.remove('active'); cur=i; scenes[i].classList.add('active'); scenes[i].scrollTop=0; b.dataset.s=i+1;
