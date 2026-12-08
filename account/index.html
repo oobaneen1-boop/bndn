@@ -31,6 +31,7 @@
         <p class="greet">أهلاً بيچ</p>
         <h1 class="sultani" id="hName"></h1>
         <p class="belong" id="hBelong" hidden>إنتِ من بنات وتيرة 🤍</p>
+        <a class="edit" href="#profileCard">عدّلي صورتچ ونبذتچ</a>
       </div>
       <div class="av" id="hAv" aria-hidden="true"></div>
     </section>
@@ -45,9 +46,6 @@
           <button class="btn line small" type="button" id="letterMore" aria-expanded="false">اقرئي الرسالة كاملة</button>
         </article>
 
-      </div>
-
-      <div class="col">
         <article class="card" id="bookCard">
           <div class="book">
             <img src="../site/assets/cover.webp" alt="غلاف كتيّب فنّ الفراغ" width="1100" height="1556">
@@ -78,6 +76,55 @@
         <article class="card">
           <p class="lbl">برامجي</p>
           <div class="prog-list" id="progs"></div>
+        </article>
+      </div>
+
+      <div class="col">
+        <article class="card profile" id="profileCard">
+          <p class="lbl">ملفچ</p>
+          <div class="pf-top">
+            <div class="av big" id="pAv" aria-hidden="true"></div>
+            <div>
+              <label class="btn line small file">غيّري الصورة<input type="file" id="avIn" accept="image/jpeg,image/png,image/webp"></label>
+              <p class="hint">صورتچ تبقى خاصة إلچ، محد يشوفها غيرچ.</p>
+              <p class="err" id="avErr" role="alert" hidden></p>
+            </div>
+          </div>
+          <form id="pfForm" novalidate>
+            <label class="field"><span>اسمچ</span><input id="pfName" maxlength="40" autocomplete="name"></label>
+            <label class="field"><span>نبذة قصيرة عنچ</span><textarea id="pfBio" rows="3" maxlength="280" placeholder="شنو تحبين؟ شنو تسوين هالفترة؟"></textarea><small class="count" id="bioCount" dir="ltr">0 / 280</small></label>
+            <p class="err" id="pfErr" role="alert" hidden></p>
+            <button class="btn small" type="submit" id="pfGo">احفظي</button>
+          </form>
+        </article>
+
+        <article class="card artist" id="artist">
+          <p class="lbl">المعرض</p>
+          <h2 class="q">هل إنتِ فنانة؟ تحبين تعرضين أعمالچ بموقعنا؟</h2>
+          <div class="yesno" role="group" aria-label="هل إنتِ فنانة؟">
+            <button type="button" class="pill" data-artist="yes" aria-pressed="false">إي، أحب</button>
+            <button type="button" class="pill" data-artist="no" aria-pressed="false">لا، هسه لا</button>
+          </div>
+          <div id="artYes" hidden>
+            <div class="policy">
+              <b>قبل ما ترفعين</b>
+              <ul>
+                <li>لا ترفعين صور بيها وجوه، لا إلچ ولا لغيرچ.</li>
+                <li>ارفعي بس أعمالچ إنتِ.</li>
+                <li>كل عمل تراجعه بنين قبل ما ينعرض، والصورة تبقى خاصة لحد ما توافق.</li>
+              </ul>
+            </div>
+            <form id="artForm" novalidate>
+              <label class="drop" id="artDrop"><input type="file" id="artIn" accept="image/jpeg,image/png,image/webp"><span id="artDropT">اختاري صورة العمل</span><img id="artPrev" alt="" hidden></label>
+              <label class="field"><span>اسم العمل</span><input id="artTitle" maxlength="60" placeholder="مثلاً: غيمة الصبح"></label>
+              <label class="field"><span>كلمة قصيرة عنه <small>(اختياري)</small></span><textarea id="artNote" rows="2" maxlength="280"></textarea></label>
+              <label class="field"><span>الاسم اللي ينعرض وياه</span><input id="artName" maxlength="40"></label>
+              <p class="err" id="artErr" role="alert" hidden></p>
+              <button class="btn small" type="submit" id="artGo">أرسلي للمراجعة</button>
+            </form>
+            <div class="works" id="works"></div>
+            <p class="gal-link"><a class="btn line small" href="../gallery/">شوفي معرض المجتمع</a></p>
+          </div>
         </article>
       </div>
     </div>

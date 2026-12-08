@@ -45,6 +45,13 @@ A.MSG = {
   taken: 'هذا الرمز مربوط بحساب ثاني. راسلينا إذا هو إلچ.',
   revoked: 'هذا الرمز موقوف. راسلينا حتى نساعدچ.',
   auth: 'انتهت جلستچ. ادخلي مرة ثانية.',
+  bad_image: 'الصورة لازم تكون JPG أو PNG أو WebP، وحجمها مو أكبر من ١٥ ميغا.',
+  too_many: 'عندچ أعمال هواية بانتظار المراجعة. انتظري لحد ما تنراجع.',
+  bad_title: 'اكتبي اسم للعمل.',
+  not_artist: 'اختاري «إي» بسؤال الفنانة أول.',
+  forbidden: 'هاي الصفحة لبنين بس.',
+  bad_decision: 'صار خلل بسيط. جربي مرة ثانية.',
+  not_found: 'ما لگيت العمل. يمكن انحذف.',
   no_access: 'بعدچ ما عندچ رمز للكتيّب الكامل.',
   not_found: 'هذا الشي ما موجود.'
 };
@@ -86,4 +93,31 @@ A.pwToggle = function(root){
   });
 };
 
+/* Images: re-drawn in the browser (strips GPS/EXIF), resized and compressed before upload. */
+A.resize = function(file, max, square){
+  return new Promise(function(res, rej){
+    if (!file || !(/^image\/(jpeg|png|webp)$/i.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name || ''))) return rej('bad_image');
+    if (file.size > 15e6) return rej('bad_image');
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth, h = img.naturalHeight, sx = 0, sy = 0, sw = w, sh = h;
+      if (square) { var m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; }
+      var s = Math.min(1, max / Math.max(sw, sh)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(sw * s)); c.height = Math.max(1, Math.round(sh * s));
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      var limit = square ? 380000 : 1700000, out = '';
+      [0.86, 0.76, 0.64, 0.52].some(function(q){
+        out = c.toDataURL('image/webp', q);
+        if (out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/jpeg', q);
+        return out.length <= limit;
+      });
+      if (out.length > limit) return rej('bad_image');
+      res(out);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej('bad_image'); };
+    img.src = url;
+  });
+};
 })();
