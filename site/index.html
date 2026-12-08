@@ -123,6 +123,12 @@ section.s{padding:56px 0}
 .soon h4{margin:0;font-size:16.5px;font-weight:600}
 .soon span{font-size:13px;color:var(--muted)}
 
+.acc-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.soon .c.live{border-style:solid;border-color:var(--line);background:#fffaf6}
+.soon .c.live .ph{height:150px}
+.acc-live{display:block!important;max-width:760px;margin-left:auto!important;margin-right:auto!important;text-align:center}
+.acc-live .sh{text-align:center!important}
+.acc-cta{justify-content:center}
 /* booklet */
 .book{display:grid;gap:26px;align-items:center}
 .cover{height:auto;width:min(70vw,300px);margin:0 auto;transform:rotate(-3deg);border-radius:6px;box-shadow:0 22px 40px rgba(89,17,20,.28);border:6px solid #fffaf6}
@@ -487,7 +493,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="wrap">
     <a href="#top" aria-label="بندن"><span class="logo" style="height:30px"></span></a>
     <nav class="desk">
-      <a href="#programs">البرامج</a><a href="#booklet">الكتيّب</a><a href="#newsletter">النشرة</a><a href="#community">المجتمع</a><a href="#account">حسابي</a><a href="#faq">الأسئلة</a>
+      <a href="#programs">البرامج</a><a href="#booklet">الكتيّب</a><a href="#newsletter">النشرة</a><a href="#community">المجتمع</a><a href="../account/">حسابي</a><a href="#faq">الأسئلة</a>
     </nav>
     <div class="hd-end">
       <div class="bd-lang-slot" data-bd-lang></div>
@@ -506,7 +512,7 @@ footer .logo{height:40px;color:var(--red)}
     <a class="l" href="https://bndn.thewayl.com/" target="_blank" rel="noopener">المتجر <small>Wayl</small></a>
     <a class="l" href="#newsletter" onclick="dr.classList.remove('open')">النشرة الأحدية <small>كل أحد</small></a>
     <a class="l" href="#community" onclick="dr.classList.remove('open')">المجتمع <small>واتساب · إنستغرام</small></a>
-    <a class="l" href="#account" onclick="dr.classList.remove('open')">حسابي <small>قريباً</small></a>
+    <a class="l" href="../account/" onclick="dr.classList.remove('open')">حسابي</a>
     <a class="l" href="#faq" onclick="dr.classList.remove('open')">الأسئلة والدعم <small>إحنا هنا</small></a>
     <a class="btn cream block" href="#programs" onclick="dr.classList.remove('open')">اختاري مساحتچ</a>
   </div>
@@ -623,7 +629,7 @@ footer .logo{height:40px;color:var(--red)}
         <span class="bwc-arch"><span class="bwc-in"><span class="bwc-title">نقاط قوتك</span><span class="bwc-kick"><b>ورشة جماعية</b><i> · </i><b>رسم وكتابة</b><i> · </i><b>نكتشف بيها نقاط قوتنا</b></span></span></span>
         <span class="btn cream block bwc-btn">شوفي التفاصيل</span>
       </a>
-      <div class="c"><div class="ph" style="background-image:url(assets/candle.jpg)"></div><h4>الكروشيه والأعمال اليدوية</h4><span>قريباً</span></div>
+      <div class="c live"><div class="ph" style="background-image:url(assets/candle.jpg)"></div><h4>الكروشيه والأعمال اليدوية</h4></div>
     </div>
   </div>
 </section>
@@ -703,20 +709,9 @@ footer .logo{height:40px;color:var(--red)}
 
 <!-- ACCOUNT CONCEPT -->
 <section class="s" id="account" style="padding-top:10px">
-  <div class="wrap acc">
-    <div class="sh"><span class="concept">قريباً</span><h2>حسابي</h2><p>مكان واحد تلاقين بيه برامجچ وكتيّباتچ، ورمز الوصول، ووين وصلتِ بالقراءة.</p></div>
-    <div>
-      <div class="phone">
-        <div class="ah velvet"><div><span>هلا بيچ</span><b>حسابي في بندن</b></div><div class="av">ب</div></div>
-        <div class="ab">
-          <div class="lbl">كتيّباتي</div>
-          <div class="item"><img src="assets/cover.webp" alt="غلاف كتيّب كورس فنّ الفراغ" width="1100" height="1556" loading="lazy" decoding="async"><div class="t"><b>كتيّبچ هنا</b><span>تقدّمچ بالقراءة يطلع هنا</span><div class="bar"><i style="width:0"></i></div></div><span class="mini">قريباً</span></div>
-          <div class="lbl">برامجي</div>
-          <div class="item"><div class="ic">—</div><div class="t"><b>برنامجچ هنا</b><span>تفاصيل اشتراكچ تطلع هنا</span></div></div>
-          <div class="codebox">رمز الوصول يوصلچ على الإيميل، ويشتغل على جهازين كحد أقصى.</div>
-        </div>
-      </div>
-      <div class="ex">معاينة للتصميم فقط، الحساب قريباً</div>
+  <div class="wrap acc acc-live">
+    <div class="sh"><h2>حسابي</h2><p>مكان واحد تلاقين بيه برامجچ وكتيّباتچ، ورسالتچ من بنين، وملفچ.</p>
+      <div class="acc-cta"><a class="btn red" href="../account/">ادخلي لحسابچ</a><a class="btn line" href="../account/signup/">سوي حساب جديد</a></div>
     </div>
   </div>
 </section>

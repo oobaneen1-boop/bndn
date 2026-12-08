@@ -61,12 +61,10 @@ function render(){
   if (me.programs.indexOf('wateera') > -1) item('وتيرة', 'وتيرة أنسيات', 'هديتچ ورسالتچ محفوظة هنا', ['مكتملة']);
   if (me.faragh) item('فراغ', 'كورس فنّ الفراغ', 'الكتيّب الكامل', ['مفتوح']);
   item('ع', 'علمودك', 'خدمة فردية، تنصمم إلچ حسب وقتچ وهدفچ', ['تعرّفي', 'wait'], '../vip/');
-  item('ت', 'ترنيمة', 'تفاصيل البرنامج تظهر هنا إذا اشتركتِ', ['قريباً', 'wait'], '../site/#programs');
   if (u.admin) {
-    item('✓', 'مراجعة أعمال المعرض', 'هاي إلچ إنتِ بس', ['افتحي'], 'review/', 'rvlink');
-    BA.call('art_pending').then(function(r){ if (r.ok && r.pending.length) { var m = P.querySelector('.rvlink .mini'); if (m) m.textContent = r.pending.length + ' بالانتظار'; } });
+    item('✓', 'إدارة أعمال المعرض', 'هاي إلچ إنتِ بس', ['افتحي'], 'review/', 'rvlink');
+    BA.call('art_pending').then(function(r){ if (r.ok && r.pending.length) { var m = P.querySelector('.rvlink .mini'); if (m) m.textContent = (r.pending.length + r.live.length) + ' عمل'; } });
   }
-  item('—', 'برامج بعد', 'أي برنامج جديد تشتركين بيه يطلعلچ هنا', null, null, 'soon');
   // profile
   $('pfName').value = u.name; $('pfBio').value = u.bio || ''; count();
   // artist
@@ -78,7 +76,7 @@ function pressArtist(v){
   document.querySelectorAll('[data-artist]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.artist === v); });
   $('artYes').hidden = v !== 'yes';
 }
-var STATUS = {'بانتظار المراجعة': ['بانتظار المراجعة', 'wait'], 'منشور': ['منشور بالمعرض', ''], 'مرفوض': ['ما انقبل هالمرة', 'no']};
+var STATUS = {'بانتظار المراجعة': ['بعده ما انعرض', 'wait'], 'منشور': ['منشور بالمعرض', ''], 'مرفوض': ['انشحب من المعرض', 'no']};
 function works(){
   var W = $('works'); W.innerHTML = '';
   if (!me.art.length) { W.innerHTML = '<p class="hint">بعدچ ما رفعتي أعمال.</p>'; return; }
@@ -160,7 +158,7 @@ $('artForm').addEventListener('submit', async function(ev){
   BA.busy(b, false);
   if (!r.ok) return BA.say($('artErr'), BA.msg(r.why));
   artData = ''; $('artPrev').hidden = true; $('artDropT').textContent = 'اختاري صورة العمل'; $('artTitle').value = ''; $('artNote').value = '';
-  BA.say($('artErr'), 'وصل عملچ 🤍 ينعرض بالمعرض بعد ما تراجعه بنين.', true);
+  BA.say($('artErr'), r.status === 'منشور' ? 'وصل عملچ 🤍 وصار بالمعرض.' : 'وصل عملچ 🤍', true);
   await load();
 });
 boot();
