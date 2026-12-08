@@ -33,10 +33,10 @@ function card(a, live){
   return el;
 }
 function sync(){
-  $('pending').hidden = false;
-  if (!$('pending').children.length) { var e = document.createElement('p'); e.className = 'gal-state'; e.textContent = 'ماكو أعمال تنتظر هسه 🤍'; $('pending').appendChild(e); }
-  else { var s = $('pending').querySelector('.gal-state'); if (s && $('pending').children.length > 1) s.remove(); }
-  $('liveWrap').hidden = !$('live').children.length;
+  var nP = $('pending').querySelectorAll('.rv').length, nL = $('live').querySelectorAll('.rv').length;
+  $('pending').hidden = nP === 0;                       // only older works still waiting (before auto-publish)
+  $('liveWrap').hidden = nL === 0;
+  var e = $('none'); if (e) e.hidden = !(nP === 0 && nL === 0);
 }
 async function boot(){
   if (!BA.session()) { location.replace('../login/'); return; }
