@@ -132,6 +132,12 @@ section.s{padding:56px 0}
 .soon a.c.live{display:flex;flex-direction:column;justify-content:center;align-items:center;text-decoration:none;color:inherit}
 .soon a.c.live .ph{flex:none;width:100%}
 .soon .c.live .cr-btn{display:inline-flex;margin-top:12px;min-height:42px;padding:6px 18px;font-size:14.5px}
+/* laptop: handmade card photo fills the height of the workshop tile beside it */
+@media(min-width:600px) and (max-width:899px){.soon .c.live .ph{height:240px}}
+@media(min-width:900px){
+  .soon a.c.live{justify-content:flex-start}
+  .soon a.c.live .ph{flex:1 1 auto;height:auto;min-height:230px}
+}
 /* booklet */
 .book{display:grid;gap:26px;align-items:center}
 .cover{height:auto;width:min(70vw,300px);margin:0 auto;transform:rotate(-3deg);border-radius:6px;box-shadow:0 22px 40px rgba(89,17,20,.28);border:6px solid #fffaf6}

@@ -51,8 +51,8 @@ h2{font-family:Amiri,"Times New Roman",serif;font-weight:400;font-size:26px;colo
 .q.err{border-color:#ffb3a8;box-shadow:0 0 0 3px rgba(255,179,168,.45),0 8px 24px rgba(20,0,5,.3)}
 .q .em{display:none;color:#ffd2c9;font-size:14px;margin-top:4px}
 .q.err .em{display:block}
-textarea,input[type=text],input[type=tel]{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:17px;padding:8px 2px;outline:none;resize:none;-webkit-appearance:none;appearance:none;caret-color:var(--accent);text-shadow:none}
-input[type=tel]{direction:ltr;text-align:right}
+textarea,input[type=text],input[type=tel],input[type=email]{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:17px;padding:8px 2px;outline:none;resize:none;-webkit-appearance:none;appearance:none;caret-color:var(--accent);text-shadow:none}
+input[type=tel],input[type=email]{direction:ltr;text-align:right}
 textarea{min-height:78px;line-height:1.9}
 textarea:focus,input:focus{border-bottom-color:var(--accent)}
 ::placeholder{color:rgba(248,237,229,.5)}
@@ -368,7 +368,7 @@ footer .wordmark{display:inline-block;height:26px;width:auto;vertical-align:midd
    (Deploy ← Manage deployments ← Edit ← New version)، فيبقى نفس الرابط ويكتب بورقة جديدة بنفس الجدول. */
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbwJOIBYomwOxDCAR0Qe4PQ_k4cjO03-15JPN9Pv-Do7ZBOgCGH_q-1ScaQD6wvsQXQJcQ/exec";
 var FORM_ID = "wateera-register", VERSION = "1";
-var Q = [{"k": "name", "l": "اسمچ، أو الاسم اللي تحبين أناديچ بيه", "ac": "name"}, {"k": "whatsapp", "l": "رقم الواتساب", "h": "ويا رمز الدولة، عليه نتواصل حتى نأكد مقعدچ.", "tel": 1, "ac": "tel", "ph": "+964 7xx xxx xxxx", "e": "اكتبي رقم صحيح ويا رمز الدولة"}, {"k": "age", "l": "العمر", "ph": ""}, {"k": "city", "l": "المدينة"}, {"k": "feel", "l": "شنو تحسين بيومچ هالأيام؟", "h": "اختاري كل شي يشبهچ.", "c": ["شغف انطفى أو صار ثقيل", "ركض ما يوگف، وأحتاج أهدّي", "شغف إلي بس ما عندي رفقة تشبهني", "تحديات شايلتها وحدي", "أحتاج مساحة آمنة تسمعني بلا أحكام"], "multi": 1, "stack": 1}, {"k": "passion", "l": "شنو تحبين تعيشين بالجلسات؟", "h": "اختاري وحدة أو أكثر.", "c": ["كتابة", "رسم", "حياكة", "قراءة", "تخطيط", "شي ثاني"], "multi": 1}, {"k": "lighten", "l": "شنو تحبين تخففين داخل الدائرة؟", "h": "سطر واحد يكفي.", "long": 1, "opt": 1}, {"k": "commit", "l": "الدائرة تطول شهرين، بجلستين كل أسبوع. وقتچ يسمح؟", "c": ["إي، آني مستعدة", "بعدني مو متأكدة"]}, {"k": "payplan", "l": "طريقة الدفع اللي تناسبچ", "c": ["دفعتين شهرية · 67,500 دينار", "المبلغ كامل من البداية · 135,000 دينار"]}];
+var Q = [{"k": "name", "l": "اسمچ، أو الاسم اللي تحبين أناديچ بيه", "ac": "name"}, {"k": "whatsapp", "l": "رقم الواتساب", "h": "ويا رمز الدولة، عليه نتواصل حتى نأكد مقعدچ.", "tel": 1, "ac": "tel", "ph": "+964 7xx xxx xxxx", "e": "اكتبي رقم صحيح ويا رمز الدولة"}, {"k": "email", "l": "إيميلچ", "email": 1, "ac": "email", "ph": "name@email.com", "e": "الإيميل مو واضح، تأكدي منه"}, {"k": "age", "l": "العمر", "ph": ""}, {"k": "city", "l": "المدينة"}, {"k": "feel", "l": "شنو تحسين بيومچ هالأيام؟", "h": "اختاري كل شي يشبهچ.", "c": ["شغف انطفى أو صار ثقيل", "ركض ما يوگف، وأحتاج أهدّي", "شغف إلي بس ما عندي رفقة تشبهني", "تحديات شايلتها وحدي", "أحتاج مساحة آمنة تسمعني بلا أحكام"], "multi": 1, "stack": 1}, {"k": "passion", "l": "شنو تحبين تعيشين بالجلسات؟", "h": "اختاري وحدة أو أكثر.", "c": ["كتابة", "رسم", "حياكة", "قراءة", "تخطيط", "شي ثاني"], "multi": 1}, {"k": "lighten", "l": "شنو تحبين تخففين داخل الدائرة؟", "h": "سطر واحد يكفي.", "long": 1, "opt": 1}, {"k": "commit", "l": "الدائرة تطول شهرين، بجلستين كل أسبوع. وقتچ يسمح؟", "c": ["إي، آني مستعدة", "بعدني مو متأكدة"]}, {"k": "payplan", "l": "طريقة الدفع اللي تناسبچ", "c": ["دفعتين شهرية · 67,500 دينار", "المبلغ كامل من البداية · 135,000 دينار"]}];
 var $=function(s){return document.querySelector(s)}, KEY="bndn-"+FORM_ID;
 var ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
@@ -392,13 +392,13 @@ Q.forEach(function(q){
   }else{
     var tag=q.long?"textarea":"input";
     box.innerHTML='<label class="l" for="f_'+q.k+'">'+esc(q.l)+(q.opt?' <span class="opt">(اختياري)</span>':'')+'</label>'+(q.h?'<span class="help">'+esc(q.h)+'</span>':'')+
-      '<'+tag+' id="f_'+q.k+'"'+(q.long?' rows="3"':' type="'+(q.tel?"tel":"text")+'"')+(q.ac?' autocomplete="'+q.ac+'"':'')+(q.tel?' inputmode="tel" dir="ltr"':'')+(q.ph?' placeholder="'+esc(q.ph)+'"':'')+(q.long?'></textarea>':'>')+'<span class="em">'+esc(q.e||"هاي الخانة نحتاجها")+'</span>';
+      '<'+tag+' id="f_'+q.k+'"'+(q.long?' rows="3"':' type="'+(q.tel?"tel":q.email?"email":"text")+'"')+(q.ac?' autocomplete="'+q.ac+'"':'')+(q.tel?' inputmode="tel" dir="ltr"':'')+(q.email?' inputmode="email" dir="ltr"':'')+(q.ph?' placeholder="'+esc(q.ph)+'"':'')+(q.long?'></textarea>':'>')+'<span class="em">'+esc(q.e||"هاي الخانة نحتاجها")+'</span>';
     var f=box.querySelector(tag);f.value=ST[q.k]||"";
     f.addEventListener("input",function(){ST[q.k]=f.value;box.classList.remove("err");save()});
   }
   qs.appendChild(box)});
 function val(q){var v=ST[q.k];return Array.isArray(v)?v.join("، "):String(v||"").trim()}
-function ok(q){var v=val(q);if(q.opt)return true;if(!v)return false;if(q.tel)return v.replace(/\D/g,"").length>=8;return true}
+function ok(q){var v=val(q);if(q.opt)return true;if(!v)return false;if(q.tel)return v.replace(/\D/g,"").length>=8;if(q.email)return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)&&v.length<=120;return true}
 var note=$("#note");
 function compose(){var o="وتيرة أنسيات · استمارة التسجيل\n";Q.forEach(function(q){var v=val(q);if(v)o+="\n"+q.l+"\n"+v+"\n"});return o}
 $("#form").addEventListener("submit",function(e){
