@@ -43,7 +43,7 @@
         '</div><span class="bdc-sr" aria-live="off" data-sr></span></div>' +
         '<a class="bdc-cta" href="'+URL+'" target="_blank" rel="noopener">اطلبي الكتيّب الآن</a>' +
         '<button class="bdc-later" type="button" data-close>ربما لاحقاً</button>' +
-        '<div class="bdc-after">بعد 31 كانون الأول يرجع السعر 29,000 دينار</div>' +
+        '<div class="bdc-after">بعد ٣١ شهر ١٢ يرجع السعر 29,000 دينار</div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(el);
