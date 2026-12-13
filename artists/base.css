@@ -1,0 +1,45 @@
+/* أساس صفحات الفنانات: نفس خطوط وألوان ومكوّنات الموقع (site/index.html) */
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:300;src:url(../site/assets/IBMPlexSansArabic-Light.ttf)}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;src:url(../site/assets/IBMPlexSansArabic-Regular.ttf)}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;src:url(../site/assets/IBMPlexSansArabic-Medium.ttf)}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;src:url(../site/assets/IBMPlexSansArabic-SemiBold.ttf)}
+@font-face{font-family:Sultani;src:url(../site/assets/Sultani-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--cream:#f8ede5;--rose:#dfc1ba;--red:#591114;--ink:#591114;--muted:#8a4a4c;--line:rgba(89,17,20,.16)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:400;color:var(--ink);background:var(--cream) url(../site/assets/paper.jpg) repeat;background-size:420px auto;line-height:1.9;font-size:16px;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.logo{display:inline-block;background:currentColor;-webkit-mask:url(../site/assets/logo.svg) center/contain no-repeat;mask:url(../site/assets/logo.svg) center/contain no-repeat;aspect-ratio:1027/502}
+.velvet{background:#591114 url(../site/assets/velvet.jpg) repeat;background-size:360px auto;color:var(--cream);position:relative}
+.velvet::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(255,220,210,.10),transparent 60%),linear-gradient(rgba(40,0,5,.08),rgba(40,0,5,.25));pointer-events:none;border-radius:inherit}
+.velvet>*{position:relative}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.demo-bar{background:var(--rose);color:var(--red);text-align:center;font-size:13px;padding:7px 14px;font-weight:500;line-height:1.7}
+header{position:sticky;top:0;z-index:30;background:rgba(248,237,229,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+header .logo{height:30px;color:var(--red)}
+nav.desk{display:none;gap:26px;font-size:15px;font-weight:500}
+nav.desk a{text-decoration:none;opacity:.85}
+.back{font-size:14.5px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16.5px;border:1px solid transparent;transition:transform .15s;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.cream{background:var(--cream);color:var(--red);box-shadow:0 8px 22px rgba(20,0,5,.3)}
+.btn.red{background:var(--red) url(../site/assets/velvet.jpg);background-size:240px auto;color:var(--cream);box-shadow:0 6px 16px rgba(89,17,20,.25)}
+.btn.line{border-color:var(--red);color:var(--red);background:transparent}
+.sh{text-align:center;margin-bottom:28px}
+.sh .k{font-size:13px;color:var(--muted);letter-spacing:.05em}
+.sh h2{font-size:27px;font-weight:600;margin:2px 0 4px;line-height:1.5}
+.sh p{margin:0 auto;color:var(--muted);max-width:30em;font-weight:300}
+footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom));text-align:center}
+footer .logo{height:40px;color:var(--red)}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:16px 0;font-size:14.5px}
+.flinks a{text-decoration:none}
+.copy{font-size:13px;color:var(--muted)}
+@media(min-width:900px){
+  body{font-size:17px}
+  nav.desk{display:flex}
+  header .wrap{height:72px} header .logo{height:34px}
+  .sh h2{font-size:36px}
+}

@@ -1,0 +1,69 @@
+/* مكوّنات معرض الفنانات (بطاقة متراكبة + صفحة الفنانة). بادئة ag- / ap- حتى ما تتصادم وياها صفحة الرئيسية */
+.ag-grid{display:grid;gap:22px;max-width:440px;margin:0 auto}
+.ag-card{display:block;text-decoration:none;color:var(--red);border-radius:28px;overflow:hidden;background:#591114 url(../site/assets/velvet.jpg) repeat;background-size:360px auto;border:1px solid var(--line);box-shadow:0 14px 34px rgba(89,17,20,.18);transition:transform .2s}
+.ag-card:hover{transform:translateY(-3px)}
+.ag-stack{position:relative;aspect-ratio:4/3.1;overflow:hidden}
+.ag-i{position:absolute;width:42%;aspect-ratio:4/5;object-fit:cover;border:5px solid #fffaf6;border-radius:8px;box-shadow:0 10px 24px rgba(20,0,5,.45);background:var(--rose)}
+.ag-i.front{left:50%;top:9%;margin-left:-21%;z-index:3}
+.ag-i.mid{left:9%;top:5%;transform:rotate(-7deg);z-index:2}
+.ag-i.back{right:9%;top:7%;transform:rotate(6deg);z-index:1}
+.ag-stack>.ag-i:only-of-type{width:46%;margin-left:-23%}
+.ag-badge{position:absolute;top:12px;right:12px;z-index:5;background:var(--cream);color:var(--red);font-size:12.5px;font-weight:600;padding:2px 12px;border-radius:999px;line-height:1.7}
+.ag-plate{position:relative;z-index:6;margin:-46px 12px 12px;padding:18px 20px 16px;border-radius:22px;background:rgba(255,250,246,.97);box-shadow:0 10px 26px rgba(20,0,5,.28);text-align:right}
+.ag-plate h3{margin:0;font-family:Sultani,"IBM Plex Sans Arabic",serif;font-weight:700;font-size:26px;line-height:1.5}
+.ag-meta{margin:0 0 6px;color:var(--muted);font-size:14.5px}
+.ag-bio{margin:0 0 8px;font-size:15px;line-height:1.85;font-weight:300}
+.ag-go{font-weight:600;font-size:14.5px}
+/* صف بالرئيسية: سحب أفقي على الجوال */
+.ag-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 18px;margin:0 -22px;scrollbar-width:none}
+.ag-row::-webkit-scrollbar{display:none}
+.ag-row .ag-card{flex:0 0 84%;max-width:380px;scroll-snap-align:center}
+.ag-more{text-align:center;margin-top:10px}
+.ag-hero{padding:46px 0 52px;text-align:center;overflow:hidden}
+.ag-hero h1{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-weight:700;font-size:40px;line-height:1.4;margin:6px 0 6px}
+.ag-hero p{margin:0 auto;color:var(--rose);max-width:28em;font-weight:300}
+.ag-hero .eyebrow{font-size:13px;letter-spacing:.06em;color:var(--rose)}
+.ag-list{padding:40px 0 20px}
+.ag-cta{text-align:center;padding:26px 0 10px}
+.ag-cta p{margin:0 0 14px;color:var(--muted)}
+.ag-empty{text-align:center;padding:60px 0;color:var(--muted)}
+/* صفحة الفنانة */
+.ap-head{display:grid;gap:26px;padding:34px 0 20px}
+.ap-col{background:#591114 url(../site/assets/velvet.jpg) repeat;background-size:360px auto;border-radius:28px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(89,17,20,.18);overflow:hidden}
+.ap-stack{aspect-ratio:4/3.6}
+.ap-stack .ag-i{width:44%}
+.ap-stack .ag-i.front{margin-left:-22%;top:10%}
+.ap-txt{text-align:right}
+.ap-k{margin:0;color:var(--muted);font-size:14.5px}
+.ap-name{font-family:Sultani,"IBM Plex Sans Arabic",serif;font-weight:700;font-size:38px;line-height:1.4;margin:0 0 6px}
+.ap-bio{margin:0 0 18px;font-size:16.5px;font-weight:300;line-height:2}
+.ap-act{display:flex;flex-direction:column;gap:12px;max-width:380px}
+.ap-works{padding:34px 0 30px}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ap-work{margin:0;background:rgba(255,252,249,.85);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(89,17,20,.08)}
+.ap-work img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ap-work figcaption{padding:10px 14px 14px;display:grid;gap:2px}
+.ap-work b{font-weight:600;font-size:15.5px;line-height:1.6}
+.ap-work span{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.7}
+@media(min-width:600px){
+  .ag-grid{grid-template-columns:1fr 1fr;max-width:none}
+  .ap-grid{gap:18px}
+}
+@media(min-width:600px) and (max-width:899px){
+  .ag-grid>.ag-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}
+}
+@media(min-width:900px){
+  .ag-grid{grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+  .ag-grid .ag-card:nth-child(3n+2){margin-top:38px}
+  .ag-row{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0;margin:0;align-items:start}
+  .ag-row .ag-card{flex:none;max-width:none}
+  .ag-row .ag-card:nth-child(3n+2){margin-top:38px}
+  .ag-hero{padding:76px 0 84px}
+  .ag-hero h1{font-size:56px}
+  .ap-head{grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;padding:56px 0 30px}
+  .ap-name{font-size:52px}
+  .ap-bio{font-size:18px}
+  .ap-act{flex-direction:row;flex-wrap:wrap;max-width:none}
+  .ap-grid{grid-template-columns:repeat(4,1fr)}
+  .ap-grid .ap-work:nth-child(even){margin-top:26px}
+}
