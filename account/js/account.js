@@ -70,7 +70,7 @@ function render(){
   // artist
   pressArtist(u.is_artist);
   $('artName').value = $('artName').value || u.name;
-  works();
+  works(); loadProfile(u);
 }
 function pressArtist(v){
   document.querySelectorAll('[data-artist]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.artist === v); });
@@ -92,6 +92,21 @@ function works(){
     W.appendChild(el);
     BA.call('art_img', {id: a.id}).then(function(r){ if (r.ok) { var i = document.createElement('img'); i.src = r.data; i.alt = ''; el.querySelector('.thumb').appendChild(i); } });
   });
+}
+var PSTAT = {'بانتظار المراجعة': ['ملفچ وصل، وينعرض بعد ما بنين تشوفه.', ''], 'منشور': ['ملفچ منشور بالمعرض.', 'live'], 'مرفوض': ['ملفچ ما انقبل هالمرة. عدّليه وارسليه مرة ثانية.', 'no']};
+function apCount(){ $('apBioCount').textContent = $('apBio').value.length + ' / 400'; }
+function showPStatus(st, link){
+  var el = $('apStatus'); if (!st) { el.hidden = true; return; }
+  var t = PSTAT[st] || [st, '']; el.className = 'ap-status ' + t[1]; el.textContent = t[0]; el.hidden = false;
+  if (st === 'منشور' && link) { var a = document.createElement('a'); a.href = link; a.textContent = ' شوفي صفحتچ'; el.appendChild(a); }
+}
+async function loadProfile(u){
+  $('apName').value = $('apName').value || u.name;
+  var r = await BA.call('artist_get'); if (!r.ok || !r.profile) { apCount(); return; }
+  var p = r.profile;
+  $('apName').value = p.name; $('apKind').value = p.kind; $('apBio').value = p.bio; $('apIg').value = p.instagram; $('apWa').value = p.whatsapp; $('apEmail').value = p.email || '';
+  $('artName').value = p.name; apCount();
+  showPStatus(p.status, '../artists/artist/?c=' + encodeURIComponent(p.name));
 }
 function count(){ $('bioCount').textContent = $('pfBio').value.length + ' / 280'; }
 
@@ -142,6 +157,17 @@ document.querySelectorAll('[data-artist]').forEach(function(b){
     var r = await BA.call('profile', {is_artist: v}); if (r.ok) me.user.is_artist = v;
   });
 });
+$('apBio').addEventListener('input', apCount);
+$('apForm').addEventListener('submit', async function(ev){
+  ev.preventDefault();
+  var b = $('apGo'); BA.say($('apErr'), '');
+  BA.busy(b, true, 'نحفظ…');
+  var r = await BA.call('artist_save', {name: $('apName').value, kind: $('apKind').value, bio: $('apBio').value, instagram: $('apIg').value, whatsapp: $('apWa').value, email: $('apEmail').value});
+  BA.busy(b, false);
+  if (!r.ok) return BA.say($('apErr'), BA.msg(r.why));
+  $('artName').value = $('apName').value.trim(); showPStatus(r.status);
+  BA.say($('apErr'), 'انحفظ ملفچ 🤍', true);
+});
 var artData = '';
 $('artIn').addEventListener('change', async function(){
   var f = this.files && this.files[0]; if (!f) return; BA.say($('artErr'), '');
@@ -152,9 +178,8 @@ $('artForm').addEventListener('submit', async function(ev){
   ev.preventDefault();
   var b = $('artGo'); BA.say($('artErr'), '');
   if (!artData) return BA.say($('artErr'), 'اختاري صورة العمل أول.');
-  if (!$('artTitle').value.trim()) return BA.say($('artErr'), BA.msg('bad_title'));
   BA.busy(b, true, 'نرسل…');
-  var r = await BA.call('art_submit', {image: artData, title: $('artTitle').value, note: $('artNote').value, artist: $('artName').value});
+  var r = await BA.call('art_submit', {image: artData, title: $('artTitle').value.trim() || 'عمل', note: $('artNote').value, artist: $('artName').value});
   BA.busy(b, false);
   if (!r.ok) return BA.say($('artErr'), BA.msg(r.why));
   artData = ''; $('artPrev').hidden = true; $('artDropT').textContent = 'اختاري صورة العمل'; $('artTitle').value = ''; $('artNote').value = '';

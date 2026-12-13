@@ -218,3 +218,9 @@ footer .flinks a{text-decoration:none;color:var(--muted)}
   .gal-grid{columns:3 240px;column-gap:20px}
   .art{margin-bottom:20px}
 }
+/* v5: ملف الفنانة */
+.step{font-size:16px;font-weight:600;margin:20px 0 4px}
+.ap-status{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(223,193,186,.28);font-size:14px;line-height:1.8}
+.ap-status.live{background:rgba(89,17,20,.08)}
+.ap-status.no{background:rgba(89,17,20,.12)}
+.ap-status a{font-weight:600}

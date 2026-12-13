@@ -76,3 +76,16 @@
 .ap-comm{padding:34px 0 0;text-align:center}
 .ap-ph{width:100%;aspect-ratio:4/5;background:var(--rose)}
 .ap-ph img{width:100%;height:100%;object-fit:cover}
+/* زر مشاركة الملف */
+.ap-share{position:relative;margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ap-share-btn{font:inherit;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--rose);background:rgba(255,252,249,.9);color:var(--red);font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 4px 12px rgba(89,17,20,.08)}
+.ap-share-btn:active{transform:translateY(1px)}
+.ap-share-btn svg{flex:none}
+.ap-share-menu{display:flex;flex-wrap:wrap;gap:8px}
+.ap-share-menu[hidden]{display:none}
+.ap-share-opt{font:inherit;display:inline-flex;align-items:center;min-height:42px;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--red);font-size:14.5px;font-weight:500;text-decoration:none;cursor:pointer}
+.ap-ph{width:100%;aspect-ratio:4/5;background:var(--rose);overflow:hidden}
+.ap-ph img{width:100%;height:100%;object-fit:cover}
+.ap-nocover{grid-template-columns:1fr!important;text-align:center}
+.ap-nocover .ap-txt{text-align:center}
+.ap-nocover .ap-act,.ap-nocover .ap-share{justify-content:center;align-items:center;margin-left:auto;margin-right:auto}

@@ -5,7 +5,7 @@ function card(a, live){
   var el = document.createElement('article'); el.className = 'rv';
   el.innerHTML = '<div class="rv-ph"></div><div class="rv-b"><b></b><span class="by"></span><p class="nt"></p><small class="meta"></small>' +
     (live ? '<div class="rv-act"><button type="button" class="btn line small no">اسحبيه من المعرض</button></div>' :
-    '<label class="field rn" hidden><span>سبب بسيط للبنت (اختياري)</span><input maxlength="200" placeholder="مثلاً: الصورة بيها وجه"></label>' +
+    '<label class="field rn" hidden><span>سبب بسيط للبنت (اختياري)</span><input maxlength="200" placeholder="اكتبي سبب قصير إذا تحبين"></label>' +
     '<div class="rv-act"><button type="button" class="btn small ok">انشريه بالمعرض</button><button type="button" class="btn line small no">مو هالمرة</button></div>') +
     '<p class="err" role="alert" hidden></p></div>';
   el.querySelector('b').textContent = a.title;
