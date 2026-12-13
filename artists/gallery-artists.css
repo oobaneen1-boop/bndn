@@ -1,0 +1,12 @@
+/* معرض المجتمع: بطاقات الفنانات */
+.cg-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
+.cg-tile{flex:0 0 calc(50% - 7px)}
+.cg-tile{display:block;text-decoration:none;color:var(--red);background:rgba(255,252,249,.92);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 24px rgba(89,17,20,.08)}
+.cg-tile-ph{aspect-ratio:4/5;background:#591114 url(../site/assets/velvet.jpg) repeat;background-size:240px auto;overflow:hidden}
+.cg-tile-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cg-tile-name{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 10px 14px;font-size:17px;font-weight:600;text-align:center;line-height:1.5}
+.cg-badge{background:var(--rose);color:var(--red);font-size:12px;font-weight:600;padding:0 10px;border-radius:999px}
+.cg-all{text-align:center;margin:30px 0 10px}
+.gal .gal-state:empty{display:none}
+@media(min-width:700px){.cg-tiles{gap:20px}.cg-tile{flex-basis:calc(33.333% - 14px)}.cg-tile-name{font-size:19px}}
+@media(min-width:1000px){.cg-tiles{gap:24px}.cg-tile{flex-basis:calc(25% - 18px)}}

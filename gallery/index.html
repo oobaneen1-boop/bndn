@@ -10,6 +10,7 @@
   <title>معرض المجتمع | بندن</title>
   <link rel="icon" href="../site/assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../account/styles.css">
+  <link rel="stylesheet" href="../artists/gallery-artists.css">
 </head>
 <body class="gal">
 <header>
@@ -25,12 +26,13 @@
   <div class="wrap">
     <section class="gal-head">
       <h1 class="sultani">معرض المجتمع</h1>
-      <p>أعمال من بنات مجتمعنا، بدون وجوه.</p>
+      <p>أعمال من بنات مجتمعنا، بدون وجوه. اختاري فنانة وشوفي ملفها: نبذة عنها، أعمالها وشرحها، وطريقة التواصل وياها.</p>
       <a class="btn line small" href="../account/#artist">إنتِ فنانة؟ اعرضي أعمالچ</a>
     </section>
-    <p class="gal-state" id="state" aria-live="polite">لحظة، نجيب الأعمال…</p>
-    <div class="gal-grid" id="grid"></div>
-  </div>
+    <div class="cg-tiles" id="cgArtists"></div>
+    <p class="gal-state" id="state" aria-live="polite" hidden></p>
+    <div class="gal-grid" id="grid" hidden></div>
+    <div class="cg-all"><a class="btn line small" href="../artists/">شوفي كل الفنانات</a></div>
 </main>
 <footer>
   <span class="logo" aria-hidden="true"></span>
@@ -39,5 +41,7 @@
 <script src="../account/config.js"></script>
 <script src="../account/js/api.js"></script>
 <script src="../account/js/gallery.js"></script>
+<script src="../artists/artists-data.js"></script>
+<script src="../artists/gallery-artists.js"></script>
 </body>
 </html>
