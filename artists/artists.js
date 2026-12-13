@@ -5,22 +5,60 @@
   function waLink(a, msg) { var n = String(a.whatsapp || '').replace(/\D/g, ''); return n.length > 8 ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg) : ''; }
 
   function card(a, root) {
-    var c = el('a', 'ag-card'); c.href = root + 'artist/?a=' + encodeURIComponent(a.slug);
+    var c = el('a', 'ag-card'); c.href = a.href || (root + 'artist/?a=' + encodeURIComponent(a.slug));
     var st = el('div', 'ag-stack'), pos = ['front', 'mid', 'back'];
     (a.cover || []).slice(0, 3).forEach(function (s, i) { st.appendChild(img(s, root, 'ag-i ' + pos[i])); });
-    if (a.example) st.appendChild(el('span', 'ag-badge', 'مثال'));
     c.appendChild(st);
     var p = el('div', 'ag-plate');
     p.appendChild(el('h3', '', a.name));
-    p.appendChild(el('p', 'ag-meta', [a.tag, a.place].filter(Boolean).join(' · ')));
-    p.appendChild(el('p', 'ag-bio', a.bio));
+    var meta = [a.tag, a.place].filter(Boolean).join(' · '); if (meta) p.appendChild(el('p', 'ag-meta', meta));
+    if (a.bio) p.appendChild(el('p', 'ag-bio', a.bio));
     p.appendChild(el('span', 'ag-go', 'شوفي صفحتها ←'));
     c.appendChild(p); return c;
   }
 
   function list(target, root, limit) {
-    var data = (window.BD_ARTISTS || []).slice(0, limit || 99);
-    data.forEach(function (a) { target.appendChild(card(a, root)); });
+    (window.BD_ARTISTS || []).slice(0, limit || 99).forEach(function (a) { target.appendChild(card(a, root)); });
+  }
+
+  function api() { return window.BNDN_ACCOUNTS_API || ''; }
+  function call(action, body) { body = body || {}; body.action = action; return fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  /* الفنانات الحقيقيات: كل فنانة إلها عمل منشور بالمعرض (نفس مصدر /gallery/) */
+  function realArtists() {
+    if (!api()) return Promise.resolve([]);
+    return call('gallery').then(function (g) {
+      var seen = {}, out = [];
+      (g && g.ok ? g.items : []).forEach(function (x) {
+        var n = String(x.artist || '').trim(); if (!n) return;
+        if (!seen[n]) { seen[n] = { name: n, ids: [] }; out.push(seen[n]); }
+        seen[n].ids.push(x.id);
+      });
+      return Promise.all(out.map(function (a) {
+        return call('artist_public', { name: a.name }).then(function (r) { a.profile = r && r.ok ? r.profile : null; }, function () { a.profile = null; }).then(function () {
+          return Promise.all(a.ids.slice(0, 3).map(function (id) { return call('art_img', { id: id }).then(function (x) { return x && x.ok ? x.data : null; }, function () { return null; }); }));
+        }).then(function (imgs) { a.imgs = imgs.filter(Boolean); return a; });
+      }));
+    }).catch(function () { return []; });
+  }
+  function emptyState(target, root) {
+    var base = root.replace(/artists\/$/, '');
+    var box = el('div', 'ag-empty-box');
+    box.appendChild(el('p', '', 'بعد ماكو فنانات معروضات. إذا إنتِ فنانة، اعرضي أعمالچ ويانا.'));
+    var b = el('a', 'btn line', 'إنتِ فنانة؟ اعرضي أعمالچ'); b.href = base + 'account/#artist'; box.appendChild(b);
+    target.appendChild(box); target.classList.add('ag-is-empty');
+  }
+  function listReal(target, root, limit) {
+    if (!target) return;
+    var cards = (window.BD_ARTISTS || []).map(function (a) { return card(a, root); });
+    return realArtists().then(function (list) {
+      list.forEach(function (a) {
+        var p = a.profile || {};
+        cards.push(card({ name: a.name, href: root + 'artist/?c=' + encodeURIComponent(a.name), cover: a.imgs, tag: p.kind, bio: p.bio }, root));
+      });
+      cards = cards.slice(0, limit || 99);
+      if (!cards.length) { emptyState(target, root); return; }
+      cards.forEach(function (c) { target.appendChild(c); });
+    });
   }
 
   var SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>';
@@ -54,7 +92,6 @@
     var st = el('div', 'ag-stack ap-stack'), pos = ['front', 'mid', 'back'], covers = [];
     var n = a.coverCount || (a.cover || []).length;
     for (var i = 0; i < Math.min(n, 3); i++) { var ci = img((a.cover || [])[i], root, 'ag-i ' + pos[i]); covers.push(ci); st.appendChild(ci); }
-    if (a.example) st.appendChild(el('span', 'ag-badge', 'مثال'));
     if (n) col.appendChild(st); else head.classList.add('ap-nocover');
     var tx = el('div', 'ap-txt');
     tx.appendChild(el('p', 'ap-k', [a.tag, a.place].filter(Boolean).join(' · ') || 'فنانة من المجتمع'));
@@ -68,8 +105,7 @@
       if (w) { var b = el('a', 'btn red', 'واتساب'); b.href = w; b.target = '_blank'; b.rel = 'noopener'; btns.appendChild(b); }
       if (a.instagram) {
         var ig = el('a', 'btn line');
-        if (a.instagram === 'example') { ig.appendChild(el('span', '', 'إنستغرام (مثال)')); ig.setAttribute('aria-disabled', 'true'); }
-        else { var h = String(a.instagram).replace(/^@/, ''); ig.href = 'https://instagram.com/' + encodeURIComponent(h); ig.target = '_blank'; ig.rel = 'noopener'; ig.appendChild(el('span', 'ltr', '@' + h)); }
+        var h = String(a.instagram).replace(/^@/, ''); ig.href = 'https://instagram.com/' + encodeURIComponent(h); ig.target = '_blank'; ig.rel = 'noopener'; ig.appendChild(el('span', 'ltr', '@' + h));
         btns.appendChild(ig);
       }
       if (a.email) { var m = el('a', 'btn line'); m.href = 'mailto:' + a.email; m.appendChild(el('span', 'ltr', a.email)); btns.appendChild(m); }
@@ -134,5 +170,5 @@
     if (!q.get('a') && c) return community(root, c.trim());
     page(root);
   }
-  window.BDArtists = { card: card, list: list, page: page, route: route };
+  window.BDArtists = { card: card, list: list, listReal: listReal, emptyState: emptyState, page: page, route: route };
 })();

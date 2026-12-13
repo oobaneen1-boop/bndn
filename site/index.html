@@ -745,7 +745,7 @@ footer .logo{height:40px;color:var(--red)}
   </div>
 </section>
 
-<!-- ARTISTS (معاينة: بيانات مثال من artists/artists-data.js) -->
+<!-- ARTISTS -->
 <section class="s" id="artists" style="padding-top:10px">
   <div class="wrap">
     <div class="sh"><div class="k">فنانات المجتمع</div><h2>أعمال من إيدين بنات</h2><p>فنانات من كل مكان، تعرفين عليهن وتواصلي وياهن مباشرة.</p></div>
@@ -877,9 +877,10 @@ sel.onchange=()=>{cur=sel.value;ov.querySelector('#fxl').textContent=ov.querySel
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('fxclose'))ov.classList.remove('on')});
 })();
 </script>
+<script src="../account/config.js"></script>
 <script src="../artists/artists-data.js"></script>
 <script src="../artists/artists.js"></script>
-<script>BDArtists.list(document.getElementById("agRow"),"../artists/",3);</script>
+<script>BDArtists.listReal(document.getElementById("agRow"),"../artists/",6);</script>
 <script src="assets/bndn-countdown.js"></script>
 <script src="assets/bndn-notify.js"></script>
 <script src="bd-lang/bd-lang.js" defer></script>
