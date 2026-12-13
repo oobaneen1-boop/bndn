@@ -120,7 +120,7 @@
     panel=document.createElement('div'); panel.className='bdl-panel notranslate'; panel.setAttribute('translate','no');
     panel.setAttribute('role','dialog'); panel.setAttribute('aria-label','اللغة · Language');
     panel.style.setProperty('--bdl-logo','url("'+BASE+'bd-logo.svg")');
-    panel.innerHTML='<div class="bdl-head"><span class="bdl-mark"><i></i></span><div class="bdl-ttl"><b>اختاري لغتكِ</b><span>Choose your language</span></div><button type="button" class="bdl-x" aria-label="إغلاق · Close">×</button></div>'+
+    panel.innerHTML='<div class="bdl-head"><span class="bdl-mark"><i></i></span><div class="bdl-ttl"><b>اختاري لغتچ</b><span>Choose your language</span></div><button type="button" class="bdl-x" aria-label="إغلاق · Close">×</button></div>'+
       '<label class="bdl-search">'+SEARCH+'<input type="search" autocomplete="off" spellcheck="false" placeholder="ابحثي عن لغة · Search a language"></label>'+
       '<div class="bdl-list" role="listbox"></div>'+
       '<div class="bdl-foot">النصّ الأصلي بالعربية، والترجمة تلقائية وقد لا تنقل كل المعنى.<span>Original text is Arabic; translations are automatic.</span></div>';
