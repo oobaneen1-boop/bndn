@@ -489,6 +489,7 @@ footer .logo{height:40px;color:var(--red)}
 @media(min-width:900px){.ara .grid.five{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 18px}.ara .grid.five .bubble{width:calc((100% - 36px)/3)}}
 </style>
 <style>#programs .meta.batch{margin-top:4px;font-weight:600}</style>
+<link rel="stylesheet" href="../artists/artists.css">
 </head>
 <body>
 
@@ -496,7 +497,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="wrap">
     <a href="#top" aria-label="بندن"><span class="logo" style="height:30px"></span></a>
     <nav class="desk">
-      <a href="#programs">البرامج</a><a href="#booklet">الكتيّب</a><a href="#newsletter">النشرة</a><a href="#community">المجتمع</a><a href="../account/">حسابي</a><a href="#faq">الأسئلة</a>
+      <a href="#programs">البرامج</a><a href="#booklet">الكتيّب</a><a href="#newsletter">النشرة</a><a href="#community">المجتمع</a><a href="../artists/">الفنانات</a><a href="../account/">حسابي</a><a href="#faq">الأسئلة</a>
     </nav>
     <div class="hd-end">
       <div class="bd-lang-slot" data-bd-lang></div>
@@ -515,6 +516,7 @@ footer .logo{height:40px;color:var(--red)}
     <a class="l" href="https://bndn.thewayl.com/" target="_blank" rel="noopener">المتجر <small>Wayl</small></a>
     <a class="l" href="#newsletter" onclick="dr.classList.remove('open')">النشرة الأحدية <small>كل أحد</small></a>
     <a class="l" href="#community" onclick="dr.classList.remove('open')">المجتمع <small>واتساب · إنستغرام</small></a>
+    <a class="l" href="../artists/" onclick="dr.classList.remove('open')">فنانات المجتمع <small>أعمال وتواصل</small></a>
     <a class="l" href="../account/" onclick="dr.classList.remove('open')">حسابي</a>
     <a class="l" href="#faq" onclick="dr.classList.remove('open')">الأسئلة والدعم <small>إحنا هنا</small></a>
     <a class="btn cream block" href="#programs" onclick="dr.classList.remove('open')">اختاري مساحتچ</a>
@@ -699,6 +701,15 @@ footer .logo{height:40px;color:var(--red)}
   </div>
 </section>
 
+<!-- ARTISTS (معاينة: بيانات مثال من artists/artists-data.js) -->
+<section class="s" id="artists" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sh"><div class="k">فنانات المجتمع</div><h2>أعمال من إيدين بنات</h2><p>فنانات من كل مكان، تعرفين عليهن وتواصلي وياهن مباشرة.</p></div>
+    <div class="ag-row" id="agRow"></div>
+    <div class="ag-more"><a class="btn line" href="../artists/">شوفي كل الفنانات</a></div>
+  </div>
+</section>
+
 <!-- COMMUNITY -->
 <section class="s" id="community" style="padding-top:10px">
   <div class="wrap">
@@ -822,6 +833,9 @@ sel.onchange=()=>{cur=sel.value;ov.querySelector('#fxl').textContent=ov.querySel
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('fxclose'))ov.classList.remove('on')});
 })();
 </script>
+<script src="../artists/artists-data.js"></script>
+<script src="../artists/artists.js"></script>
+<script>BDArtists.list(document.getElementById("agRow"),"../artists/",3);</script>
 <script src="assets/bndn-countdown.js"></script>
 <script src="bd-lang/bd-lang.js" defer></script>
 <script data-goatcounter="https://thebndn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
