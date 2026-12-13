@@ -35,7 +35,9 @@
       if (!name || seen[name]) return; seen[name] = true;
       var a = data().filter(function (x) { return x.galleryName && x.galleryName.trim() === name; })[0];
       var href = a ? profile(a) : ROOT + 'artist/?c=' + encodeURIComponent(name);
-      box.appendChild(tile(name, null, href, false));
+      var img = f.querySelector('.ph img'), i = null; if (img) { i = el('img'); i.src = img.src; i.alt = ''; }
+      var t = tile(name, i, href, false); box.appendChild(t);
+      if (!i) { var tries = 0, iv = setInterval(function () { var im = f.querySelector('.ph img'); if (im) { var n = el('img'); n.src = im.src; n.alt = ''; t.querySelector('.cg-tile-ph').appendChild(n); clearInterval(iv); } if (++tries > 20) clearInterval(iv); }, 500); }
     });
     grid.hidden = true;
   }

@@ -93,7 +93,7 @@ function works(){
     BA.call('art_img', {id: a.id}).then(function(r){ if (r.ok) { var i = document.createElement('img'); i.src = r.data; i.alt = ''; el.querySelector('.thumb').appendChild(i); } });
   });
 }
-var PSTAT = {'بانتظار المراجعة': ['ملفچ وصل، وينعرض بعد ما بنين توافق عليه.', ''], 'منشور': ['ملفچ منشور بالمعرض.', 'live'], 'مرفوض': ['ملفچ ما انقبل هالمرة. عدّليه وارسليه مرة ثانية.', 'no']};
+var PSTAT = {'بانتظار المراجعة': ['ملفچ وصل، وينعرض بعد ما بنين تشوفه.', ''], 'منشور': ['ملفچ منشور بالمعرض.', 'live'], 'مرفوض': ['ملفچ ما انقبل هالمرة. عدّليه وارسليه مرة ثانية.', 'no']};
 function apCount(){ $('apBioCount').textContent = $('apBio').value.length + ' / 400'; }
 function showPStatus(st, link){
   var el = $('apStatus'); if (!st) { el.hidden = true; return; }
@@ -178,10 +178,8 @@ $('artForm').addEventListener('submit', async function(ev){
   ev.preventDefault();
   var b = $('artGo'); BA.say($('artErr'), '');
   if (!artData) return BA.say($('artErr'), 'اختاري صورة العمل أول.');
-  if (!$('artTitle').value.trim()) return BA.say($('artErr'), BA.msg('bad_title'));
-  if (!$('artNote').value.trim()) return BA.say($('artErr'), 'اكتبي شرح قصير للعمل.');
   BA.busy(b, true, 'نرسل…');
-  var r = await BA.call('art_submit', {image: artData, title: $('artTitle').value, note: $('artNote').value, artist: $('artName').value});
+  var r = await BA.call('art_submit', {image: artData, title: $('artTitle').value.trim() || 'عمل', note: $('artNote').value, artist: $('artName').value});
   BA.busy(b, false);
   if (!r.ok) return BA.say($('artErr'), BA.msg(r.why));
   artData = ''; $('artPrev').hidden = true; $('artDropT').textContent = 'اختاري صورة العمل'; $('artTitle').value = ''; $('artNote').value = '';

@@ -106,24 +106,17 @@
             <button type="button" class="pill" data-artist="no" aria-pressed="false">لا، هسه لا</button>
           </div>
           <div id="artYes" hidden>
-            <div class="policy">
-              <b>قبل ما ترفعين</b>
-              <ul>
-                <li>لا ترفعين صور بيها وجوه، لا إلچ ولا لغيرچ.</li>
-                <li>ارفعي بس أعمالچ إنتِ.</li>
-                <li>إذا بنين شافت شي مو مناسب بالمعرض، تكدر تسحبه.</li>
-              </ul>
-            </div>
+            <p class="hint">ارفعي أعمالچ هنا، وبنين تشوفها قبل ما تنعرض.</p>
             <h3 class="step">١. ملفچ كفنانة</h3>
-            <p class="hint">هذا اللي ينعرض بصفحتچ بالمعرض. ينعرض بعد ما بنين توافق عليه.</p>
+            <p class="hint">اختياري، بس يخلي صفحتچ أحلى. ينعرض بعد ما بنين تشوفه.</p>
             <form id="apForm" novalidate>
               <label class="field"><span>الاسم اللي ينعرض</span><input id="apName" maxlength="40" autocomplete="name"></label>
-              <label class="field"><span>نوع فنچ</span><input id="apKind" maxlength="40" placeholder="مثلاً: ألوان مائية، خزف، تطريز"></label>
-              <label class="field"><span>نبذة تعريفية</span><textarea id="apBio" rows="4" maxlength="400" placeholder="احچي عن نفسچ وعن شغلچ، بكم سطر"></textarea><small class="count" id="apBioCount" dir="ltr">0 / 400</small></label>
-              <label class="field"><span>إنستغرام</span><input id="apIg" dir="ltr" maxlength="40" placeholder="username" autocapitalize="none" autocomplete="off"></label>
-              <label class="field"><span>واتساب</span><input id="apWa" dir="ltr" inputmode="tel" maxlength="20" placeholder="07XX XXX XXXX" autocomplete="tel"></label>
+              <label class="field"><span>نوع فنچ <small>(اختياري)</small></span><input id="apKind" maxlength="40" placeholder="مثلاً: ألوان مائية، خزف، تطريز"></label>
+              <label class="field"><span>نبذة تعريفية <small>(اختياري)</small></span><textarea id="apBio" rows="4" maxlength="400" placeholder="احچي عن نفسچ وعن شغلچ، بكم سطر"></textarea><small class="count" id="apBioCount" dir="ltr">0 / 400</small></label>
+              <label class="field"><span>إنستغرام <small>(اختياري)</small></span><input id="apIg" dir="ltr" maxlength="40" placeholder="username" autocapitalize="none" autocomplete="off"></label>
+              <label class="field"><span>واتساب <small>(اختياري)</small></span><input id="apWa" dir="ltr" inputmode="tel" maxlength="20" placeholder="07XX XXX XXXX" autocomplete="tel"></label>
               <label class="field"><span>إيميل <small>(اختياري)</small></span><input id="apEmail" dir="ltr" type="email" maxlength="120" autocomplete="email"></label>
-              <p class="hint">إنستغرام وواتساب وإيميلچ ينعرضون للناس بصفحتچ حتى يتواصلون وياچ.</p>
+              <p class="hint">إذا حطيتي وسيلة تواصل، تنعرض بصفحتچ حتى يتواصلون وياچ.</p>
               <p class="err" id="apErr" role="alert" hidden></p>
               <button class="btn small" type="submit" id="apGo">احفظي ملفي</button>
               <p class="ap-status" id="apStatus" hidden></p>
@@ -131,8 +124,8 @@
             <h3 class="step">٢. أعمالچ</h3>
             <form id="artForm" novalidate>
               <label class="drop" id="artDrop"><input type="file" id="artIn" accept="image/jpeg,image/png,image/webp"><span id="artDropT">اختاري صورة العمل</span><img id="artPrev" alt="" hidden></label>
-              <label class="field"><span>اسم العمل</span><input id="artTitle" maxlength="60" placeholder="مثلاً: غيمة الصبح"></label>
-              <label class="field"><span>شرح قصير للعمل</span><textarea id="artNote" rows="2" maxlength="280" placeholder="شنو الفكرة؟ بأي خامة؟"></textarea></label>
+              <label class="field"><span>اسم العمل <small>(اختياري)</small></span><input id="artTitle" maxlength="60" placeholder="مثلاً: غيمة الصبح"></label>
+              <label class="field"><span>شرح قصير للعمل <small>(اختياري)</small></span><textarea id="artNote" rows="2" maxlength="280" placeholder="شنو الفكرة؟ بأي خامة؟"></textarea></label>
               <label class="field"><span>الاسم اللي ينعرض وياه</span><input id="artName" maxlength="40"></label>
               <p class="err" id="artErr" role="alert" hidden></p>
               <button class="btn small" type="submit" id="artGo">ارفعي العمل</button>
