@@ -67,3 +67,12 @@
   .ap-grid{grid-template-columns:repeat(4,1fr)}
   .ap-grid .ap-work:nth-child(even){margin-top:26px}
 }
+/* عناوين أقسام ملف الفنانة */
+.ap-lbl{margin:14px 0 4px;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.ap-contact{margin-top:6px}
+.ap-contact .ap-lbl{margin-top:10px}
+.ap-desc b.ap-desc-k{display:inline;font-size:13px;font-weight:600;color:var(--red)}
+.ap-act [aria-disabled]{opacity:.7;cursor:default}
+.ap-comm{padding:34px 0 0;text-align:center}
+.ap-ph{width:100%;aspect-ratio:4/5;background:var(--rose)}
+.ap-ph img{width:100%;height:100%;object-fit:cover}
