@@ -1,7 +1,7 @@
 /* يرسم بطاقات الفنانات (القائمة، وقسم الرئيسية) وصفحة الفنانة. root = مسار مجلد artists/ من الصفحة الحالية */
 (function () {
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
-  function img(src, root, cls) { var i = el('img', cls); i.src = root + src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; return i; }
+  function img(src, root, cls) { var i = el('img', cls); if (src) i.src = /^(data:|https?:)/.test(src) ? src : root + src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; return i; }
   function waLink(a, msg) { var n = String(a.whatsapp || '').replace(/\D/g, ''); return n.length > 8 ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg) : ''; }
 
   function card(a, root) {
@@ -23,77 +23,111 @@
     data.forEach(function (a) { target.appendChild(card(a, root)); });
   }
 
-  function page(root) {
-    var slug = new URLSearchParams(location.search).get('a');
-    var a = (window.BD_ARTISTS || []).filter(function (x) { return x.slug === slug; })[0];
+  var SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>';
+  /* زر المشاركة: مشاركة الجهاز (موبايل) إذا متوفرة، وإلا نسخ الرابط + واتساب */
+  function shareBlock(a) {
+    var box = el('div', 'ap-share'), btn = el('button', 'ap-share-btn'); btn.type = 'button';
+    btn.innerHTML = SHARE_ICON + '<span>شاركي الملف</span>';
+    var menu = el('div', 'ap-share-menu'); menu.hidden = true;
+    var url = location.href.split('#')[0], text = 'شوفي أعمال ' + a.name + ' بمعرض الفنانات';
+    var cp = el('button', 'ap-share-opt', 'انسخي الرابط'); cp.type = 'button';
+    var wa = el('a', 'ap-share-opt', 'شاركي بواتساب'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); wa.target = '_blank'; wa.rel = 'noopener';
+    cp.addEventListener('click', function () {
+      function done() { cp.textContent = 'اننسخ الرابط ✓'; setTimeout(function () { cp.textContent = 'انسخي الرابط'; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
+      function fb() { var t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+    });
+    menu.appendChild(cp); menu.appendChild(wa);
+    btn.addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ title: a.name, text: text, url: url }).catch(function () {}); return; }
+      menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    box.appendChild(btn); box.appendChild(menu); return box;
+  }
+
+  /* يرسم ملف الفنانة (نفس التصميم للأمثلة وللفنانات الحقيقيات). يرجع مقابض لتعبئة الصور لاحقاً */
+  function render(a, root) {
     var box = document.getElementById('ap');
-    if (!a) { box.appendChild(el('p', 'ag-empty', 'ما لقينا هالفنانة. ارجعي لقائمة الفنانات واختاري من هناك.')); return; }
     document.title = a.name + ' | فنانات المجتمع';
     var head = el('section', 'ap-head');
     var col = el('div', 'ap-col');
-    var st = el('div', 'ag-stack ap-stack'), pos = ['front', 'mid', 'back'];
-    (a.cover || []).slice(0, 3).forEach(function (s, i) { st.appendChild(img(s, root, 'ag-i ' + pos[i])); });
+    var st = el('div', 'ag-stack ap-stack'), pos = ['front', 'mid', 'back'], covers = [];
+    var n = a.coverCount || (a.cover || []).length;
+    for (var i = 0; i < Math.min(n, 3); i++) { var ci = img((a.cover || [])[i], root, 'ag-i ' + pos[i]); covers.push(ci); st.appendChild(ci); }
     if (a.example) st.appendChild(el('span', 'ag-badge', 'مثال'));
-    col.appendChild(st);
+    if (n) col.appendChild(st); else head.classList.add('ap-nocover');
     var tx = el('div', 'ap-txt');
-    tx.appendChild(el('p', 'ap-k', [a.tag, a.place].filter(Boolean).join(' · ')));
+    tx.appendChild(el('p', 'ap-k', [a.tag, a.place].filter(Boolean).join(' · ') || 'فنانة من المجتمع'));
     tx.appendChild(el('h1', 'ap-name', a.name));
-    tx.appendChild(el('h2', 'ap-lbl', 'نبذة تعريفية'));
-    tx.appendChild(el('p', 'ap-bio', a.bio));
-    var act = el('div', 'ap-contact');
-    act.appendChild(el('h2', 'ap-lbl', 'طريقة التواصل'));
-    var btns = el('div', 'ap-act');
+    if (a.bio) { tx.appendChild(el('h2', 'ap-lbl', 'نبذة تعريفية')); tx.appendChild(el('p', 'ap-bio', a.bio)); }
     var w = waLink(a, 'هلا، شفت أعمالچ بمعرض الفنانات وأريد أتواصل وياچ');
-    if (w) { var b = el('a', 'btn red', 'واتساب'); b.href = w; b.target = '_blank'; b.rel = 'noopener'; btns.appendChild(b); }
-    if (a.instagram) {
-      var ig = el('a', 'btn line');
-      if (a.instagram === 'example') { ig.appendChild(el('span', '', 'إنستغرام (مثال)')); ig.setAttribute('aria-disabled', 'true'); }
-      else { ig.href = 'https://instagram.com/' + encodeURIComponent(String(a.instagram).replace(/^@/, '')); ig.target = '_blank'; ig.rel = 'noopener'; ig.appendChild(el('span', 'ltr', '@' + String(a.instagram).replace(/^@/, ''))); }
-      btns.appendChild(ig);
+    if (w || a.instagram || a.email) {
+      var act = el('div', 'ap-contact');
+      act.appendChild(el('h2', 'ap-lbl', 'طريقة التواصل'));
+      var btns = el('div', 'ap-act');
+      if (w) { var b = el('a', 'btn red', 'واتساب'); b.href = w; b.target = '_blank'; b.rel = 'noopener'; btns.appendChild(b); }
+      if (a.instagram) {
+        var ig = el('a', 'btn line');
+        if (a.instagram === 'example') { ig.appendChild(el('span', '', 'إنستغرام (مثال)')); ig.setAttribute('aria-disabled', 'true'); }
+        else { var h = String(a.instagram).replace(/^@/, ''); ig.href = 'https://instagram.com/' + encodeURIComponent(h); ig.target = '_blank'; ig.rel = 'noopener'; ig.appendChild(el('span', 'ltr', '@' + h)); }
+        btns.appendChild(ig);
+      }
+      if (a.email) { var m = el('a', 'btn line'); m.href = 'mailto:' + a.email; m.appendChild(el('span', 'ltr', a.email)); btns.appendChild(m); }
+      act.appendChild(btns); tx.appendChild(act);
     }
-    if (a.email) { var m = el('a', 'btn line'); m.href = 'mailto:' + a.email; m.appendChild(el('span', 'ltr', a.email)); btns.appendChild(m); }
-    act.appendChild(btns);
-    tx.appendChild(act);
+    tx.appendChild(shareBlock(a));
     head.appendChild(col); head.appendChild(tx); box.appendChild(head);
 
     var ws = el('section', 'ap-works');
     var sh = el('div', 'sh'); sh.appendChild(el('div', 'k', 'أعمالها')); sh.appendChild(el('h2', '', 'أعمال ' + a.name + ' وشرحها')); ws.appendChild(sh);
-    var g = el('div', 'ap-grid');
+    var g = el('div', 'ap-grid'), phs = [];
     (a.works || []).forEach(function (k) {
-      var f = el('figure', 'ap-work'); f.appendChild(img(k.img, root, ''));
+      var f = el('figure', 'ap-work'), ph = el('div', 'ap-ph'); if (k.img) ph.appendChild(img(k.img, root, '')); f.appendChild(ph); phs.push(ph);
       var cap = el('figcaption'); cap.appendChild(el('b', '', k.title));
       if (k.desc) { var d = el('span', 'ap-desc'); d.appendChild(el('b', 'ap-desc-k', 'شرح العمل: ')); d.appendChild(document.createTextNode(k.desc)); cap.appendChild(d); }
       f.appendChild(cap); g.appendChild(f);
     });
     ws.appendChild(g); box.appendChild(ws);
+    return { covers: covers, phs: phs };
   }
-  /* ملف مؤقت لفنانة من حسابات البنات (?c=الاسم): يعرض أعمالها المنشورة. النبذة والتواصل تنضاف لما ينضاف ملفها للبيانات. */
+
+  function page(root) {
+    var slug = new URLSearchParams(location.search).get('a');
+    var a = (window.BD_ARTISTS || []).filter(function (x) { return x.slug === slug; })[0];
+    var box = document.getElementById('ap');
+    if (!a) { box.appendChild(el('p', 'ag-empty', 'ما لقينا هالفنانة. ارجعي لقائمة الفنانات واختاري من هناك.')); return; }
+    render(a, root);
+  }
+
+  /* ملف فنانة من الحسابات (?c=الاسم): الملف المعتمد + أعمالها من الـ backend (artist_public) */
   function community(root, name) {
     var box = document.getElementById('ap');
-    document.title = name + ' | معرض المجتمع';
-    var tx = el('div', 'ap-txt ap-comm');
-    tx.appendChild(el('p', 'ap-k', 'فنانة من المجتمع'));
-    tx.appendChild(el('h1', 'ap-name', name));
-    box.appendChild(tx);
-    var ws = el('section', 'ap-works');
-    var sh = el('div', 'sh'); sh.appendChild(el('div', 'k', 'أعمالها')); sh.appendChild(el('h2', '', 'أعمال ' + name)); ws.appendChild(sh);
-    var st = el('p', 'ag-empty', 'لحظة، نجيب الأعمال…'); ws.appendChild(st);
-    var g = el('div', 'ap-grid'); ws.appendChild(g); box.appendChild(ws);
     var api = window.BNDN_ACCOUNTS_API;
-    if (!api) { st.textContent = 'الأعمال مو متاحة هسه.'; return; }
+    var msg = el('p', 'ag-empty', 'لحظة، نجيب الملف…'); box.appendChild(msg);
+    if (!api) { msg.textContent = 'الملف مو متاح هسه.'; return; }
     function call(action, body) { body = body || {}; body.action = action; return fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
-    call('gallery').then(function (r) {
-      var items = (r && r.ok ? r.items : []).filter(function (x) { return String(x.artist || '').trim() === name; });
-      if (!items.length) { st.textContent = 'ماكو أعمال منشورة إلها هسه.'; return; }
-      st.remove();
-      items.forEach(function (k) {
-        var f = el('figure', 'ap-work'), ph = el('div', 'ap-ph'); f.appendChild(ph);
-        var cap = el('figcaption'); cap.appendChild(el('b', '', k.title));
-        if (k.note) { var d = el('span', 'ap-desc'); d.appendChild(el('b', 'ap-desc-k', 'شرح العمل: ')); d.appendChild(document.createTextNode(k.note)); cap.appendChild(d); }
-        f.appendChild(cap); g.appendChild(f);
-        call('art_img', { id: k.id }).then(function (x) { if (x && x.ok) { var i = el('img'); i.alt = k.title; i.src = x.data; ph.appendChild(i); } });
+    call('artist_public', { name: name }).then(function (r) {
+      var ws = [];
+      if (r && r.ok) ws = r.works || [];
+      else if (r && r.why === 'unknown') {   /* backend قبل v5: نرجع لقائمة الأعمال القديمة */
+        return call('gallery').then(function (g) { ws = (g.ok ? g.items : []).filter(function (x) { return String(x.artist || '').trim() === name; }); r = { ok: true, profile: null, works: ws.map(function (x) { return { id: x.id, title: x.title, note: x.note }; }) }; return r; });
+      }
+      return r;
+    }).then(function (r) {
+      msg.remove();
+      if (!r || !r.ok) { box.appendChild(el('p', 'ag-empty', 'ما لقينا هالفنانة. ارجعي لقائمة الفنانات واختاري من هناك.')); return; }
+      var p = r.profile || {};
+      var a = { name: (p.name || name), tag: p.kind, bio: p.bio, email: p.email, whatsapp: p.whatsapp, instagram: p.instagram,
+        coverCount: Math.min((r.works || []).length, 3), works: (r.works || []).map(function (k) { return { title: k.title, desc: k.note }; }) };
+      var h = render(a, root);
+      (r.works || []).forEach(function (k, i) {
+        call('art_img', { id: k.id }).then(function (x) {
+          if (!x || !x.ok) return;
+          var im = el('img'); im.alt = k.title; im.src = x.data; h.phs[i].appendChild(im);
+          if (h.covers[i]) h.covers[i].src = x.data;
+        });
       });
-    }).catch(function () { st.textContent = 'ما كدرنا نجيب الأعمال. جربي مرة ثانية.'; });
+    }).catch(function () { msg.textContent = 'ما كدرنا نجيب الملف. جربي مرة ثانية.'; });
   }
   function route(root) {
     var q = new URLSearchParams(location.search), c = q.get('c');
