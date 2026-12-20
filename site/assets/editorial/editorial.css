@@ -308,3 +308,91 @@
 @media (prefers-reduced-motion:reduce){
   .sw-card{animation:none}
 }
+
+/* ===== v4: New Year 2027 gift framing + softer, calmer wheel ===== */
+.sw-ny{background-color:#6a3a42;background-blend-mode:soft-light;padding-bottom:64px}
+.sw-ny::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 60% at 50% 38%,rgba(241,222,214,.16),transparent 70%),linear-gradient(180deg,rgba(70,30,38,.18),rgba(90,48,56,.10))}
+.sw-kicker{position:relative;z-index:2;margin:40px auto 0;text-align:center;font-size:13.5px;letter-spacing:.14em;color:#ecd3c4;font-weight:400}
+.sw-kicker span{color:#d9b67a;font-size:11px;margin:0 6px;vertical-align:middle}
+.sw-ny-title{position:relative;z-index:2;margin:10px auto 0;padding:0 20px;text-align:center;font-family:Sultani,"خط سلطاني عريض",serif;font-weight:700;
+  font-size:clamp(40px,7.2vw,84px);line-height:1.35;
+  background:linear-gradient(180deg,#fff8f2,#f3dfd4 60%,#e6ccc2);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))}
+.sw-ny .sw-lead{color:#f3e2da;margin-top:8px}
+
+/* warm linen card framing the wheel + result */
+.sw-ny .sw-play{margin-top:26px;padding:26px 18px 28px;border-radius:30px;max-width:1140px;
+  background:linear-gradient(180deg,rgba(250,243,235,.16),rgba(243,228,219,.09));
+  box-shadow:inset 0 0 0 1px rgba(248,237,229,.20),0 18px 44px rgba(30,6,10,.18)}
+.sw-ny .sw-stage{margin-top:4px}
+
+/* softer disc */
+.sw-ny .sw-wheel{background:
+    radial-gradient(circle at 50% 50%,transparent 0 64%,rgba(150,110,80,.07) 80%,rgba(120,86,60,.13) 100%),
+    repeating-radial-gradient(circle at 50% 50%,rgba(120,90,60,.025) 0 2px,transparent 2px 5px),
+    #f6eee4 url(../paper.jpg);
+  background-size:auto,auto,380px auto;
+  box-shadow:0 16px 38px rgba(30,6,10,.26),0 0 0 7px rgba(250,243,235,.10),inset 0 0 0 1px rgba(255,255,255,.6),inset 0 8px 24px rgba(255,255,255,.4)}
+.sw-ny .sw-rim{border-color:rgba(200,164,107,.45)}
+.sw-ny .sw-tab{background:linear-gradient(180deg,#8a6a55,#5e4436);opacity:.75;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* gentle alternating windows: warm cream + soft dusty blush, burgundy type, gold hairlines */
+.sw-ny .sw-win{border-radius:22%}
+.sw-ny .sw-slot.a .sw-win{background:#faf4ec url(../paper.jpg);background-size:200px auto;color:#6b212a;
+  box-shadow:inset 0 0 0 1.5px rgba(200,164,107,.85),0 2px 6px rgba(89,40,30,.10)}
+.sw-ny .sw-slot.b .sw-win{background:#f1e3dc url(../paper.jpg);background-size:200px auto;color:#6b212a;
+  box-shadow:inset 0 0 0 1.5px rgba(200,164,107,.75),0 2px 6px rgba(89,40,30,.10)}
+.sw-ny .sw-lbl,.sw-ny .sw-slot.b .sw-lbl{color:#6b212a;font-weight:600}
+.sw-ny .sw-no{color:#8a5a50;opacity:.75}
+.sw-ny .sw-slot.on .sw-win{box-shadow:inset 0 0 0 2px #c8a46b,0 0 0 4px rgba(200,164,107,.35),0 0 20px rgba(232,206,150,.55)}
+.sw-ny .sw-slot.on .sw-no{opacity:1;color:#6b212a}
+
+/* softer hub + pointer */
+.sw-ny .sw-hub{background:radial-gradient(circle at 38% 32%,#8d4450,#74303a 58%,#5a2129 100%);
+  box-shadow:0 0 0 5px #f6eee4,0 0 0 6.5px rgba(200,164,107,.75),0 6px 16px rgba(30,6,10,.28),inset 0 2px 4px rgba(255,255,255,.22)}
+.sw-ny .sw-pointer{background:#fbf3ea;filter:drop-shadow(0 2px 3px rgba(30,6,10,.35))}
+
+/* slightly larger, airier labels */
+.sw-ny .sw-lbl{font-size:13px;line-height:1.35}
+.sw-ny .sw-spin{box-shadow:0 8px 20px rgba(30,6,10,.24),inset 0 0 0 1px rgba(200,164,107,.45)}
+
+/* result cards: warm, soft */
+.sw-ny .sw-card{background:#faf3ea url(../paper.jpg);background-size:380px auto;box-shadow:0 12px 30px rgba(30,6,10,.22),inset 0 0 0 1px rgba(255,255,255,.7)}
+.sw-ny .sw-card::before{border-color:rgba(200,164,107,.6)}
+.sw-ny .sw-legend li{background:rgba(107,33,42,.06);color:#6b212a;box-shadow:inset 0 0 0 1px rgba(200,164,107,.35)}
+.sw-ny .sw-legend li:nth-child(2n){background:#f1e3dc;color:#6b212a}
+.sw-ny .sw-card.win{box-shadow:0 12px 30px rgba(30,6,10,.22),inset 0 0 0 1.5px rgba(200,164,107,.75)}
+.sw-sub{font-size:14.5px!important;color:#8a5a50!important;margin-bottom:4px!important}
+
+/* gentle festive shimmer on the winning card */
+.sw-ny .sw-card.sw-done{position:relative;overflow:hidden}
+.sw-ny .sw-card.sw-done::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0) 20%,rgba(255,246,225,.75) 50%,rgba(232,206,150,.35) 60%,transparent 85%);
+  transform:skewX(-18deg);animation:swShimmer 1.6s ease-out .15s 1 both}
+@keyframes swShimmer{from{left:-60%;opacity:0}15%{opacity:1}to{left:120%;opacity:0}}
+.sw-ny .sw-card.sw-done h3{animation:swGlow 1.8s ease-out .1s 1 both}
+@keyframes swGlow{0%{text-shadow:0 0 0 rgba(200,164,107,0)}35%{text-shadow:0 0 16px rgba(214,178,112,.75)}100%{text-shadow:0 0 0 rgba(200,164,107,0)}}
+
+/* 2027 intention card */
+.sw-intent{position:relative;margin:14px auto 0;padding:22px 18px 16px;border-radius:14px;max-width:360px;
+  background:linear-gradient(180deg,#fdf8f1,#f6ebdf);color:#6b212a;
+  box-shadow:inset 0 0 0 1px rgba(200,164,107,.9),inset 0 0 0 5px #fdf8f1,inset 0 0 0 6px rgba(200,164,107,.45),0 6px 16px rgba(89,40,30,.10)}
+.sw-intent-orn{display:block;color:#c8a46b;font-size:14px;line-height:1;margin-bottom:6px}
+.sw-intent figcaption{font-size:12.5px;letter-spacing:.16em;color:#9a7440}
+.sw-intent blockquote{margin:8px 0 10px;font-family:Sultani,"خط سلطاني عريض",serif;font-weight:700;font-size:clamp(20px,2.4vw,25px);line-height:1.75;color:#591114}
+.sw-intent-sig{display:block;font-size:12px;color:#8a5a50;letter-spacing:.06em}
+.sw-copy{font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:8px 26px;border-radius:999px;border:0;cursor:pointer;
+  background:#6b212a;color:#f8ede5;box-shadow:0 5px 14px rgba(89,17,20,.2);transition:background .2s}
+.sw-copy.copied{background:#7d5a3a}
+
+@media (min-width:420px){ .sw-ny .sw-lbl{font-size:14px} }
+@media (min-width:681px){ .sw-ny .sw-lbl{font-size:18.5px} .sw-ny .sw-play{padding:34px 26px 36px} }
+@media (min-width:960px){ .sw-ny .sw-play{padding:40px 30px 42px;margin-top:32px} .sw-ny .sw-lbl{font-size:20px} }
+@media (max-width:419px){
+  /* a touch more room on small phones */
+  .sw-ny .sw-play{margin-left:10px;margin-right:10px;padding:20px 8px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sw-ny .sw-card.sw-done::after,.sw-ny .sw-card.sw-done h3{animation:none}
+}
