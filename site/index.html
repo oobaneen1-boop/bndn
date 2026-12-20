@@ -505,7 +505,7 @@ footer .logo{height:40px;color:var(--red)}
 </style>
 <link rel="stylesheet" href="assets/bndn-countdown.css">
 <link rel="stylesheet" href="bd-lang/bd-lang.css">
-<link rel="stylesheet" href="assets/editorial/editorial.css?v=2">
+<link rel="stylesheet" href="assets/editorial/editorial.css?v=3">
 <link rel="stylesheet" href="assets/workshops/tile.css">
 
 <style>
@@ -683,22 +683,30 @@ footer .logo{height:40px;color:var(--red)}
   </div>
 </section>
 
-<!-- BANDAN MEMORY REEL (draft: view-master inspired) -->
-<section class="bx-reel velvet" id="memory" aria-labelledby="bxReelH">
+<!-- BANDAN OFFERS & GIFTS SPIN WHEEL (draft: view-master inspired) -->
+<section class="bx-reel sw-sec velvet" id="memory" aria-labelledby="bxReelH">
   <div class="lace" aria-hidden="true"></div>
-  <div class="bx-reel-top" aria-hidden="true"><span>فنانات</span><span>من</span><span>بندن</span></div>
-  <h2 class="bx-reel-title" id="bxReelH"><span class="row"><span>قرص</span><span class="b">أعمال</span></span><span class="big">فناناتنا</span><span class="sub">من مجتمع بندن</span></h2>
-  <div class="bx-reel-view" id="bxView" aria-live="polite"></div>
-  <div class="bx-reel-ctl">
-    <button type="button" class="bx-rb" id="bxPrev" aria-label="اللقطة السابقة">›</button>
-    <div class="bx-dots" id="bxDots" aria-hidden="true"></div>
-    <button type="button" class="bx-rb" id="bxNext" aria-label="اللقطة الجاية">‹</button>
-  </div>
-  <p class="bx-reel-hint">دوّري القرص بإصبعچ، أو دوسي على أي لقطة</p>
-  <div class="bx-stage" id="bxStage" tabindex="0" role="group" aria-label="قرص فنانات بندن">
-    <div class="bx-wheel"><span class="bx-rim" aria-hidden="true"></span></div>
-    <div class="bx-hub" aria-hidden="true"><span class="arrow"></span><span class="stem"></span></div>
-    <div class="bx-center" aria-hidden="true"><span class="wm"></span><span class="t">فنانات بندن</span><span class="s">قرص ١ · أعمال من إيدين بنات</span></div>
+  <div class="bx-reel-top" aria-hidden="true"><span>عروض</span><span>من</span><span>بندن</span></div>
+  <h2 class="bx-reel-title sw-title" id="bxReelH"><span class="row"><span>قرص</span><span class="b">عروض</span></span><span class="big">وهدايا</span><span class="sub">بندن</span></h2>
+  <p class="sw-lead">فرّي القرص وشوفي شنو العرض أو الهدية اللي تطلع إلچ.</p>
+  <div class="sw-play">
+    <div class="sw-col">
+      <div class="sw-stage" id="swStage">
+        <div class="sw-pointer" aria-hidden="true"></div>
+        <div class="sw-wheel" id="swWheel"><span class="sw-rim" aria-hidden="true"></span></div>
+        <button type="button" class="sw-hub" id="swHub" aria-label="فرّي القرص"><span class="wm" aria-hidden="true"></span><span class="ht">فرّي</span></button>
+      </div>
+      <button type="button" class="sw-spin" id="swSpin">فرّي القرص</button>
+      <p class="sw-hint">دوسي «فرّي القرص» أو على وسط القرص</p>
+    </div>
+    <div class="sw-result" id="swResult" aria-live="polite">
+      <div class="sw-card sw-idle" id="swCard">
+        <div class="sw-k">قرص عروض وهدايا بندن</div>
+        <h3>جاهزة تجرّبين حظچ؟</h3>
+        <p>كل خانة بالقرص بيها عرض أو هدية من بندن. فرّي القرص، واللي يوگف عند السهم هو إلچ.</p>
+        <ul class="sw-legend" aria-label="عروض القرص"></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -959,6 +967,6 @@ ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('f
 })();
 </script>
 
-<script src="assets/editorial/editorial.js?v=2" defer></script>
+<script src="assets/editorial/spin-wheel.js?v=3" defer></script>
 </body>
 </html>
