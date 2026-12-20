@@ -4,7 +4,8 @@
   var btn=document.getElementById('swSpin'), hub=document.getElementById('swHub');
   var result=document.getElementById('swResult');
   var WA='https://wa.me/9647892957772';
-  var N=8, STEP=360/N, rot=0, spinning=false, spins=0, lastIntention=-1;
+  var KEY='bndn-ny2027-spin';
+  var N=8, STEP=360/N, rot=0, spinning=false, spins=0, lastIntention=-1, locked=false;
   var PRIZES=[
     {label:'جلسة مجانية<br>٣٠ دقيقة', title:'جلسة مجانية ٣٠ دقيقة', desc:'جلسة فردية مجانية ويا بنين لمدة نص ساعة.', kind:'prize'},
     {label:'تخفيض على<br>أي خدمة', title:'تخفيض على أي خدمة', desc:'تخفيض خاص على أي برنامج أو خدمة تختارينها من بندن.', kind:'prize'},
@@ -29,6 +30,17 @@
     var a=new Uint32Array(1);
     if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);return a[0]%n;}
     return Math.floor(Math.random()*n);
+  }
+  function loadWin(){
+    try{
+      var raw=localStorage.getItem(KEY); if(!raw) return null;
+      var o=JSON.parse(raw);
+      if(!o||typeof o.idx!=='number'||o.idx<0||o.idx>=N||PRIZES[o.idx].kind==='again') return null;
+      return o;
+    }catch(_){ return null; }
+  }
+  function saveWin(idx, intentionIdx){
+    try{ localStorage.setItem(KEY, JSON.stringify({idx:idx, intentionIdx:(typeof intentionIdx==='number'?intentionIdx:null), at:new Date().toISOString()})); }catch(_){}
   }
   var slots=[], labels=[];
 
@@ -56,9 +68,17 @@
 
   function setBusy(b){
     spinning=b;
-    btn.disabled=b; hub.disabled=b;
+    btn.disabled=b||locked; hub.disabled=b||locked;
     btn.classList.toggle('busy',b); stage.classList.toggle('spinning',b);
-    btn.textContent=b?'دا يدور…':'فرّي القرص';
+    btn.textContent=b?'دا يدور…':(locked?'طلعت هديتچ ✓':'فرّي القرص');
+  }
+  function lock(){
+    locked=true;
+    btn.disabled=true; hub.disabled=true;
+    btn.classList.remove('busy'); btn.classList.add('locked');
+    btn.textContent='طلعت هديتچ ✓';
+    hub.setAttribute('aria-disabled','true');
+    stage.classList.add('locked');
   }
   // which slot is under the top pointer, from geometry
   function slotUnderPointer(){
@@ -87,12 +107,18 @@
       navigator.clipboard.writeText(text).then(function(){cb(true);},fallback);
     } else fallback();
   }
-  function render(i){
+  // savedIntention: index to restore (page reload); otherwise a new intention is picked
+  function render(i, savedIntention){
     var p=PRIZES[i];
-    var again='<button type="button" class="sw-again" data-again>فرّي مرة ثانية</button>';
+    // only «گيم أوفر» lets her spin again
+    var again=p.kind==='again'?'<button type="button" class="sw-again" data-again>فرّي مرة ثانية</button>':'';
     if(p.kind==='intention'){
-      var k=rnd(INTENTIONS.length);
-      if(k===lastIntention) k=(k+1)%INTENTIONS.length;
+      var k;
+      if(typeof savedIntention==='number'&&savedIntention>=0&&savedIntention<INTENTIONS.length){ k=savedIntention; }
+      else {
+        k=rnd(INTENTIONS.length);
+        if(k===lastIntention) k=(k+1)%INTENTIONS.length;
+      }
       lastIntention=k;
       var text=INTENTIONS[k];
       result.innerHTML='<div class="sw-card sw-done intention" id="swCard" data-prize="'+i+'" data-intention="'+k+'">'+
@@ -104,7 +130,7 @@
           '<blockquote class="sw-intent-msg">'+esc(text)+'</blockquote>'+
           '<span class="sw-intent-sig">من بندن، إلچ · ٢٠٢٧</span>'+
         '</figure>'+
-        '<div class="sw-actions"><button type="button" class="sw-copy" data-copy>انسخي بطاقتچ</button>'+again+'</div></div>';
+        '<div class="sw-actions"><button type="button" class="sw-copy" data-copy>انسخي بطاقتچ</button></div></div>';
       var cp=result.querySelector('[data-copy]');
       cp.addEventListener('click',function(){
         copyText('بطاقة نية ٢٠٢٧ من بندن:\n'+text,function(){
@@ -112,13 +138,12 @@
           clearTimeout(cp._t); cp._t=setTimeout(function(){cp.textContent='انسخي بطاقتچ'; cp.classList.remove('copied');},1800);
         });
       });
-      bindAgain();
-      return;
+      return k;
     }
     var actions;
     if(p.kind==='prize'){
       var msg='هلا بندن 🌸 فرّيت قرص «هدية رأس السنة من بندن» وطلعلي: '+p.title+'. أريد أستلم هديتي.';
-      actions='<a class="sw-wa" href="'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">استلمي عرضچ على الواتساب</a>'+again;
+      actions='<a class="sw-wa" href="'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">استلمي عرضچ على الواتساب</a>';
     } else actions=again;
     var head=p.kind==='prize'?'مبروك! طلع إلچ':'طلعلچ';
     result.innerHTML='<div class="sw-card sw-done '+(p.kind==='prize'?'win':'again')+'" id="swCard" data-prize="'+i+'">'+
@@ -126,6 +151,7 @@
       '<h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+
       '<div class="sw-actions">'+actions+'</div></div>';
     bindAgain();
+    return null;
   }
   function showSpinning(){
     result.innerHTML='<div class="sw-card sw-spinning" id="swCard"><div class="sw-k">هدية ٢٠٢٧ لمجتمع بندن</div><h3>القرص دا يدور…</h3><p>شوفي وين يوگف عند السهم.</p></div>';
@@ -135,10 +161,12 @@
     slots.forEach(function(s,i){s.classList.toggle('on',i===target);});
     var landed=slotUnderPointer();
     stage.dataset.landed=landed; stage.dataset.target=target;
-    render(landed===target?target:landed);
+    var i=(landed===target?target:landed);
+    var k=render(i);
+    if(PRIZES[i].kind!=='again'){ saveWin(i,k); lock(); }
   }
   function spin(force){
-    if(spinning) return;
+    if(spinning||locked) return;
     var target=(typeof force==='number'&&force>=0&&force<N)?force:rnd(N);
     var turns=3+rnd(3); // 3..5 full turns
     var cur=((rot%360)+360)%360;
@@ -160,5 +188,21 @@
   }
   btn.addEventListener('click',function(){spin();});
   hub.addEventListener('click',function(){spin();});
-  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, prizes:PRIZES.map(function(p){return p.title;}), intentions:INTENTIONS.slice()};
+
+  // returning visitor who already won: restore her gift without animation and keep the wheel locked
+  (function restore(){
+    var w=loadWin(); if(!w) return;
+    rot=-w.idx*STEP;
+    stage.classList.add('restoring');
+    stage.style.setProperty('--dur','0ms');
+    paint();
+    void wheel.offsetWidth;
+    slots.forEach(function(s,i){s.classList.toggle('on',i===w.idx);});
+    render(w.idx, w.intentionIdx);
+    stage.dataset.landed=w.idx; stage.dataset.target=w.idx; stage.dataset.restored='1';
+    lock();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ stage.classList.remove('restoring'); stage.style.removeProperty('--dur'); }); });
+  })();
+
+  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), intentions:INTENTIONS.slice()};
 })();
