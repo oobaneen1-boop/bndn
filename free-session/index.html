@@ -234,7 +234,7 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
 </script>
 <script src="../account/config.js"></script>
 <script>
-/* Free-workshop gate (draft). Talks to the Bandan Accounts Apps Script the same way /account/ does (POST, text/plain JSON). */
+/* Free-workshop gate. Talks to the Bandan Accounts Apps Script the same way /account/ does (POST, text/plain JSON). */
 (function(){
 'use strict';
   var API = window.BNDN_ACCOUNTS_API || '';
@@ -259,7 +259,8 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
     bad_login: 'الإيميل أو كلمة السر مو صحيحة.',
     slow_down: 'محاولات هواية. استريحي شوية وجربي بعدين.',
     net: 'ماكو اتصال هسه. تأكدي من الإنترنت وجربي مرة ثانية.',
-    error: 'صار خلل بسيط. جربي بعد شوية.'
+    error: 'ما كدرنا نسجلچ هسه. جربي بعد شوية، وإذا تكرر الموضوع راسلينا.',
+    unknown: 'التسجيل من هنا بعده ما اشتغل. جربي بعد شوية.'
   };
   function say(t){ err.textContent = t || ''; err.hidden = !t; }
   function busy(on, label){ if (on) { go.dataset.l = go.textContent; go.textContent = label; go.disabled = true; } else { go.textContent = go.dataset.l || go.textContent; go.disabled = false; } }
@@ -308,18 +309,11 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
     if (wa.length < 8 || wa.length > 15) return say(MSG.bad_whatsapp);
     if (document.getElementById('gHp').value) return;
     busy(true, 'نفتحلچ الورشة…');
-    /* Proposed new Accounts action «free_workshop_signup» (see PR notes). Until the backend has it, it answers «unknown». */
-    var r2 = await call({action: 'free_workshop_signup', name: name, email: email, whatsapp: wa, pref: pref, source: 'free-session', hp: ''});
+    /* Accounts v7 action «free_workshop_signup». The workshop opens only when the backend answers ok:true. */
+    var r2 = await call({action: 'free_workshop_signup', name: name, email: email, whatsapp: wa, pref: pref, notify_pref: pref, source: 'free-session', hp: ''});
     busy(false);
     if (r2.ok) return unlock({via: 'signup', pref: pref, at: Date.now()});
     if (r2.why === 'exists') { setMode('login'); return say(MSG.exists); }
-    if (r2.why === 'unknown' || r2.why === 'net' || r2.why === 'error') {
-      /* DRAFT ONLY: the Accounts backend has no «free_workshop_signup» action yet (answers «unknown»), and right now the live
-         deployment even fails with a Google permission error (answers an HTML error page, seen as «net»). So for the mockup review
-         the lead is kept on this device and the workshop opens. Remove this fallback before launch. */
-      try { var q = JSON.parse(ls('bndn-free-workshop-pending') || '[]'); q.push({name: name, email: email, whatsapp: wa, pref: pref, source: 'free-session', at: Date.now()}); localStorage.setItem('bndn-free-workshop-pending', JSON.stringify(q)); } catch(e){}
-      return unlock({via: 'signup-pending', pref: pref, at: Date.now()});
-    }
     say(MSG[r2.why] || MSG.error);
   });
 })();
