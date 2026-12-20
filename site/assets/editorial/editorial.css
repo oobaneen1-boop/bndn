@@ -186,3 +186,36 @@
   .bx-stamp.photo{width:46%;right:50%;transform:translateX(50%) rotate(2.5deg);top:0}
   .bx-pc-stamps{height:236px}
 }
+
+
+/* ===== v2: mobile fixes (clean vertical stack, no overlaps) ===== */
+@media (max-width:680px){
+  .bx-pc-paper{aspect-ratio:auto}
+  .bx-pc-in{position:relative;inset:auto;display:flex;flex-direction:column;align-items:stretch;padding:13% 11% 11%}
+  .bx-pc-title{text-align:center}
+  .bx-pc-title h3{font-size:clamp(50px,15vw,64px);line-height:1.02}
+  .bx-pc-title h3 span{display:inline}
+  .bx-pc-title h3 span+span::before{content:" "}
+  .bx-pc-title small{margin-top:6px}
+  .bx-pc-stamps{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:14px;height:auto;margin:22px 0 0;flex:none}
+  .bx-stamp.photo{position:relative;inset:auto;width:37%;max-width:124px;right:auto;top:auto;transform:rotate(2.5deg);flex:none}
+  .bx-stamp.art.bx-stamp-desk{display:block;position:relative;inset:auto;width:44%;max-width:146px;right:auto;bottom:auto;transform:rotate(-5deg);flex:none;align-self:center}
+  .bx-pc-addr{width:100%;margin-top:26px;flex:none}
+  .bx-pc-addr div{display:flex;width:100%;font-size:16px;justify-content:flex-start}
+  .bx-pc-addr i{flex:1 1 auto;min-width:40px}
+  .bx-pc-msg{margin-top:24px;flex:none;text-align:center}
+  .bx-pc-msg p{font-size:18px;line-height:1.85}
+  .bx-pc-msg .sig{margin-top:8px}
+  .bx-draw{display:block;position:static;width:150px;margin:18px auto 0}
+
+  .bx-stage{height:600px}
+  .bx-center .s{display:none}
+}
+
+/* ===== artists wheel ===== */
+.bx-reel-view .bx-kind{color:var(--rose);font-size:13.5px;letter-spacing:.04em;margin-bottom:2px}
+.bx-art-link{display:inline-flex;margin-top:12px;padding:9px 22px;font-size:14.5px}
+.bx-reel-ctl[hidden],.bx-reel-hint[hidden]{display:none}
+
+/* desktop: keep the wheel caption fully inside the section */
+@media (min-width:681px){ .bx-stage{height:820px} .bx-center .s{display:none} }
