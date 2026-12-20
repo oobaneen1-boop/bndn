@@ -505,6 +505,7 @@ footer .logo{height:40px;color:var(--red)}
 </style>
 <link rel="stylesheet" href="assets/bndn-countdown.css">
 <link rel="stylesheet" href="bd-lang/bd-lang.css">
+<link rel="stylesheet" href="assets/editorial/editorial.css">
 <link rel="stylesheet" href="assets/workshops/tile.css">
 
 <style>
@@ -682,6 +683,25 @@ footer .logo{height:40px;color:var(--red)}
   </div>
 </section>
 
+<!-- BANDAN MEMORY REEL (draft: view-master inspired) -->
+<section class="bx-reel velvet" id="memory" aria-labelledby="bxReelH">
+  <div class="lace" aria-hidden="true"></div>
+  <div class="bx-reel-top" aria-hidden="true"><span>تصميم</span><span>من</span><span>بندن</span></div>
+  <h2 class="bx-reel-title" id="bxReelH"><span class="row"><span>هاي</span><span class="b">ذكرى</span></span><span class="big">يومنا</span><span class="sub">من بندن</span></h2>
+  <div class="bx-reel-view" id="bxView" aria-live="polite"></div>
+  <div class="bx-reel-ctl">
+    <button type="button" class="bx-rb" id="bxPrev" aria-label="اللقطة السابقة">›</button>
+    <div class="bx-dots" id="bxDots" aria-hidden="true"></div>
+    <button type="button" class="bx-rb" id="bxNext" aria-label="اللقطة الجاية">‹</button>
+  </div>
+  <p class="bx-reel-hint">دوّري القرص بإصبعچ، أو دوسي على أي لقطة</p>
+  <div class="bx-stage" id="bxStage" tabindex="0" role="group" aria-label="قرص ذكريات بندن">
+    <div class="bx-wheel"><span class="bx-rim" aria-hidden="true"></span></div>
+    <div class="bx-hub" aria-hidden="true"><span class="arrow"></span><span class="stem"></span></div>
+    <div class="bx-center" aria-hidden="true"><span class="wm"></span><span class="t">ذكريات بندن</span><span class="s">قرص ١ · لحظات هادئة</span></div>
+  </div>
+</section>
+
 <!-- BOOKLET -->
 
 <section class="s ara" id="araa" style="padding-top:20px">
@@ -723,6 +743,42 @@ footer .logo{height:40px;color:var(--red)}
           <div><b>النسخة المجانية <span class="ltr zero" style="display:inline-block;margin-inline-start:6px;padding:0 10px;border-radius:999px;background:var(--rose);font-size:14px">$0</span></b><span>جرّبي قبل ما تقررين</span></div>
           <a class="btn line" href="../faragh/" target="_blank" rel="noopener">احصلي عليها</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDAN POSTCARD (draft: scalloped postcard invitation) -->
+<section class="bx-pc-sec velvet" id="postcard" aria-labelledby="bxPcH">
+  <div class="wrap">
+    <div class="bx-pc-head"><div class="k">بطاقة من بندن</div><h2 id="bxPcH">وصلتچ بطاقة</h2><p>دعوة صغيرة إلچ، من بندن.</p>
+      <svg class="bx-orn" viewBox="0 0 120 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7H46M74 7H118"/><circle cx="60" cy="7" r="2.2"/><circle cx="53" cy="7" r="1.4"/><circle cx="67" cy="7" r="1.4"/></svg></div>
+    <div class="bx-pc-stage">
+      <article class="bx-pc" aria-label="بطاقة بريدية من بندن">
+        <div class="bx-pc-paper">
+          <div class="bx-pc-in">
+            <div class="bx-pc-title"><h3><span>بطاقة</span><span>بندن</span></h3><small>نشرة الأحد · كل أسبوع</small></div>
+            <div class="bx-pc-stamps">
+              <div class="bx-post" aria-hidden="true">بندن<br>بغداد</div>
+              <div class="bx-stamp photo"><span><img src="assets/editorial/candle.webp" alt="" loading="lazy" decoding="async"></span></div>
+              <div class="bx-stamp art bx-stamp-desk"><span><span class="in"><span class="stars" aria-hidden="true">✦ ✦ ✦</span><span class="wm" role="img" aria-label="بندن"></span><span class="yr">2026</span></span></span></div>
+            </div>
+            <div class="bx-pc-addr"><div><b>إلى: إنتِ</b><i></i></div><div><b>من: بندن</b><i></i></div></div>
+            <div class="bx-pc-msg">
+              <p>هاي بطاقة إلچ من بندن. الخميس الجاي عدنا ورشة، ونحب تكونين ويانا. تعالي على راحتچ، وخلّي هاليوم إلچ.</p>
+              <span class="sig">ننتظرچ الخميس · بندن</span>
+            </div>
+            <svg class="bx-draw" viewBox="0 0 220 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M118 52h70l-8 10h-54z"/><path d="M126 52c0-18 12-30 27-30s27 12 27 30"/><path d="M153 22v-6"/><ellipse cx="153" cy="14" rx="5" ry="2"/>
+              <path d="M40 60c0-16 4-30 4-40"/><path d="M44 22c-6-2-9-8-6-14 5 3 7 8 6 14z"/><path d="M44 30c6-3 12-2 14 3-5 3-10 2-14-3z"/><path d="M43 40c-7-1-11-6-10-11 5 1 9 5 10 11z"/>
+              <path d="M96 62h-8V40h8z"/><path d="M92 40c-3-6 3-8 0-14"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+      <div class="bx-pc-cta">
+        <a class="btn cream" href="../free-session/">تعالي للورشة</a>
+        <a class="btn glass" href="#newsletter">اشتركي بنشرة الأحد</a>
       </div>
     </div>
   </div>
@@ -903,5 +959,6 @@ ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('f
 })();
 </script>
 
+<script src="assets/editorial/editorial.js" defer></script>
 </body>
 </html>
