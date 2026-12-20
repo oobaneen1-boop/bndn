@@ -721,6 +721,112 @@ footer .logo{height:40px;color:var(--red)}
   </div>
 </section>
 
+<!-- BIRTHDAY GIFT SIGNUP (draft: «عيد ميلادچ ويّا بندن») -->
+<style>
+.bd-bday{padding:46px 0 50px;background:#faf4ec url(assets/paper.jpg) repeat;background-size:420px auto;color:#231c1a}
+.bd-bday .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.bd-bday-card{position:relative;max-width:760px;margin:0 auto;padding:34px 22px 28px;border-radius:26px;background:linear-gradient(180deg,#fffaf4,#faf4ec 60%,#f1e3dc);border:1px solid rgba(200,164,107,.55);box-shadow:0 14px 36px rgba(107,33,42,.09),inset 0 0 0 6px #faf4ec,inset 0 0 0 7px rgba(200,164,107,.35);text-align:center;overflow:hidden}
+.bd-bday-card::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url(assets/lace-cream.png) repeat-x;background-size:46px 30px;opacity:.45;pointer-events:none;filter:sepia(.35)}
+.bd-bday .k{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;color:#6b212a;margin-top:6px}
+.bd-bday .k::before,.bd-bday .k::after{content:"✦";color:#c8a46b;font-size:11px}
+.bd-bday h2{font-family:Sultani,"خط سلطاني عريض",serif;font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1.4;margin:4px 0 6px;color:#6b212a}
+.bd-bday .lead{margin:0 auto 22px;max-width:30em;font-size:16.5px;line-height:1.95;color:#231c1a;font-weight:400}
+.bd-bday form{display:grid;gap:14px;max-width:540px;margin:0 auto;text-align:right}
+.bd-bday .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bd-bday .f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bd-bday label{font-size:14px;font-weight:500;color:#6b212a;padding-inline-start:4px}
+.bd-bday input,.bd-bday select{width:100%;min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid rgba(107,33,42,.22);background:#fffdfa;color:#231c1a;font:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.bd-bday select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%236b212a' stroke-width='1.6' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:left 16px center;padding-left:40px}
+.bd-bday input:focus,.bd-bday select:focus{border-color:#c8a46b;box-shadow:0 0 0 3px rgba(200,164,107,.25)}
+.bd-bday input[aria-invalid=true],.bd-bday select[aria-invalid=true]{border-color:#6b212a}
+.bd-bday .bd-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.bd-bday button{margin-top:4px;min-height:52px;border:0;border-radius:999px;background:#6b212a url(assets/velvet.jpg);background-size:240px auto;color:#faf4ec;font:inherit;font-weight:500;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(107,33,42,.22);transition:transform .15s}
+.bd-bday button:active{transform:scale(.98)}
+.bd-bday button[disabled]{opacity:.7;cursor:default}
+.bd-bday .msg{min-height:24px;margin:2px 0 0;font-size:15px;line-height:1.8;text-align:center;color:#6b212a}
+.bd-bday .msg.ok{font-weight:500;font-size:16.5px}
+.bd-bday .note{margin:16px auto 0;font-size:12.5px;color:#7a6258;font-weight:300;max-width:32em}
+.bd-bday .done{padding:18px 10px 6px}
+.bd-bday .done .seal{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:#6b212a url(assets/velvet.jpg);background-size:120px auto;color:#f1e3dc;font-size:26px;box-shadow:0 0 0 3px #faf4ec,0 0 0 4px #c8a46b}
+@media(min-width:760px){.bd-bday{padding:60px 0 64px}.bd-bday-card{padding:44px 48px 36px}.bd-bday form{grid-template-columns:1fr 1fr}.bd-bday form .full,.bd-bday form .row2,.bd-bday form button,.bd-bday form .msg{grid-column:1/-1}.bd-bday .lead{font-size:17.5px}}
+</style>
+<section class="bd-bday" id="birthday" aria-labelledby="bdBdayH">
+  <div class="wrap">
+    <div class="bd-bday-card">
+      <div class="k">هدية من بنين</div>
+      <h2 id="bdBdayH">عيد ميلادچ ويّا بندن</h2>
+      <p class="lead">سجّلي يوم ميلادچ، وبيومچ المميّز توصلچ منّي بطاقة خاصة باسمچ وهدية مفاجئة.</p>
+      <form id="bdBdayForm" novalidate autocomplete="on">
+        <div class="f full"><label for="bdName">الاسم</label><input type="text" id="bdName" name="name" autocomplete="given-name" maxlength="40" placeholder="اسمچ"></div>
+        <div class="f full"><label for="bdEmail">الإيميل</label><input type="email" id="bdEmail" name="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="120" placeholder="email@example.com" style="text-align:left"></div>
+        <div class="row2">
+          <div class="f"><label for="bdDay">اليوم</label><select id="bdDay" name="day"><option value="">اختاري اليوم</option></select></div>
+          <div class="f"><label for="bdMonth">الشهر</label><select id="bdMonth" name="month"><option value="">اختاري الشهر</option></select></div>
+        </div>
+        <input type="text" class="bd-hp" id="bdHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" id="bdBdayGo">سجّلي يوم ميلادچ</button>
+        <p class="msg" id="bdBdayMsg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="note">نطلب اليوم والشهر بس، بدون سنة الميلاد. نستخدم إيميلچ حتى نرسلچ بطاقتچ بيوم ميلادچ.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbwOv2L53GbzO6rN0OzW2RnunS5tbhKHEvK3hgtypgiUeIktBhM56ZB_UTN3WoS436sC/exec';
+  var form = document.getElementById('bdBdayForm'); if (!form) return;
+  var day = document.getElementById('bdDay'), month = document.getElementById('bdMonth');
+  var name = document.getElementById('bdName'), email = document.getElementById('bdEmail');
+  var msg = document.getElementById('bdBdayMsg'), go = document.getElementById('bdBdayGo'), hp = document.getElementById('bdHp');
+  var AR = '٠١٢٣٤٥٦٧٨٩', toAr = function(n){ return String(n).replace(/\d/g, function(d){ return AR[+d]; }); };
+  var DIM = [31,29,31,30,31,30,31,31,30,31,30,31];
+  for (var m = 1; m <= 12; m++) month.add(new Option('شهر ' + toAr(m), m));
+  function fillDays(){
+    var keep = +day.value || 0, max = +month.value ? DIM[+month.value - 1] : 31;
+    day.length = 1;
+    for (var d = 1; d <= max; d++) day.add(new Option(toAr(d), d));
+    day.value = keep && keep <= max ? String(keep) : '';
+  }
+  fillDays(); month.addEventListener('change', fillDays);
+  [name, email, day, month].forEach(function(x){ x.addEventListener('input', function(){ if (!go.disabled) say(''); }); x.addEventListener('change', function(){ if (!go.disabled) say(''); }); });
+  function say(t, ok){ msg.textContent = t; msg.className = 'msg' + (ok ? ' ok' : ''); }
+  function bad(el, t){ [name, email, day, month].forEach(function(x){ x.removeAttribute('aria-invalid'); }); el.setAttribute('aria-invalid', 'true'); say(t); el.focus({preventScroll: true}); }
+  var MSG = {
+    bad_name: 'اكتبي اسمچ.', bad_email: 'الإيميل مو صحيح، تأكدي منه.', bad_date: 'اختاري اليوم والشهر مال ميلادچ.',
+    slow_down: 'محاولات هواية. استريحي شوية وجربي بعدين.', net: 'ماكو اتصال هسه. تأكدي من الإنترنت وجربي مرة ثانية.',
+    unknown: 'تسجيل عيد الميلاد بعده ما انفتح. جربي بعد شوية 🤍', error: 'صار خلل بسيط. جربي بعد شوية.'
+  };
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nm = name.value.trim().replace(/\s+/g, ' '), em = email.value.trim().toLowerCase(), dd = +day.value, mm = +month.value;
+    if (nm.length < 2) return bad(name, MSG.bad_name);
+    if (!/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(em)) return bad(email, MSG.bad_email);
+    if (!dd) return bad(day, MSG.bad_date);
+    if (!mm) return bad(month, MSG.bad_date);
+    if (hp.value) { say('انحفظ يوم ميلادچ! ننتظر نفرح وياچ بيومچ 🎂', true); return; }
+    [name, email, day, month].forEach(function(x){ x.removeAttribute('aria-invalid'); });
+    go.disabled = true; say('دا نحفظ يوم ميلادچ…');
+    var ac = new AbortController(), tm = setTimeout(function(){ ac.abort(); }, 30000);
+    // text/plain body: no CORS preflight (Apps Script cannot answer OPTIONS)
+    fetch(API, {method: 'POST', body: JSON.stringify({action: 'birthday_signup', name: nm, email: em, day: dd, month: mm, source: 'home-birthday', hp: ''}), signal: ac.signal, credentials: 'omit', referrerPolicy: 'no-referrer'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        j = j || {};
+        if (j.ok) {
+          form.innerHTML = '<div class="done full"><div class="seal" aria-hidden="true">🎂</div></div>';
+          form.style.display = 'block';
+          say('انحفظ يوم ميلادچ! ننتظر نفرح وياچ بيومچ 🎂', true);
+          form.appendChild(msg);
+          return;
+        }
+        say(MSG[j.why] || MSG.error);
+      })
+      .catch(function(){ say(MSG.net); })
+      .finally(function(){ clearTimeout(tm); go.disabled = false; });
+  });
+})();
+</script>
+
 <!-- BOOKLET -->
 
 <section class="s ara" id="araa" style="padding-top:20px">
