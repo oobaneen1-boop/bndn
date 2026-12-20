@@ -117,6 +117,12 @@ section.s{padding:56px 0}
 .price .amt b{font-size:24px;font-weight:600;display:block;line-height:1.3}
 .price .amt small{font-size:13px;color:var(--rose)}
 .price .btn{margin-top:14px}
+/* free workshop feature */
+.fs-feature{display:block;margin-top:18px;padding:22px 22px 20px;border-radius:24px;text-decoration:none;color:var(--ink);text-align:center;background:rgba(255,252,249,.75);border:1px solid var(--line);box-shadow:0 10px 30px rgba(89,17,20,.07)}
+.fs-feature h3{margin:0;font-size:22px;font-weight:600;line-height:1.5}
+.fs-feature .meta{color:var(--muted);font-size:14.5px;margin:4px auto 0;max-width:34em}
+.fs-feature .btn{margin-top:14px}
+@media(min-width:900px){.fs-feature{display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:right;padding:24px 30px}.fs-feature .meta{margin-right:0}.fs-feature .btn{margin-top:0;flex:none;min-width:230px}}
 .soon{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .soon .c{border:1px dashed rgba(89,17,20,.35);border-radius:20px;padding:16px 14px;text-align:center;background:rgba(255,255,255,.35)}
 .soon .c .ph{height:90px;border-radius:14px;margin-bottom:10px;background:center/cover}
@@ -532,7 +538,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="wrap">
     <a href="#top" aria-label="بندن"><span class="logo" style="height:30px"></span></a>
     <nav class="desk">
-      <a href="#programs">البرامج</a><a href="#booklet">الكتيّب</a><a href="#newsletter">النشرة</a><a href="#community">المجتمع</a><a href="../artists/">الفنانات</a><a href="../account/">حسابي</a><a href="#faq">الأسئلة</a>
+      <a href="#programs">البرامج</a><a href="../free-session/">الورشة المجانية</a><a href="#booklet">الكتيّب</a><a href="#newsletter">النشرة</a><a href="#community">المجتمع</a><a href="../artists/">الفنانات</a><a href="../account/">حسابي</a><a href="#faq">الأسئلة</a>
     </nav>
     <div class="hd-end">
       <div class="bd-lang-slot" data-bd-lang></div>
@@ -547,6 +553,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="panel velvet">
     <div class="top"><span class="logo" style="height:30px"></span><button class="x" aria-label="إغلاق" onclick="document.getElementById('dr').classList.remove('open')">×</button></div>
     <a class="l" href="#programs" onclick="dr.classList.remove('open')">البرامج <small>وتيرة · ترنيمة · علمودك</small></a>
+    <a class="l" href="../free-session/" onclick="dr.classList.remove('open')">الورشة المجانية <small>أربع تسجيلات، هدية إلچ</small></a>
     <a class="l" href="#booklet" onclick="dr.classList.remove('open')">كتيّب فنّ الفراغ <small>43 صفحة</small></a>
     <a class="l" href="https://bndn.thewayl.com/" target="_blank" rel="noopener">المتجر <small>Wayl</small></a>
     <a class="l" href="#newsletter" onclick="dr.classList.remove('open')">النشرة الأحدية <small>كل أحد</small></a>
@@ -670,6 +677,10 @@ footer .logo{height:40px;color:var(--red)}
         </div>
       </article>
     </div>
+    <a class="fs-feature" href="../free-session/">
+      <span class="fs-txt"><span class="tag">هدية مجانية</span><h3>الورشة المجانية</h3><p class="meta">أربع تسجيلات: النية، الهدف والخوف، ليش، والحدود. اسمعيها على راحتچ، بأي وقت وبأي مكان يناسبچ.</p></span>
+      <span class="btn red">افتحي الورشة المجانية</span>
+    </a>
     <div class="soon">
       <a class="bwc" href="../workshops/" aria-label="نقاط قوتك، ورشة جماعية: شوفي التفاصيل">
         <span class="bwc-lace"></span>
@@ -809,7 +820,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="wrap">
     <span class="logo"></span>
     <div class="flinks">
-      <a href="#programs">البرامج</a><a href="#booklet">الكتيّب</a><a href="https://bndn.thewayl.com/" target="_blank">المتجر</a><a href="#newsletter">النشرة الأحدية</a><a href="https://chat.whatsapp.com/CQlfldqnIbUALMXve7nvPB?mode=gi_t" target="_blank">واتساب</a><a href="https://instagram.com/thebndn" target="_blank">إنستغرام</a><a href="https://whatsapp.com/channel/0029Vb9DkPbDZ4LXYWjE4J0a" target="_blank" rel="noopener">قناة الواتساب</a><a href="#faq">الأسئلة</a>
+      <a href="#programs">البرامج</a><a href="../free-session/">الورشة المجانية</a><a href="#booklet">الكتيّب</a><a href="https://bndn.thewayl.com/" target="_blank">المتجر</a><a href="#newsletter">النشرة الأحدية</a><a href="https://chat.whatsapp.com/CQlfldqnIbUALMXve7nvPB?mode=gi_t" target="_blank">واتساب</a><a href="https://instagram.com/thebndn" target="_blank">إنستغرام</a><a href="https://whatsapp.com/channel/0029Vb9DkPbDZ4LXYWjE4J0a" target="_blank" rel="noopener">قناة الواتساب</a><a href="#faq">الأسئلة</a>
     </div>
     <div class="support">
       <b>الدعم</b>
