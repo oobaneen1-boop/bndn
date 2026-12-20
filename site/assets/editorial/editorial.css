@@ -396,3 +396,9 @@
 @media (prefers-reduced-motion:reduce){
   .sw-ny .sw-card.sw-done::after,.sw-ny .sw-card.sw-done h3{animation:none}
 }
+
+/* ===== v5: one-spin rule (locked after a gift) ===== */
+.sw-stage.restoring .sw-wheel,.sw-stage.restoring .sw-slot,.sw-stage.restoring .sw-lbl{transition:none!important}
+.sw-ny .sw-spin.locked,.sw-ny .sw-spin.locked:disabled{opacity:1;cursor:default;background:#f1e3dc;color:#6b212a;box-shadow:inset 0 0 0 1.5px rgba(200,164,107,.8)}
+.sw-ny .sw-hub:disabled{cursor:default}
+.sw-ny .sw-stage.locked .sw-hub:active{transform:translate(-50%,-50%)}
