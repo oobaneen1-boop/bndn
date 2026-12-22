@@ -264,7 +264,7 @@
 .sw-hub:disabled{cursor:default}
 .sw-hub .wm{display:block;width:58%;aspect-ratio:1027/502;background:#f8ede5;-webkit-mask:url(../logo.svg) center/contain no-repeat;mask:url(../logo.svg) center/contain no-repeat}
 .sw-hub .ht{font-family:Sultani,serif;font-weight:700;font-size:calc(var(--D) * .05);line-height:1;color:#f1d9cf}
-.sw-hub:focus-visible,.sw-spin:focus-visible,.sw-again:focus-visible,.sw-wa:focus-visible{outline:2px solid #f8ede5;outline-offset:3px}
+.sw-hub:focus-visible,.sw-spin:focus-visible,.sw-again:focus-visible,.sw-wa:focus-visible,.sw-dl:focus-visible,.sw-copy:focus-visible,.sw-claim button:focus-visible,.sw-claim input:focus-visible{outline:2px solid #f8ede5;outline-offset:3px}
 
 .sw-spin{margin-top:22px;font:inherit;font-weight:600;font-size:19px;min-height:56px;padding:10px 46px;border-radius:999px;border:0;cursor:pointer;
   background:var(--cream);color:#591114;box-shadow:0 10px 26px rgba(20,0,5,.35),inset 0 0 0 1px rgba(89,17,20,.12);transition:transform .15s,opacity .2s}
@@ -284,7 +284,7 @@
 .sw-legend li{font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(107,33,42,.08);color:#591114}
 .sw-legend li:nth-child(2n){background:#6b212a;color:#f8ede5}
 .sw-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px;position:relative}
-.sw-wa{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16.5px;
+.sw-wa,.sw-dl{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16.5px;
   background:#591114 url(../velvet.jpg);background-size:240px auto;color:#f8ede5;box-shadow:0 6px 16px rgba(89,17,20,.25)}
 .sw-again{font:inherit;font-weight:500;font-size:15.5px;min-height:46px;padding:8px 24px;border-radius:999px;border:1.5px solid #6b212a;background:transparent;color:#6b212a;cursor:pointer}
 .sw-card.again .sw-again{background:#591114 url(../velvet.jpg);background-size:240px auto;color:#f8ede5;border-color:transparent;font-weight:600;font-size:16.5px;min-height:50px}
@@ -402,3 +402,29 @@
 .sw-ny .sw-spin.locked,.sw-ny .sw-spin.locked:disabled{opacity:1;cursor:default;background:#f1e3dc;color:#6b212a;box-shadow:inset 0 0 0 1.5px rgba(200,164,107,.8)}
 .sw-ny .sw-hub:disabled{cursor:default}
 .sw-ny .sw-stage.locked .sw-hub:active{transform:translate(-50%,-50%)}
+
+/* ===== v6: instant on-site claiming (code + form + booklet download) ===== */
+.sw-codebox{position:relative;z-index:1;margin:16px auto 0;padding:14px 14px 12px;border-radius:14px;max-width:340px;
+  background:linear-gradient(180deg,#fdf8f1,#f6ebdf);box-shadow:inset 0 0 0 1px rgba(200,164,107,.85)}
+.sw-code-k{display:block;font-size:12.5px;letter-spacing:.12em;color:#9a7440}
+.sw-code{display:block;margin:6px 0 12px;font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font-weight:700;font-size:clamp(20px,4.4vw,26px);letter-spacing:.08em;color:#591114;line-height:1.3}
+.sw-codebox .sw-copy{min-height:44px;font-size:15px;padding:8px 22px}
+.sw-claim{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;margin:14px auto 0;max-width:340px;text-align:right}
+.sw-claim .sw-f{display:flex;flex-direction:column;gap:4px}
+.sw-claim .sw-f span{font-size:13.5px;color:#6b212a}
+.sw-claim input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid rgba(200,164,107,.7);
+  background:#fffdf9;color:#591114;width:100%}
+.sw-claim input[dir=ltr]{text-align:left}
+.sw-claim input:focus{border-color:#c8a46b;box-shadow:0 0 0 3px rgba(200,164,107,.25);outline:none}
+.sw-claim input[aria-invalid=true]{border-color:#6b212a}
+.sw-claim button{margin-top:2px;min-height:48px;border:0;border-radius:999px;background:#6b212a url(../velvet.jpg);background-size:240px auto;
+  color:#f8ede5;font:inherit;font-weight:600;font-size:16.5px;cursor:pointer;box-shadow:0 6px 16px rgba(89,17,20,.22)}
+.sw-claim button[disabled]{opacity:.72;cursor:default}
+.sw-claim-msg{min-height:1.4em;margin:0;font-size:13.5px;line-height:1.7;text-align:center;color:#6b212a}
+.sw-claimed{position:relative;z-index:1;margin:14px auto 0;max-width:28em;padding:12px 14px;border-radius:12px;
+  background:rgba(200,164,107,.16);color:#591114;font-weight:500;font-size:15.5px;line-height:1.85}
+.sw-ny .sw-card.win .sw-dl{margin-top:2px}
+@media (max-width:419px){
+  .sw-code{letter-spacing:.04em}
+  .sw-claim,.sw-codebox{max-width:100%}
+}
