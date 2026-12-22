@@ -374,14 +374,6 @@
 .sw-ny .sw-card.sw-done h3{animation:swGlow 1.8s ease-out .1s 1 both}
 @keyframes swGlow{0%{text-shadow:0 0 0 rgba(200,164,107,0)}35%{text-shadow:0 0 16px rgba(214,178,112,.75)}100%{text-shadow:0 0 0 rgba(200,164,107,0)}}
 
-/* 2027 intention card */
-.sw-intent{position:relative;margin:14px auto 0;padding:22px 18px 16px;border-radius:14px;max-width:360px;
-  background:linear-gradient(180deg,#fdf8f1,#f6ebdf);color:#6b212a;
-  box-shadow:inset 0 0 0 1px rgba(200,164,107,.9),inset 0 0 0 5px #fdf8f1,inset 0 0 0 6px rgba(200,164,107,.45),0 6px 16px rgba(89,40,30,.10)}
-.sw-intent-orn{display:block;color:#c8a46b;font-size:14px;line-height:1;margin-bottom:6px}
-.sw-intent figcaption{font-size:12.5px;letter-spacing:.16em;color:#9a7440}
-.sw-intent blockquote{margin:8px 0 10px;font-family:Sultani,"خط سلطاني عريض",serif;font-weight:700;font-size:clamp(20px,2.4vw,25px);line-height:1.75;color:#591114}
-.sw-intent-sig{display:block;font-size:12px;color:#8a5a50;letter-spacing:.06em}
 .sw-copy{font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:8px 26px;border-radius:999px;border:0;cursor:pointer;
   background:#6b212a;color:#f8ede5;box-shadow:0 5px 14px rgba(89,17,20,.2);transition:background .2s}
 .sw-copy.copied{background:#7d5a3a}
@@ -432,7 +424,7 @@
 /* ===== v8: 9-slot New Year wheel, wish garden, secret envelope ===== */
 .sw-ny .sw-stage{--D:332px;--R:118px;--fw:70px;--fh:62px}
 .sw-ny .sw-lbl{font-size:11.5px;line-height:1.28;padding:1px 3px}
-.sw-count{display:block;width:100%;text-align:right;font-size:12px;color:#8a5a50;letter-spacing:.04em}
+.sw-count{display:block;width:100%;text-align:right;font-size:12px;color:#8a5a50;letter-spacing:.04em;direction:ltr;unicode-bidi:isolate}
 .sw-wish,.sw-envelope{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;margin:14px auto 0;max-width:340px;text-align:right}
 .sw-wish .sw-f,.sw-envelope .sw-f{display:flex;flex-direction:column;gap:4px}
 .sw-wish .sw-f span,.sw-envelope .sw-f span{font-size:13.5px;color:#6b212a}
@@ -446,7 +438,7 @@
 .sw-wish button[disabled],.sw-envelope button[disabled]{opacity:.72;cursor:default}
 .sw-ny .sw-card.wish,.sw-ny .sw-card.envelope{overflow:visible}
 .sw-wish-bloom{position:relative;z-index:1;display:grid;place-items:center;margin:8px auto 0;min-height:168px}
-.sw-bloom{width:148px;height:162px;overflow:visible}
+.sw-bloom{width:168px;height:184px;overflow:visible}
 .sw-bloom-soil{fill:rgba(107,33,42,.10)}
 .sw-bloom-stem{fill:none;stroke:#6f7d58;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:90;stroke-dashoffset:90;animation:swStem .7s ease .05s forwards}
 .sw-bloom-leaf{fill:#8a9a6e;opacity:0;transform-origin:90px 140px;animation:swLeaf .55s ease .35s forwards}
@@ -483,6 +475,7 @@
 .sw-env-seal{display:grid;place-items:center;width:54px;height:54px;margin:8px auto 10px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#8d4450,#6b212a 58%,#4e171e);color:#f6eadc;
   font-family:Sultani,serif;font-weight:700;font-size:15px;box-shadow:0 0 0 3px #f6eadc,0 0 0 4.5px #c8a46b,0 6px 12px rgba(89,40,30,.18)}
+.sw-env-seal.mini{position:absolute;top:18px;left:50%;width:36px;height:36px;margin:0 0 0 -18px;font-size:11px;z-index:2}
 .sw-env.sealed{padding:34px 18px 20px}
 .sw-env-ok{margin:0 auto!important;max-width:24em;font-size:15.5px!important;line-height:1.9;color:#6b212a!important;font-weight:500}
 .sw-envelope{margin-top:18px}

@@ -290,7 +290,7 @@
         wishBody='<form class="sw-wish" data-wish novalidate>'+
           '<label class="sw-f"><span>أمنيتچ لسنة ٢٠٢٧</span>'+
             '<textarea name="wishText" rows="4" maxlength="'+WISH_MAX+'" placeholder="اكتبي أمنيتچ لسنة ٢٠٢٧..."></textarea>'+
-            '<span class="sw-count" data-count>'+ar(0)+' / '+ar(WISH_MAX)+'</span>'+
+            '<span class="sw-count" data-count dir="ltr">'+ar(0)+' / '+ar(WISH_MAX)+'</span>'+
           '</label>'+
           '<button type="submit">ازرعي أمنيتچ</button>'+
           '<p class="sw-claim-msg" role="status" aria-live="polite"></p>'+
@@ -316,10 +316,11 @@
         envBody='<div class="sw-env">'+
           '<span class="sw-env-stamp" aria-hidden="true">بندن</span>'+
           '<span class="sw-env-flap" aria-hidden="true"></span>'+
+          '<span class="sw-env-seal mini" aria-hidden="true">بندن</span>'+
           '<form class="sw-envelope" data-envelope novalidate>'+
             '<label class="sw-f"><span>سؤالچ السرّي</span>'+
               '<textarea name="envelopeText" rows="4" maxlength="'+ENV_MAX+'" placeholder="اكتبي سؤالچ السرّي لبنين هنا..."></textarea>'+
-              '<span class="sw-count" data-count>'+ar(0)+' / '+ar(ENV_MAX)+'</span>'+
+              '<span class="sw-count" data-count dir="ltr">'+ar(0)+' / '+ar(ENV_MAX)+'</span>'+
             '</label>'+
             '<button type="submit">اختمي الظرف ودزّيه</button>'+
             '<p class="sw-claim-msg" role="status" aria-live="polite"></p>'+
