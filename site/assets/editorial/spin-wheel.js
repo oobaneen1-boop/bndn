@@ -19,14 +19,7 @@
     {label:'ظرف سؤال<br>سرّي لبنين', title:'ظرف سؤال سرّي لبنين', desc:'اكتبي سؤال واحد ببالچ بدون اسمچ، ينغلق بالظرف ويوصل لبنين وتجاوبه بالستوري أو بالورشة الجاية.', kind:'envelope'}
   ];
   var N=PRIZES.length, STEP=360/N, rot=0, spinning=false, spins=0, locked=false;
-  var GARDEN=[
-    'أريد سنة ٢٠٢٧ أرجع أرسم، حتى لو ورقة وحدة بالأسبوع.',
-    'أتمنى أگدر أگول «لا» بدون ما أحس إني مقصّرة.',
-    'سنة ٢٠٢٧ أمشي على مهلي، وأكمّل الشي اللي أبديه.',
-    'أريد يوم بالجمعة إلي وحدي، بدون شغل وبدون أحد.',
-    'أتمنى أرجع أكتب يومياتي، حتى لو سطرين قبل النوم.',
-    'سنة ٢٠٢٧ أكون ألطف ويا نفسي، وأختار اللي يشبهني.'
-  ];
+  var GARDEN_KEY='bndn-ny2027-wishes';
   var CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var CLAIM_OK='تم تثبيت هديتچ ✓ احتفظي بالكود ونتواصل وياچ على إيميلچ';
   var WISH_MAX=160, ENV_MAX=260;
@@ -48,6 +41,34 @@
   function clipEnv(s){ return String(s==null?'':s).replace(/\r/g,'').trim().slice(0,ENV_MAX); }
   function wishReady(rec){ return !!(rec && rec.wishPlanted && clipWish(rec.wishText)); }
   function envReady(rec){ return !!(rec && rec.envelopeSent && clipEnv(rec.envelopeText)); }
+  function realWishes(list){
+    if(!Array.isArray(list)) return [];
+    var out=[], seen={};
+    list.forEach(function(item){
+      var tx=clipWish(typeof item==='string'?item:(item&&(item.wish||item.note||item.text)));
+      if(!tx || seen[tx]) return;
+      seen[tx]=1; out.push(tx);
+    });
+    return out;
+  }
+  function loadGarden(){
+    try{ return realWishes(JSON.parse(localStorage.getItem(GARDEN_KEY)||'[]')); }
+    catch(_){ return []; }
+  }
+  function saveGarden(list){
+    try{ localStorage.setItem(GARDEN_KEY, JSON.stringify(realWishes(list).slice(0,40))); }catch(_){}
+  }
+  function rememberWish(tx){
+    tx=clipWish(tx); if(!tx) return;
+    var list=loadGarden();
+    if(list.indexOf(tx)<0) list.unshift(tx);
+    saveGarden(list);
+  }
+  function mergeGarden(extra){
+    var list=realWishes(extra).concat(loadGarden());
+    saveGarden(list);
+    return loadGarden();
+  }
   function loadWin(){
     try{
       var raw=localStorage.getItem(KEY); if(!raw) return null;
@@ -170,14 +191,23 @@
     '</svg>';
   }
   function gardenHtml(wish){
-    var petals=GARDEN.map(function(t,i){
+    var mine=clipWish(wish);
+    var others=loadGarden().filter(function(t){ return t!==mine; });
+    var petals=others.map(function(t,i){
       return '<li class="sw-petal p'+(i%3)+'"><span>'+esc(t)+'</span></li>';
     }).join('');
     return '<div class="sw-garden" data-garden>'+
       '<p class="sw-garden-k">حديقة أمنيات بنات بندن ٢٠٢٧</p>'+
-      '<article class="sw-petal mine"><b>أمنيتچ نبتت هنا ✦</b><span>'+esc(wish)+'</span></article>'+
-      '<ul class="sw-garden-list">'+petals+'</ul>'+
+      '<article class="sw-petal mine"><b>أمنيتچ نبتت هنا ✦</b><span>'+esc(mine)+'</span></article>'+
+      (petals?'<ul class="sw-garden-list">'+petals+'</ul>':'')+
     '</div>';
+  }
+  function takeBackendWishes(j, i, rec){
+    j=j||{};
+    var incoming=j.wishes||j.garden||j.items;
+    if(!incoming) return;
+    mergeGarden(incoming);
+    if(wishReady(rec) && result.querySelector('[data-garden]')) render(i, rec);
   }
   function bindWish(i, rec){
     rec=rec||{};
@@ -199,6 +229,7 @@
       if(!tx){ text.setAttribute('aria-invalid','true'); say('اكتبي أمنيتچ لسنة ٢٠٢٧.'); text.focus({preventScroll:true}); return; }
       rec.idx=i; rec.wishText=tx; rec.wishPlanted=true; rec.wishAt=new Date().toISOString();
       saveWin(rec);
+      rememberWish(tx);
       go.disabled=true;
       render(i, rec);
       postClaim({
@@ -207,7 +238,9 @@
         name:'بذرة أمنية', email:'',
         prize:'بذرة أمنية ٢٠٢٧',
         note:tx, source:'ny2027_wheel'
-      }, function(){});
+      }, function(j){
+        takeBackendWishes(j, i, rec);
+      });
     });
   }
   function bindEnvelope(i, rec){
@@ -285,9 +318,11 @@
       var planted=wishReady(saved);
       var wishBody;
       if(planted){
+        rememberWish(saved.wishText);
         wishBody='<div class="sw-wish-bloom" data-bloom>'+bloomSvg()+'</div>'+gardenHtml(clipWish(saved.wishText));
       } else {
-        wishBody='<form class="sw-wish" data-wish novalidate>'+
+        wishBody=(loadGarden().length?'':'<p class="sw-wish-first">كوني أول وردة تنبت بحديقة ٢٠٢٧ ✦</p>')+
+          '<form class="sw-wish" data-wish novalidate>'+
           '<label class="sw-f"><span>أمنيتچ لسنة ٢٠٢٧</span>'+
             '<textarea name="wishText" rows="4" maxlength="'+WISH_MAX+'" placeholder="اكتبي أمنيتچ لسنة ٢٠٢٧..."></textarea>'+
             '<span class="sw-count" data-count dir="ltr">'+ar(0)+' / '+ar(WISH_MAX)+'</span>'+
@@ -440,5 +475,5 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ stage.classList.remove('restoring'); stage.style.removeProperty('--dur'); }); });
   })();
 
-  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), garden:GARDEN.slice()};
+  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), garden:loadGarden};
 })();
