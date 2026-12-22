@@ -7,25 +7,19 @@
   var WA='https://wa.me/9647892957772';
   var API='https://script.google.com/macros/s/AKfycbwOv2L53GbzO6rN0OzW2RnunS5tbhKHEvK3hgtypgiUeIktBhM56ZB_UTN3WoS436sC/exec';
   var BOOK='../birthday/daleel-sanatich-aljadeeda.pdf';
-  var N=8, STEP=360/N, rot=0, spinning=false, spins=0, lastIntention=-1, locked=false;
+  var N=8, STEP=360/N, rot=0, spinning=false, spins=0, locked=false;
   var PRIZES=[
     {label:'جلسة مجانية<br>٣٠ دقيقة', title:'جلسة مجانية ٣٠ دقيقة', desc:'جلسة فردية مجانية ويا بنين لمدة نص ساعة. راسليها على الواتساب حتى تحجزين موعدچ.', kind:'session'},
     {label:'جلسة مجانية<br>٤٥ دقيقة', title:'جلسة مجانية ٤٥ دقيقة', desc:'جلسة فردية مجانية ويا بنين لمدة ٤٥ دقيقة. راسليها على الواتساب حتى تحجزين موعدچ.', kind:'session'},
     {label:'تخفيض على<br>علمودك', title:'تخفيض على علمودك', desc:'تخفيض خاص إذا حابّة تشتركين بخدمة علمودك.', kind:'prize'},
     {label:'كتيّب بندن<br>المجاني', title:'كتيّب بندن المجاني', desc:'كتيّبچ المجاني جاهز هسه، حمّليه مباشرة من هنا.', kind:'booklet'},
     {label:'دعوة مجانية<br>لصديقتچ ويّاچ', title:'دعوة مجانية لصديقتچ ويّاچ', desc:'تجيبين أعز صديقة إلچ مجاناً بالورشة الجاية ويا بندن.', kind:'prize'},
-    {label:'بطاقة نية<br>٢٠٢٧', title:'بطاقة نية ٢٠٢٧', desc:'هدية فورية تطلع إلچ هسا!', kind:'intention'},
+    {label:'كبسولة<br>٢٠٢٧', title:'كبسولة ٢٠٢٧', desc:'اكتبي رسالة قصيرة لنفسچ ببداية ٢٠٢٧، وتنحفظلچ فوراً كبطاقة فنية باسمچ.', kind:'capsule'},
     {label:'تخفيض على<br>ترنيمة', title:'تخفيض على ترنيمة', desc:'تخفيض خاص على تجربة ترنيمة.', kind:'prize'},
     {label:'گيم أوفر', title:'گيم أوفر', desc:'حظ أوفر المرة الجاية! تگدرين تفرّين القرص مرة ثانية.', kind:'again'}
   ];
-  var INTENTIONS=[
-    'سنة ٢٠٢٧، أختار الشي اللي يشبهني وأمشي وياه بهدوء.',
-    'نيّتي بهالسنة الجديدة: أبدي بخطوة صغيرة، وأكمّلها لآخرها.',
-    '٢٠٢٧ صفحة بيضة، أكتب بيها اللي أحبه بإيدي وعلى مهلي.',
-    'بهالسنة، أعطي وقتي للأشياء اللي تفرحني وتخلّيني أقرب لنفسي.',
-    'سنة ٢٠٢٧، أخلي لكل يوم لحظة وحدة إلي، هادية وإلي وحدي.',
-    'أدخل السنة الجديدة بقلب خفيف، ونيّة واضحة، وحلم صغير أكبر وياه.'
-  ];
+  var CAP_NAME_MAX=28, CAP_LETTER_MAX=240;
+  var paperImg=null, paperWait=null;
   var CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var CLAIM_OK='تم تثبيت هديتچ ✓ احتفظي بالكود ونتواصل وياچ على إيميلچ';
   var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
@@ -179,33 +173,328 @@
       });
     });
   }
-  // saved: win record to restore (page reload); otherwise a new intention/code is used
+  function loadPaper(){
+    if(paperImg) return Promise.resolve(paperImg);
+    if(paperWait) return paperWait;
+    paperWait=new Promise(function(resolve){
+      var im=new Image();
+      im.onload=function(){ paperImg=im; resolve(im); };
+      im.onerror=function(){ resolve(null); };
+      im.src='assets/paper.jpg';
+    });
+    return paperWait;
+  }
+  function waitFonts(){
+    var ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    return ready.then(function(){
+      if(!document.fonts||!document.fonts.load) return;
+      return Promise.all([
+        document.fonts.load('700 72px Sultani'),
+        document.fonts.load('700 48px Sultani'),
+        document.fonts.load('500 36px "IBM Plex Sans Arabic"'),
+        document.fonts.load('400 34px "IBM Plex Sans Arabic"'),
+        document.fonts.load('400 28px "IBM Plex Sans Arabic"')
+      ]).catch(function(){});
+    });
+  }
+  function breakWord(ctx, word, maxWidth){
+    if(ctx.measureText(word).width<=maxWidth) return [word];
+    var out=[], cur='';
+    for(var i=0;i<word.length;i++){
+      var next=cur+word.charAt(i);
+      if(cur && ctx.measureText(next).width>maxWidth){ out.push(cur); cur=word.charAt(i); }
+      else cur=next;
+    }
+    if(cur) out.push(cur);
+    return out;
+  }
+  function wrapText(ctx, text, maxWidth){
+    var paras=String(text||'').replace(/\r/g,'').split('\n');
+    var lines=[];
+    paras.forEach(function(para){
+      var words=para.trim().split(/\s+/).filter(Boolean);
+      if(!words.length){ lines.push(''); return; }
+      var line='';
+      words.forEach(function(word){
+        breakWord(ctx, word, maxWidth).forEach(function(piece, pi){
+          if(pi>0){ if(line) lines.push(line); line=piece; return; }
+          var test=line? (line+' '+piece) : piece;
+          if(!line || ctx.measureText(test).width<=maxWidth) line=test;
+          else { lines.push(line); line=piece; }
+        });
+      });
+      if(line) lines.push(line);
+    });
+    return lines.length?lines:[''];
+  }
+  function tilePaper(ctx, img, w, h){
+    if(!img) return;
+    var tw=420, th=Math.round(img.height*(tw/img.width));
+    ctx.save();
+    ctx.globalAlpha=.42;
+    for(var y=0;y<h;y+=th){
+      for(var x=0;x<w;x+=tw) ctx.drawImage(img, x, y, tw, th);
+    }
+    ctx.restore();
+  }
+  function drawStamp(ctx, x, y, w, h){
+    var off=document.createElement('canvas');
+    off.width=w; off.height=h;
+    var s=off.getContext('2d');
+    s.fillStyle='#fffaf4';
+    s.fillRect(0,0,w,h);
+    s.strokeStyle='rgba(200,164,107,.85)';
+    s.lineWidth=2;
+    s.strokeRect(10,10,w-20,h-20);
+    s.strokeStyle='rgba(107,33,42,.22)';
+    s.lineWidth=1;
+    s.strokeRect(16,16,w-32,h-32);
+    s.fillStyle='#6b212a';
+    s.font='700 34px Sultani, serif';
+    s.direction='rtl';
+    s.textAlign='center';
+    s.textBaseline='middle';
+    s.fillText('٢٠٢٧', w/2, h/2-6);
+    s.fillStyle='#8a5a50';
+    s.font='500 13px "IBM Plex Sans Arabic", sans-serif';
+    s.fillText('كبسولة', w/2, h/2+24);
+    s.globalCompositeOperation='destination-out';
+    var r=5.5, step=15;
+    for(var px=8; px<=w-8; px+=step){ s.beginPath(); s.arc(px, 0, r, 0, Math.PI*2); s.fill(); s.beginPath(); s.arc(px, h, r, 0, Math.PI*2); s.fill(); }
+    for(var py=8; py<=h-8; py+=step){ s.beginPath(); s.arc(0, py, r, 0, Math.PI*2); s.fill(); s.beginPath(); s.arc(w, py, r, 0, Math.PI*2); s.fill(); }
+    ctx.save();
+    ctx.translate(x+w/2, y+h/2);
+    ctx.rotate(-0.09);
+    ctx.shadowColor='rgba(89,40,30,.16)';
+    ctx.shadowBlur=10;
+    ctx.shadowOffsetY=3;
+    ctx.drawImage(off, -w/2, -h/2);
+    ctx.restore();
+  }
+  function drawSeal(ctx, cx, cy, r){
+    ctx.save();
+    var g=ctx.createRadialGradient(cx-r*0.28, cy-r*0.32, r*0.12, cx, cy, r);
+    g.addColorStop(0,'#8d4450'); g.addColorStop(.55,'#6b212a'); g.addColorStop(1,'#4d161d');
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fillStyle=g; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, r-7, 0, Math.PI*2); ctx.strokeStyle='rgba(243,226,196,.45)'; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r-13, 0, Math.PI*2); ctx.strokeStyle='rgba(60,15,20,.28)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#f3e2c4';
+    ctx.font='700 26px Sultani, serif';
+    ctx.direction='rtl';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('٢٠٢٧', cx, cy+1);
+    ctx.restore();
+  }
+  function drawCapsuleCard(canvas, name, letter){
+    var W=1080, H=1350;
+    canvas.width=W; canvas.height=H;
+    var ctx=canvas.getContext('2d');
+    return Promise.all([waitFonts(), loadPaper()]).then(function(pair){
+      var paper=pair[1];
+      ctx.setTransform(1,0,0,1,0,0);
+      ctx.fillStyle='#faf4ec';
+      ctx.fillRect(0,0,W,H);
+      tilePaper(ctx, paper, W, H);
+      ctx.fillStyle='rgba(250,244,236,.28)';
+      ctx.fillRect(0,0,W,H);
+
+      // vintage postcard frame
+      ctx.strokeStyle='rgba(200,164,107,.92)';
+      ctx.lineWidth=3;
+      ctx.strokeRect(46,46,W-92,H-92);
+      ctx.strokeStyle='rgba(107,33,42,.18)';
+      ctx.lineWidth=1.5;
+      ctx.strokeRect(62,62,W-124,H-124);
+      ctx.strokeStyle='rgba(200,164,107,.45)';
+      ctx.setLineDash([7,9]);
+      ctx.lineWidth=1.4;
+      ctx.strokeRect(78,78,W-156,H-156);
+      ctx.setLineDash([]);
+
+      drawStamp(ctx, 108, 108, 132, 168);
+      drawSeal(ctx, W-168, 176, 58);
+
+      ctx.direction='rtl';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillStyle='#6b212a';
+      ctx.font='700 36px Sultani, serif';
+      ctx.fillText('كبسولة ٢٠٢٧  ·  منّي إلّي', W/2, 292);
+
+      ctx.strokeStyle='rgba(200,164,107,.85)';
+      ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(250, 328); ctx.lineTo(500, 328); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(580, 328); ctx.lineTo(830, 328); ctx.stroke();
+      ctx.fillStyle='#c8a46b';
+      ctx.font='400 22px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('✦', W/2, 328);
+
+      var salute='إلى '+name+'،';
+      ctx.fillStyle='#6b212a';
+      ctx.font='700 54px Sultani, serif';
+      var saluteLines=wrapText(ctx, salute, 820);
+      var sy=392;
+      saluteLines.forEach(function(line){ ctx.fillText(line, W/2, sy); sy+=66; });
+
+      var bodyTop=sy+28, bodyBottom=1088, bodyMax=820;
+      var size=44, lines=[], lh=0;
+      while(size>=26){
+        ctx.font='400 '+size+'px "IBM Plex Sans Arabic", sans-serif';
+        lines=wrapText(ctx, letter, bodyMax);
+        lh=Math.round(size*1.92);
+        if(lines.length*lh <= (bodyBottom-bodyTop)) break;
+        size-=1;
+      }
+      ctx.fillStyle='#231c1a';
+      ctx.font='400 '+size+'px "IBM Plex Sans Arabic", sans-serif';
+      var blockH=lines.length*lh;
+      var y=bodyTop+Math.max(0, ((bodyBottom-bodyTop)-blockH)/2)+lh/2;
+      lines.forEach(function(line){
+        ctx.fillText(line, W/2, y);
+        y+=lh;
+      });
+
+      ctx.fillStyle='#8a5a50';
+      ctx.font='400 26px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('بداية ٢٠٢٧', W/2, 1168);
+      ctx.fillStyle='#6b212a';
+      ctx.font='500 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('بندن  ·  \u2066thebndn.com\u2069', W/2, 1224);
+      return canvas;
+    });
+  }
+  function capsuleReady(rec){
+    return rec && typeof rec.capsuleName==='string' && rec.capsuleName && typeof rec.capsuleLetter==='string' && rec.capsuleLetter;
+  }
+  function persistCapsule(i, name, letter){
+    var rec=loadWin()||{idx:i, at:new Date().toISOString()};
+    rec.idx=i;
+    rec.capsuleName=name;
+    rec.capsuleLetter=letter;
+    rec.capsuleAt=new Date().toISOString();
+    saveWin(rec);
+    return rec;
+  }
+  function showCapsulePreview(name, letter){
+    var form=result.querySelector('[data-capsule]');
+    var preview=result.querySelector('[data-cap-preview]');
+    var canvas=result.querySelector('[data-cap-canvas]');
+    var msg=result.querySelector('.sw-cap-msg');
+    if(!preview||!canvas) return Promise.resolve();
+    if(form) form.hidden=true;
+    preview.hidden=false;
+    if(msg) msg.textContent='دا نرسم بطاقتچ…';
+    return drawCapsuleCard(canvas, name, letter).then(function(){
+      canvas.setAttribute('aria-label','بطاقة كبسولة ٢٠٢٧ إلى '+name);
+      if(msg) msg.textContent='';
+    }).catch(function(){
+      if(msg) msg.textContent='ما قدرت أرسم البطاقة هسه. جرّبي مرة ثانية.';
+      if(form) form.hidden=false;
+      preview.hidden=true;
+    });
+  }
+  function bindCapsule(i, rec){
+    rec=rec||{};
+    var form=result.querySelector('[data-capsule]'); if(!form) return;
+    var nameEl=form.querySelector('[name="capName"]');
+    var letterEl=form.querySelector('[name="capLetter"]');
+    var countEl=form.querySelector('[data-cap-count]');
+    var go=form.querySelector('[type="submit"]');
+    var msg=form.querySelector('.sw-cap-msg');
+    var preview=result.querySelector('[data-cap-preview]');
+    var dl=result.querySelector('[data-cap-dl]');
+    var edit=result.querySelector('[data-cap-edit]');
+    function say(t){ if(msg) msg.textContent=t||''; }
+    function refreshCount(){
+      if(countEl) countEl.textContent=ar(letterEl.value.length)+' / '+ar(CAP_LETTER_MAX);
+    }
+    function bad(el, t){
+      nameEl.removeAttribute('aria-invalid'); letterEl.removeAttribute('aria-invalid');
+      el.setAttribute('aria-invalid','true'); say(t); el.focus({preventScroll:true});
+    }
+    if(typeof rec.capsuleName==='string') nameEl.value=rec.capsuleName;
+    if(typeof rec.capsuleLetter==='string') letterEl.value=rec.capsuleLetter;
+    refreshCount();
+    letterEl.addEventListener('input', refreshCount);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nm=nameEl.value.trim().replace(/\s+/g,' ');
+      var lt=letterEl.value.trim().replace(/[ \t]+\n/g,'\n');
+      if(nm.length<2) return bad(nameEl,'اكتبي اسمچ.');
+      if(lt.length<2) return bad(letterEl,'اكتبي رسالتچ لنفسچ.');
+      if(lt.length>CAP_LETTER_MAX) lt=lt.slice(0,CAP_LETTER_MAX);
+      nameEl.removeAttribute('aria-invalid'); letterEl.removeAttribute('aria-invalid');
+      go.disabled=true; say('دا نصمّم بطاقتچ…');
+      persistCapsule(i, nm, lt);
+      showCapsulePreview(nm, lt).then(function(){ go.disabled=false; });
+    });
+    if(dl) dl.addEventListener('click', function(){
+      var canvas=result.querySelector('[data-cap-canvas]'); if(!canvas) return;
+      dl.disabled=true;
+      function done(){ dl.disabled=false; }
+      function fallback(){
+        try{
+          var a=document.createElement('a');
+          a.href=canvas.toDataURL('image/png');
+          a.download='كبسولة-٢٠٢٧.png';
+          a.click();
+        }catch(_){}
+        done();
+      }
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(!blob) return fallback();
+          var url=URL.createObjectURL(blob);
+          var a=document.createElement('a');
+          a.href=url; a.download='كبسولة-٢٠٢٧.png'; a.click();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+          done();
+        }, 'image/png');
+      } else fallback();
+    });
+    if(edit) edit.addEventListener('click', function(){
+      if(preview) preview.hidden=true;
+      form.hidden=false;
+      say('');
+      nameEl.focus({preventScroll:true});
+    });
+    if(capsuleReady(rec)) showCapsulePreview(rec.capsuleName, rec.capsuleLetter);
+  }
+  function renderCapsule(i, rec){
+    var p=PRIZES[i];
+    rec=rec||{};
+    result.innerHTML='<div class="sw-card sw-done win capsule" id="swCard" data-prize="'+i+'">'+
+      '<div class="sw-k">هديتچ الفورية · خانة '+ar(i+1)+' من '+ar(N)+'</div>'+
+      '<h3>'+esc(p.title)+'</h3><p class="sw-sub">'+esc(p.desc)+'</p>'+
+      '<form class="sw-capsule" data-capsule novalidate>'+
+        '<label class="sw-f"><span>اسمچ</span><input type="text" name="capName" autocomplete="given-name" maxlength="'+CAP_NAME_MAX+'" placeholder="مثلاً: سارة"></label>'+
+        '<label class="sw-f"><span>رسالتچ لنفسچ في ٢٠٢٧</span>'+
+          '<textarea name="capLetter" rows="4" maxlength="'+CAP_LETTER_MAX+'" placeholder="اكتبي لنفسچ شي تحبّين تتذكرينه بنهاية ٢٠٢٧..."></textarea>'+
+          '<span class="sw-cap-count" data-cap-count>٠ / '+ar(CAP_LETTER_MAX)+'</span>'+
+        '</label>'+
+        '<button type="submit">صمّمي بطاقتچ</button>'+
+        '<p class="sw-cap-msg" role="status" aria-live="polite"></p>'+
+      '</form>'+
+      '<div class="sw-cap-preview" data-cap-preview hidden>'+
+        '<canvas data-cap-canvas width="1080" height="1350" role="img" aria-label="معاينة بطاقة كبسولة ٢٠٢٧"></canvas>'+
+        '<div class="sw-cap-actions">'+
+          '<button type="button" class="sw-cap-dl" data-cap-dl>حمّلي البطاقة (PNG)</button>'+
+          '<button type="button" class="sw-cap-edit" data-cap-edit>عدّلي الرسالة</button>'+
+        '</div>'+
+      '</div></div>';
+    bindCapsule(i, rec);
+  }
+
+  // saved: win record to restore (page reload); otherwise a new code is used
   function render(i, saved){
     var p=PRIZES[i];
     saved=saved||{};
     // only «گيم أوفر» lets her spin again
     var again=p.kind==='again'?'<button type="button" class="sw-again" data-again>فرّي مرة ثانية</button>':'';
-    if(p.kind==='intention'){
-      var k;
-      if(typeof saved.intentionIdx==='number'&&saved.intentionIdx>=0&&saved.intentionIdx<INTENTIONS.length){ k=saved.intentionIdx; }
-      else {
-        k=rnd(INTENTIONS.length);
-        if(k===lastIntention) k=(k+1)%INTENTIONS.length;
-      }
-      lastIntention=k;
-      var text=INTENTIONS[k];
-      result.innerHTML='<div class="sw-card sw-done intention" id="swCard" data-prize="'+i+'" data-intention="'+k+'">'+
-        '<div class="sw-k">هديتچ الفورية · خانة '+ar(i+1)+' من '+ar(N)+'</div>'+
-        '<h3>'+esc(p.title)+'</h3><p class="sw-sub">'+esc(p.desc)+'</p>'+
-        '<figure class="sw-intent">'+
-          '<span class="sw-intent-orn" aria-hidden="true">✦</span>'+
-          '<figcaption>نيّتچ لسنة ٢٠٢٧</figcaption>'+
-          '<blockquote class="sw-intent-msg">'+esc(text)+'</blockquote>'+
-          '<span class="sw-intent-sig">من بندن، إلچ · ٢٠٢٧</span>'+
-        '</figure>'+
-        '<div class="sw-actions"><button type="button" class="sw-copy" data-copy>انسخي بطاقتچ</button></div></div>';
-      bindCopy('[data-copy]','بطاقة نية ٢٠٢٧ من بندن:\n'+text,'انسخي بطاقتچ','اننسخت ✓');
-      return k;
+    if(p.kind==='capsule'){
+      renderCapsule(i, saved);
+      return null;
     }
     if(p.kind==='booklet'){
       result.innerHTML='<div class="sw-card sw-done win booklet" id="swCard" data-prize="'+i+'">'+
@@ -314,5 +603,5 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ stage.classList.remove('restoring'); stage.style.removeProperty('--dur'); }); });
   })();
 
-  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), intentions:INTENTIONS.slice()};
+  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), drawCapsule:drawCapsuleCard};
 })();
