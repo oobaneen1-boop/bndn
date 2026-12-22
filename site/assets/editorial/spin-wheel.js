@@ -14,7 +14,7 @@
     {label:'تخفيض على<br>علمودك', title:'تخفيض على علمودك', desc:'تخفيض خاص إذا حابّة تشتركين بخدمة علمودك.', kind:'prize'},
     {label:'كتيّب بندن<br>المجاني', title:'كتيّب بندن المجاني', desc:'كتيّبچ المجاني جاهز هسه، حمّليه مباشرة من هنا.', kind:'booklet'},
     {label:'دعوة مجانية<br>لصديقتچ ويّاچ', title:'دعوة مجانية لصديقتچ ويّاچ', desc:'تجيبين أعز صديقة إلچ مجاناً بالورشة الجاية ويا بندن.', kind:'prize'},
-    {label:'بطاقة نية<br>٢٠٢٧', title:'بطاقة نية ٢٠٢٧', desc:'هدية فورية تطلع إلچ هسا!', kind:'intention'},
+    {label:'كبسولة<br>٢٠٢٧', title:'كبسولة ٢٠٢٧', desc:'اكتبي رسالة قصيرة لنفسچ ببداية ٢٠٢٧، وتنحفظلچ فوراً كبطاقة فنية باسمچ.', kind:'capsule'},
     {label:'تخفيض على<br>ترنيمة', title:'تخفيض على ترنيمة', desc:'تخفيض خاص على تجربة ترنيمة.', kind:'prize'},
     {label:'گيم أوفر', title:'گيم أوفر', desc:'حظ أوفر المرة الجاية! تگدرين تفرّين القرص مرة ثانية.', kind:'again'}
   ];
@@ -148,6 +148,289 @@
       .catch(function(){ cb({ok:false, why:'net'}); })
       .then(function(){ clearTimeout(tm); }, function(){ clearTimeout(tm); });
   }
+  function capsuleReady(rec){
+    return !!(rec && typeof rec.capsuleName==='string' && rec.capsuleName.trim() && typeof rec.capsuleText==='string' && rec.capsuleText.trim());
+  }
+  function clipName(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,32); }
+  function clipText(s){ return String(s==null?'':s).replace(/\r/g,'').trim().slice(0,240); }
+  function loadImg(src){
+    return new Promise(function(resolve){
+      var img=new Image();
+      img.onload=function(){ resolve(img); };
+      img.onerror=function(){ resolve(null); };
+      img.src=src;
+    });
+  }
+  function wrapCanvas(ctx, text, maxWidth){
+    var paras=String(text||'').replace(/\r/g,'').split('\n');
+    var lines=[];
+    paras.forEach(function(para){
+      var words=para.trim().split(/\s+/).filter(Boolean);
+      if(!words.length){ lines.push(''); return; }
+      var line=words[0];
+      if(ctx.measureText(line).width>maxWidth){
+        var chunk='';
+        for(var c=0;c<line.length;c++){
+          var next=chunk+line.charAt(c);
+          if(chunk && ctx.measureText(next).width>maxWidth){ lines.push(chunk); chunk=line.charAt(c); }
+          else chunk=next;
+        }
+        line=chunk;
+      }
+      for(var i=1;i<words.length;i++){
+        var word=words[i], test=line+' '+word;
+        if(ctx.measureText(test).width<=maxWidth){ line=test; continue; }
+        if(line) lines.push(line);
+        if(ctx.measureText(word).width<=maxWidth){ line=word; continue; }
+        var bit='';
+        for(var k=0;k<word.length;k++){
+          var piece=bit+word.charAt(k);
+          if(bit && ctx.measureText(piece).width>maxWidth){ lines.push(bit); bit=word.charAt(k); }
+          else bit=piece;
+        }
+        line=bit;
+      }
+      if(line) lines.push(line);
+    });
+    return lines;
+  }
+  function drawStamp(ctx, x, y, w, h, stampImg){
+    var off=document.createElement('canvas');
+    off.width=w; off.height=h;
+    var o=off.getContext('2d');
+    if(stampImg){
+      o.drawImage(stampImg, 0, 0, w, h);
+      o.globalCompositeOperation='source-in';
+      o.fillStyle='#fffaf4';
+      o.fillRect(0,0,w,h);
+      o.globalCompositeOperation='source-over';
+    } else {
+      o.fillStyle='#fffaf4';
+      o.fillRect(0,0,w,h);
+      o.strokeStyle='rgba(107,33,42,.35)';
+      o.lineWidth=3;
+      o.strokeRect(4,4,w-8,h-8);
+    }
+    o.fillStyle='#6b212a';
+    o.font='700 34px Sultani, serif';
+    o.direction='rtl';
+    o.textAlign='center';
+    o.textBaseline='middle';
+    o.fillText('٢٠٢٧', w/2, h/2+2);
+    ctx.save();
+    ctx.translate(x+w/2, y+h/2);
+    ctx.rotate(-7*Math.PI/180);
+    ctx.shadowColor='rgba(89,40,30,.16)';
+    ctx.shadowBlur=10;
+    ctx.shadowOffsetY=3;
+    ctx.drawImage(off, -w/2, -h/2);
+    ctx.restore();
+  }
+  function paintCapsule(canvas, name, text){
+    var W=1080, H=1350;
+    canvas.width=W; canvas.height=H;
+    var ctx=canvas.getContext('2d');
+    ctx.direction='rtl';
+    return Promise.all([
+      document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
+      document.fonts ? document.fonts.load('700 64px Sultani') : Promise.resolve(),
+      document.fonts ? document.fonts.load('600 40px "IBM Plex Sans Arabic"') : Promise.resolve(),
+      document.fonts ? document.fonts.load('400 36px "IBM Plex Sans Arabic"') : Promise.resolve(),
+      loadImg('assets/paper.jpg'),
+      loadImg('assets/editorial/stamp-port.png')
+    ]).then(function(pack){
+      var paper=pack[4], stampImg=pack[5];
+      ctx.fillStyle='#faf4ec';
+      ctx.fillRect(0,0,W,H);
+      if(paper){
+        var pat=ctx.createPattern(paper,'repeat');
+        if(pat){ ctx.save(); ctx.globalAlpha=.55; ctx.fillStyle=pat; ctx.fillRect(0,0,W,H); ctx.restore(); }
+      }
+      ctx.fillStyle='#f7efe4';
+      ctx.fillRect(0,0,W,H);
+      if(paper){
+        var pat2=ctx.createPattern(paper,'repeat');
+        if(pat2){ ctx.save(); ctx.globalAlpha=.42; ctx.fillStyle=pat2; ctx.fillRect(0,0,W,H); ctx.restore(); }
+      }
+      ctx.strokeStyle='rgba(107,33,42,.18)';
+      ctx.lineWidth=2;
+      ctx.strokeRect(36,36,W-72,H-72);
+      ctx.strokeStyle='rgba(200,164,107,.78)';
+      ctx.lineWidth=2;
+      ctx.strokeRect(52,52,W-104,H-104);
+      ctx.strokeStyle='rgba(107,33,42,.12)';
+      ctx.lineWidth=1.5;
+      ctx.strokeRect(68,68,W-136,H-136);
+
+      drawStamp(ctx, 92, 96, 148, 186, stampImg);
+
+      ctx.save();
+      ctx.translate(W-168, 188);
+      ctx.rotate(8*Math.PI/180);
+      ctx.beginPath();
+      ctx.arc(0,0,62,0,Math.PI*2);
+      ctx.setLineDash([7,6]);
+      ctx.strokeStyle='rgba(107,33,42,.42)';
+      ctx.lineWidth=2.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='#6b212a';
+      ctx.font='500 22px "IBM Plex Sans Arabic", sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.direction='rtl';
+      ctx.fillText('بداية', 0, -12);
+      ctx.fillText('٢٠٢٧', 0, 16);
+      ctx.restore();
+
+      ctx.fillStyle='#7a6258';
+      ctx.font='500 28px "IBM Plex Sans Arabic", sans-serif';
+      ctx.direction='rtl';
+      ctx.textAlign='center';
+      ctx.textBaseline='alphabetic';
+      ctx.fillText('كبسولة ٢٠٢٧ · منّي إلّي', W/2, 250);
+
+      ctx.strokeStyle='rgba(200,164,107,.85)';
+      ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(250, 286); ctx.lineTo(500, 286); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(580, 286); ctx.lineTo(830, 286); ctx.stroke();
+      ctx.fillStyle='#c8a46b';
+      ctx.font='400 22px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('✦', W/2, 294);
+
+      var right=W-128, maxW=W-256;
+      ctx.fillStyle='#6b212a';
+      ctx.font='700 46px Sultani, serif';
+      ctx.direction='rtl';
+      ctx.textAlign='right';
+      ctx.fillText('إلى '+name+'،', right, 370);
+
+      var bodySize=36, lineH=62, top=440, bottom=1100;
+      var lines, guard=0;
+      do {
+        ctx.font='400 '+bodySize+'px "IBM Plex Sans Arabic", sans-serif';
+        lines=wrapCanvas(ctx, text, maxW);
+        lineH=Math.round(bodySize*1.78);
+        if(top+lines.length*lineH<=bottom) break;
+        bodySize-=2;
+        guard++;
+      } while(bodySize>=26 && guard<8);
+      ctx.fillStyle='#231c1a';
+      ctx.direction='rtl';
+      ctx.textAlign='right';
+      lines.forEach(function(line, idx){
+        ctx.fillText(line, right, top+idx*lineH);
+      });
+
+      var dateY=1164;
+      ctx.strokeStyle='rgba(107,33,42,.38)';
+      ctx.setLineDash([8,7]);
+      ctx.lineWidth=2;
+      roundRect(ctx, W/2-118, dateY-28, 236, 52, 26);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='#6b212a';
+      ctx.font='500 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.textAlign='center';
+      ctx.direction='rtl';
+      ctx.fillText('بداية ٢٠٢٧', W/2, dateY+8);
+
+      ctx.fillStyle='#7a6258';
+      ctx.font='400 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.textAlign='center';
+      ctx.direction='rtl';
+      ctx.fillText('بندن · thebndn.com', W/2, 1248);
+      return canvas;
+    });
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+  function downloadCapsule(name, text, btn){
+    var canvas=document.createElement('canvas');
+    if(btn){ btn.disabled=true; btn.textContent='دا نجهّز البطاقة…'; }
+    paintCapsule(canvas, name, text).then(function(){
+      function done(){
+        if(btn){ btn.disabled=false; btn.textContent='حمّلي البطاقة'; }
+      }
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(!blob){ done(); return; }
+          var url=URL.createObjectURL(blob);
+          var a=document.createElement('a');
+          a.href=url; a.download='كبسولة-٢٠٢٧-بندن.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+          done();
+        }, 'image/png');
+      } else {
+        var a=document.createElement('a');
+        a.href=canvas.toDataURL('image/png'); a.download='كبسولة-٢٠٢٧-بندن.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        done();
+      }
+    }, function(){
+      if(btn){ btn.disabled=false; btn.textContent='حمّلي البطاقة'; }
+    });
+  }
+  function capsulePreviewHtml(name, text){
+    return '<figure class="sw-cap-preview" data-cap-preview>'+
+      '<div class="sw-cap-in">'+
+        '<span class="sw-cap-stamp" aria-hidden="true">٢٠٢٧</span>'+
+        '<span class="sw-cap-post" aria-hidden="true">بداية<br>٢٠٢٧</span>'+
+        '<p class="sw-cap-k">كبسولة ٢٠٢٧ · منّي إلّي</p>'+
+        '<div class="sw-cap-orn" aria-hidden="true"><i>✦</i></div>'+
+        '<p class="sw-cap-to">إلى '+esc(name)+'،</p>'+
+        '<blockquote class="sw-cap-msg">'+esc(text)+'</blockquote>'+
+        '<span class="sw-cap-date">بداية ٢٠٢٧</span>'+
+        '<p class="sw-cap-foot">بندن · <span class="ltr">thebndn.com</span></p>'+
+      '</div></figure>';
+  }
+  function bindCapsule(i, rec){
+    rec=rec||{};
+    var form=result.querySelector('[data-capsule]');
+    if(form){
+      var name=form.querySelector('[name="capsuleName"]');
+      var text=form.querySelector('[name="capsuleText"]');
+      var count=form.querySelector('[data-count]');
+      var go=form.querySelector('[type="submit"]');
+      var msg=form.querySelector('.sw-claim-msg');
+      function say(t){ if(msg) msg.textContent=t||''; }
+      function tick(){
+        if(!count||!text) return;
+        count.textContent=ar(text.value.length)+' / '+ar(240);
+      }
+      if(text){ text.addEventListener('input', tick); tick(); }
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var nm=clipName(name.value), tx=clipText(text.value);
+        name.removeAttribute('aria-invalid'); text.removeAttribute('aria-invalid');
+        if(nm.length<2){ name.setAttribute('aria-invalid','true'); say('اكتبي اسمچ.'); name.focus({preventScroll:true}); return; }
+        if(!tx){ text.setAttribute('aria-invalid','true'); say('اكتبي رسالتچ لنفسچ.'); text.focus({preventScroll:true}); return; }
+        rec.capsuleName=nm; rec.capsuleText=tx; rec.capsuleAt=new Date().toISOString();
+        rec.idx=i;
+        delete rec._editCapsule;
+        saveWin(rec);
+        go.disabled=true; say('دا أصمّم بطاقتچ…');
+        render(i, rec);
+      });
+    }
+    var dl=result.querySelector('[data-cap-dl]');
+    if(dl) dl.addEventListener('click', function(){
+      downloadCapsule(clipName(rec.capsuleName), clipText(rec.capsuleText), dl);
+    });
+    var edit=result.querySelector('[data-cap-edit]');
+    if(edit) edit.addEventListener('click', function(){
+      rec._editCapsule=true;
+      render(i, rec);
+    });
+  }
   function bindClaim(i, rec){
     var form=result.querySelector('[data-claim]'); if(!form) return;
     var name=form.querySelector('[name="name"]'), email=form.querySelector('[name="email"]');
@@ -185,6 +468,36 @@
     saved=saved||{};
     // only «گيم أوفر» lets her spin again
     var again=p.kind==='again'?'<button type="button" class="sw-again" data-again>فرّي مرة ثانية</button>':'';
+    if(p.kind==='capsule'){
+      var editing=!!saved._editCapsule;
+      var ready=capsuleReady(saved) && !editing;
+      var capBody;
+      if(ready){
+        capBody=capsulePreviewHtml(clipName(saved.capsuleName), clipText(saved.capsuleText))+
+          '<div class="sw-cap-actions">'+
+            '<button type="button" class="sw-dl" data-cap-dl>حمّلي البطاقة</button>'+
+            '<button type="button" class="sw-cap-edit" data-cap-edit>عدّلي الرسالة</button>'+
+          '</div>';
+      } else {
+        var nm=clipName(saved.capsuleName||'');
+        var tx=clipText(saved.capsuleText||'');
+        capBody='<form class="sw-capsule" data-capsule novalidate>'+
+          '<label class="sw-f"><span>اسمچ</span><input type="text" name="capsuleName" autocomplete="given-name" maxlength="32" placeholder="مثلاً: سارة" value="'+esc(nm)+'"></label>'+
+          '<label class="sw-f"><span>رسالتچ لنفسچ في ٢٠٢٧</span>'+
+            '<textarea name="capsuleText" rows="4" maxlength="240" placeholder="اكتبي لنفسچ شي تحبّين تتذكرينه بنهاية ٢٠٢٧...">'+esc(tx)+'</textarea>'+
+            '<span class="sw-count" data-count>'+ar(tx.length)+' / '+ar(240)+'</span>'+
+          '</label>'+
+          '<button type="submit">صمّمي بطاقتچ</button>'+
+          '<p class="sw-claim-msg" role="status" aria-live="polite"></p>'+
+        '</form>';
+      }
+      result.innerHTML='<div class="sw-card sw-done capsule" id="swCard" data-prize="'+i+'">'+
+        '<div class="sw-k">هديتچ الفورية · خانة '+ar(i+1)+' من '+ar(N)+'</div>'+
+        '<h3>'+esc(p.title)+'</h3><p class="sw-sub">'+esc(p.desc)+'</p>'+
+        capBody+'</div>';
+      bindCapsule(i, saved);
+      return null;
+    }
     if(p.kind==='intention'){
       var k;
       if(typeof saved.intentionIdx==='number'&&saved.intentionIdx>=0&&saved.intentionIdx<INTENTIONS.length){ k=saved.intentionIdx; }
@@ -314,5 +627,5 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ stage.classList.remove('restoring'); stage.style.removeProperty('--dur'); }); });
   })();
 
-  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), intentions:INTENTIONS.slice()};
+  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), intentions:INTENTIONS.slice(), paintCapsule:paintCapsule};
 })();
