@@ -7,27 +7,29 @@
   var WA='https://wa.me/9647892957772';
   var API='https://script.google.com/macros/s/AKfycbwOv2L53GbzO6rN0OzW2RnunS5tbhKHEvK3hgtypgiUeIktBhM56ZB_UTN3WoS436sC/exec';
   var BOOK='../birthday/daleel-sanatich-aljadeeda.pdf';
-  var N=8, STEP=360/N, rot=0, spinning=false, spins=0, lastIntention=-1, locked=false;
   var PRIZES=[
     {label:'جلسة مجانية<br>٣٠ دقيقة', title:'جلسة مجانية ٣٠ دقيقة', desc:'جلسة فردية مجانية ويا بنين لمدة نص ساعة. راسليها على الواتساب حتى تحجزين موعدچ.', kind:'session'},
     {label:'جلسة مجانية<br>٤٥ دقيقة', title:'جلسة مجانية ٤٥ دقيقة', desc:'جلسة فردية مجانية ويا بنين لمدة ٤٥ دقيقة. راسليها على الواتساب حتى تحجزين موعدچ.', kind:'session'},
     {label:'تخفيض على<br>علمودك', title:'تخفيض على علمودك', desc:'تخفيض خاص إذا حابّة تشتركين بخدمة علمودك.', kind:'prize'},
     {label:'كتيّب بندن<br>المجاني', title:'كتيّب بندن المجاني', desc:'كتيّبچ المجاني جاهز هسه، حمّليه مباشرة من هنا.', kind:'booklet'},
     {label:'دعوة مجانية<br>لصديقتچ ويّاچ', title:'دعوة مجانية لصديقتچ ويّاچ', desc:'تجيبين أعز صديقة إلچ مجاناً بالورشة الجاية ويا بندن.', kind:'prize'},
-    {label:'كبسولة<br>٢٠٢٧', title:'كبسولة ٢٠٢٧', desc:'اكتبي رسالة قصيرة لنفسچ ببداية ٢٠٢٧، وتنحفظلچ فوراً كبطاقة فنية باسمچ.', kind:'capsule'},
+    {label:'بذرة أمنية<br>٢٠٢٧', title:'بذرة أمنية · حديقة ٢٠٢٧', desc:'اكتبي أمنية واحدة لسنة ٢٠٢٧ بدون اسمچ وازرعيها بحديقة أمنيات بنات بندن.', kind:'wish'},
     {label:'تخفيض على<br>ترنيمة', title:'تخفيض على ترنيمة', desc:'تخفيض خاص على تجربة ترنيمة.', kind:'prize'},
-    {label:'گيم أوفر', title:'گيم أوفر', desc:'حظ أوفر المرة الجاية! تگدرين تفرّين القرص مرة ثانية.', kind:'again'}
+    {label:'گيم أوفر', title:'گيم أوفر', desc:'حظ أوفر المرة الجاية! تگدرين تفرّين القرص مرة ثانية.', kind:'again'},
+    {label:'ظرف سؤال<br>سرّي لبنين', title:'ظرف سؤال سرّي لبنين', desc:'اكتبي سؤال واحد ببالچ بدون اسمچ، ينغلق بالظرف ويوصل لبنين وتجاوبه بالستوري أو بالورشة الجاية.', kind:'envelope'}
   ];
-  var INTENTIONS=[
-    'سنة ٢٠٢٧، أختار الشي اللي يشبهني وأمشي وياه بهدوء.',
-    'نيّتي بهالسنة الجديدة: أبدي بخطوة صغيرة، وأكمّلها لآخرها.',
-    '٢٠٢٧ صفحة بيضة، أكتب بيها اللي أحبه بإيدي وعلى مهلي.',
-    'بهالسنة، أعطي وقتي للأشياء اللي تفرحني وتخلّيني أقرب لنفسي.',
-    'سنة ٢٠٢٧، أخلي لكل يوم لحظة وحدة إلي، هادية وإلي وحدي.',
-    'أدخل السنة الجديدة بقلب خفيف، ونيّة واضحة، وحلم صغير أكبر وياه.'
+  var N=PRIZES.length, STEP=360/N, rot=0, spinning=false, spins=0, locked=false;
+  var GARDEN=[
+    'أريد سنة ٢٠٢٧ أرجع أرسم، حتى لو ورقة وحدة بالأسبوع.',
+    'أتمنى أگدر أگول «لا» بدون ما أحس إني مقصّرة.',
+    'سنة ٢٠٢٧ أمشي على مهلي، وأكمّل الشي اللي أبديه.',
+    'أريد يوم بالجمعة إلي وحدي، بدون شغل وبدون أحد.',
+    'أتمنى أرجع أكتب يومياتي، حتى لو سطرين قبل النوم.',
+    'سنة ٢٠٢٧ أكون ألطف ويا نفسي، وأختار اللي يشبهني.'
   ];
   var CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var CLAIM_OK='تم تثبيت هديتچ ✓ احتفظي بالكود ونتواصل وياچ على إيميلچ';
+  var WISH_MAX=160, ENV_MAX=260;
   var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function rnd(n){
@@ -42,6 +44,10 @@
   }
   function validCode(c){ return typeof c==='string' && /^BNDN-27-[A-Z0-9]{4}$/.test(c); }
   function needsCode(i){ return PRIZES[i] && PRIZES[i].kind==='prize'; }
+  function clipWish(s){ return String(s==null?'':s).replace(/\r/g,'').replace(/\s+/g,' ').trim().slice(0,WISH_MAX); }
+  function clipEnv(s){ return String(s==null?'':s).replace(/\r/g,'').trim().slice(0,ENV_MAX); }
+  function wishReady(rec){ return !!(rec && rec.wishPlanted && clipWish(rec.wishText)); }
+  function envReady(rec){ return !!(rec && rec.envelopeSent && clipEnv(rec.envelopeText)); }
   function loadWin(){
     try{
       var raw=localStorage.getItem(KEY); if(!raw) return null;
@@ -53,12 +59,10 @@
   function saveWin(rec){
     try{ localStorage.setItem(KEY, JSON.stringify(rec)); }catch(_){}
   }
-  function ensureWin(i, intentionIdx){
+  function ensureWin(i){
     var w=loadWin();
     if(!w || w.idx!==i){
-      w={idx:i, intentionIdx:(typeof intentionIdx==='number'?intentionIdx:null), at:new Date().toISOString()};
-    } else if(typeof intentionIdx==='number'){
-      w.intentionIdx=intentionIdx;
+      w={idx:i, at:new Date().toISOString()};
     }
     if(needsCode(i) && !validCode(w.code)) w.code=makeCode();
     saveWin(w);
@@ -148,287 +152,96 @@
       .catch(function(){ cb({ok:false, why:'net'}); })
       .then(function(){ clearTimeout(tm); }, function(){ clearTimeout(tm); });
   }
-  function capsuleReady(rec){
-    return !!(rec && typeof rec.capsuleName==='string' && rec.capsuleName.trim() && typeof rec.capsuleText==='string' && rec.capsuleText.trim());
+  function bloomSvg(){
+    return '<svg class="sw-bloom" viewBox="0 0 180 196" aria-hidden="true">'+
+      '<ellipse class="sw-bloom-soil" cx="90" cy="178" rx="46" ry="8"/>'+
+      '<path class="sw-bloom-stem" d="M90 176 C88 148 92 124 90 98"/>'+
+      '<path class="sw-bloom-leaf l" d="M90 142 C70 138 52 124 48 108 C68 112 84 124 90 142Z"/>'+
+      '<path class="sw-bloom-leaf r" d="M90 128 C110 122 130 110 136 94 C116 98 98 112 90 128Z"/>'+
+      '<g class="sw-bloom-head">'+
+        '<ellipse class="sw-bloom-petal p1" cx="90" cy="58" rx="16" ry="28"/>'+
+        '<ellipse class="sw-bloom-petal p2" cx="114" cy="72" rx="16" ry="28" transform="rotate(62 114 72)"/>'+
+        '<ellipse class="sw-bloom-petal p3" cx="108" cy="98" rx="16" ry="28" transform="rotate(128 108 98)"/>'+
+        '<ellipse class="sw-bloom-petal p4" cx="72" cy="98" rx="16" ry="28" transform="rotate(-128 72 98)"/>'+
+        '<ellipse class="sw-bloom-petal p5" cx="66" cy="72" rx="16" ry="28" transform="rotate(-62 66 72)"/>'+
+        '<circle class="sw-bloom-core" cx="90" cy="82" r="13"/>'+
+        '<circle class="sw-bloom-gold" cx="90" cy="82" r="6"/>'+
+      '</g>'+
+    '</svg>';
   }
-  function clipName(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,32); }
-  function clipText(s){ return String(s==null?'':s).replace(/\r/g,'').trim().slice(0,240); }
-  function loadImg(src){
-    return new Promise(function(resolve){
-      var img=new Image();
-      img.onload=function(){ resolve(img); };
-      img.onerror=function(){ resolve(null); };
-      img.src=src;
-    });
+  function gardenHtml(wish){
+    var petals=GARDEN.map(function(t,i){
+      return '<li class="sw-petal p'+(i%3)+'"><span>'+esc(t)+'</span></li>';
+    }).join('');
+    return '<div class="sw-garden" data-garden>'+
+      '<p class="sw-garden-k">حديقة أمنيات بنات بندن ٢٠٢٧</p>'+
+      '<article class="sw-petal mine"><b>أمنيتچ نبتت هنا ✦</b><span>'+esc(wish)+'</span></article>'+
+      '<ul class="sw-garden-list">'+petals+'</ul>'+
+    '</div>';
   }
-  function wrapCanvas(ctx, text, maxWidth){
-    var paras=String(text||'').replace(/\r/g,'').split('\n');
-    var lines=[];
-    paras.forEach(function(para){
-      var words=para.trim().split(/\s+/).filter(Boolean);
-      if(!words.length){ lines.push(''); return; }
-      var line=words[0];
-      if(ctx.measureText(line).width>maxWidth){
-        var chunk='';
-        for(var c=0;c<line.length;c++){
-          var next=chunk+line.charAt(c);
-          if(chunk && ctx.measureText(next).width>maxWidth){ lines.push(chunk); chunk=line.charAt(c); }
-          else chunk=next;
-        }
-        line=chunk;
-      }
-      for(var i=1;i<words.length;i++){
-        var word=words[i], test=line+' '+word;
-        if(ctx.measureText(test).width<=maxWidth){ line=test; continue; }
-        if(line) lines.push(line);
-        if(ctx.measureText(word).width<=maxWidth){ line=word; continue; }
-        var bit='';
-        for(var k=0;k<word.length;k++){
-          var piece=bit+word.charAt(k);
-          if(bit && ctx.measureText(piece).width>maxWidth){ lines.push(bit); bit=word.charAt(k); }
-          else bit=piece;
-        }
-        line=bit;
-      }
-      if(line) lines.push(line);
-    });
-    return lines;
-  }
-  function drawStamp(ctx, x, y, w, h, stampImg){
-    var off=document.createElement('canvas');
-    off.width=w; off.height=h;
-    var o=off.getContext('2d');
-    if(stampImg){
-      o.drawImage(stampImg, 0, 0, w, h);
-      o.globalCompositeOperation='source-in';
-      o.fillStyle='#fffaf4';
-      o.fillRect(0,0,w,h);
-      o.globalCompositeOperation='source-over';
-    } else {
-      o.fillStyle='#fffaf4';
-      o.fillRect(0,0,w,h);
-      o.strokeStyle='rgba(107,33,42,.35)';
-      o.lineWidth=3;
-      o.strokeRect(4,4,w-8,h-8);
-    }
-    o.fillStyle='#6b212a';
-    o.font='700 34px Sultani, serif';
-    o.direction='rtl';
-    o.textAlign='center';
-    o.textBaseline='middle';
-    o.fillText('٢٠٢٧', w/2, h/2+2);
-    ctx.save();
-    ctx.translate(x+w/2, y+h/2);
-    ctx.rotate(-7*Math.PI/180);
-    ctx.shadowColor='rgba(89,40,30,.16)';
-    ctx.shadowBlur=10;
-    ctx.shadowOffsetY=3;
-    ctx.drawImage(off, -w/2, -h/2);
-    ctx.restore();
-  }
-  function paintCapsule(canvas, name, text){
-    var W=1080, H=1350;
-    canvas.width=W; canvas.height=H;
-    var ctx=canvas.getContext('2d');
-    ctx.direction='rtl';
-    return Promise.all([
-      document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
-      document.fonts ? document.fonts.load('700 64px Sultani') : Promise.resolve(),
-      document.fonts ? document.fonts.load('600 40px "IBM Plex Sans Arabic"') : Promise.resolve(),
-      document.fonts ? document.fonts.load('400 36px "IBM Plex Sans Arabic"') : Promise.resolve(),
-      loadImg('assets/paper.jpg'),
-      loadImg('assets/editorial/stamp-port.png')
-    ]).then(function(pack){
-      var paper=pack[4], stampImg=pack[5];
-      ctx.fillStyle='#faf4ec';
-      ctx.fillRect(0,0,W,H);
-      if(paper){
-        var pat=ctx.createPattern(paper,'repeat');
-        if(pat){ ctx.save(); ctx.globalAlpha=.55; ctx.fillStyle=pat; ctx.fillRect(0,0,W,H); ctx.restore(); }
-      }
-      ctx.fillStyle='#f7efe4';
-      ctx.fillRect(0,0,W,H);
-      if(paper){
-        var pat2=ctx.createPattern(paper,'repeat');
-        if(pat2){ ctx.save(); ctx.globalAlpha=.42; ctx.fillStyle=pat2; ctx.fillRect(0,0,W,H); ctx.restore(); }
-      }
-      ctx.strokeStyle='rgba(107,33,42,.18)';
-      ctx.lineWidth=2;
-      ctx.strokeRect(36,36,W-72,H-72);
-      ctx.strokeStyle='rgba(200,164,107,.78)';
-      ctx.lineWidth=2;
-      ctx.strokeRect(52,52,W-104,H-104);
-      ctx.strokeStyle='rgba(107,33,42,.12)';
-      ctx.lineWidth=1.5;
-      ctx.strokeRect(68,68,W-136,H-136);
-
-      drawStamp(ctx, 92, 96, 148, 186, stampImg);
-
-      ctx.save();
-      ctx.translate(W-168, 188);
-      ctx.rotate(8*Math.PI/180);
-      ctx.beginPath();
-      ctx.arc(0,0,62,0,Math.PI*2);
-      ctx.setLineDash([7,6]);
-      ctx.strokeStyle='rgba(107,33,42,.42)';
-      ctx.lineWidth=2.5;
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle='#6b212a';
-      ctx.font='500 22px "IBM Plex Sans Arabic", sans-serif';
-      ctx.textAlign='center';
-      ctx.textBaseline='middle';
-      ctx.direction='rtl';
-      ctx.fillText('بداية', 0, -12);
-      ctx.fillText('٢٠٢٧', 0, 16);
-      ctx.restore();
-
-      ctx.fillStyle='#7a6258';
-      ctx.font='500 28px "IBM Plex Sans Arabic", sans-serif';
-      ctx.direction='rtl';
-      ctx.textAlign='center';
-      ctx.textBaseline='alphabetic';
-      ctx.fillText('كبسولة ٢٠٢٧ · منّي إلّي', W/2, 250);
-
-      ctx.strokeStyle='rgba(200,164,107,.85)';
-      ctx.lineWidth=1.5;
-      ctx.beginPath(); ctx.moveTo(250, 286); ctx.lineTo(500, 286); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(580, 286); ctx.lineTo(830, 286); ctx.stroke();
-      ctx.fillStyle='#c8a46b';
-      ctx.font='400 22px "IBM Plex Sans Arabic", sans-serif';
-      ctx.fillText('✦', W/2, 294);
-
-      var right=W-128, maxW=W-256;
-      ctx.fillStyle='#6b212a';
-      ctx.font='700 46px Sultani, serif';
-      ctx.direction='rtl';
-      ctx.textAlign='right';
-      ctx.fillText('إلى '+name+'،', right, 370);
-
-      var bodySize=36, lineH=62, top=440, bottom=1100;
-      var lines, guard=0;
-      do {
-        ctx.font='400 '+bodySize+'px "IBM Plex Sans Arabic", sans-serif';
-        lines=wrapCanvas(ctx, text, maxW);
-        lineH=Math.round(bodySize*1.78);
-        if(top+lines.length*lineH<=bottom) break;
-        bodySize-=2;
-        guard++;
-      } while(bodySize>=26 && guard<8);
-      ctx.fillStyle='#231c1a';
-      ctx.direction='rtl';
-      ctx.textAlign='right';
-      lines.forEach(function(line, idx){
-        ctx.fillText(line, right, top+idx*lineH);
-      });
-
-      var dateY=1164;
-      ctx.strokeStyle='rgba(107,33,42,.38)';
-      ctx.setLineDash([8,7]);
-      ctx.lineWidth=2;
-      roundRect(ctx, W/2-118, dateY-28, 236, 52, 26);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle='#6b212a';
-      ctx.font='500 24px "IBM Plex Sans Arabic", sans-serif';
-      ctx.textAlign='center';
-      ctx.direction='rtl';
-      ctx.fillText('بداية ٢٠٢٧', W/2, dateY+8);
-
-      ctx.fillStyle='#7a6258';
-      ctx.font='400 24px "IBM Plex Sans Arabic", sans-serif';
-      ctx.textAlign='center';
-      ctx.direction='rtl';
-      ctx.fillText('بندن · thebndn.com', W/2, 1248);
-      return canvas;
-    });
-  }
-  function roundRect(ctx, x, y, w, h, r){
-    ctx.beginPath();
-    ctx.moveTo(x+r,y);
-    ctx.arcTo(x+w,y,x+w,y+h,r);
-    ctx.arcTo(x+w,y+h,x,y+h,r);
-    ctx.arcTo(x,y+h,x,y,r);
-    ctx.arcTo(x,y,x+w,y,r);
-    ctx.closePath();
-  }
-  function downloadCapsule(name, text, btn){
-    var canvas=document.createElement('canvas');
-    if(btn){ btn.disabled=true; btn.textContent='دا نجهّز البطاقة…'; }
-    paintCapsule(canvas, name, text).then(function(){
-      function done(){
-        if(btn){ btn.disabled=false; btn.textContent='حمّلي البطاقة'; }
-      }
-      if(canvas.toBlob){
-        canvas.toBlob(function(blob){
-          if(!blob){ done(); return; }
-          var url=URL.createObjectURL(blob);
-          var a=document.createElement('a');
-          a.href=url; a.download='كبسولة-٢٠٢٧-بندن.png';
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-          done();
-        }, 'image/png');
-      } else {
-        var a=document.createElement('a');
-        a.href=canvas.toDataURL('image/png'); a.download='كبسولة-٢٠٢٧-بندن.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        done();
-      }
-    }, function(){
-      if(btn){ btn.disabled=false; btn.textContent='حمّلي البطاقة'; }
-    });
-  }
-  function capsulePreviewHtml(name, text){
-    return '<figure class="sw-cap-preview" data-cap-preview>'+
-      '<div class="sw-cap-in">'+
-        '<span class="sw-cap-stamp" aria-hidden="true">٢٠٢٧</span>'+
-        '<span class="sw-cap-post" aria-hidden="true">بداية<br>٢٠٢٧</span>'+
-        '<p class="sw-cap-k">كبسولة ٢٠٢٧ · منّي إلّي</p>'+
-        '<div class="sw-cap-orn" aria-hidden="true"><i>✦</i></div>'+
-        '<p class="sw-cap-to">إلى '+esc(name)+'،</p>'+
-        '<blockquote class="sw-cap-msg">'+esc(text)+'</blockquote>'+
-        '<span class="sw-cap-date">بداية ٢٠٢٧</span>'+
-        '<p class="sw-cap-foot">بندن · <span class="ltr">thebndn.com</span></p>'+
-      '</div></figure>';
-  }
-  function bindCapsule(i, rec){
+  function bindWish(i, rec){
     rec=rec||{};
-    var form=result.querySelector('[data-capsule]');
-    if(form){
-      var name=form.querySelector('[name="capsuleName"]');
-      var text=form.querySelector('[name="capsuleText"]');
-      var count=form.querySelector('[data-count]');
-      var go=form.querySelector('[type="submit"]');
-      var msg=form.querySelector('.sw-claim-msg');
-      function say(t){ if(msg) msg.textContent=t||''; }
-      function tick(){
-        if(!count||!text) return;
-        count.textContent=ar(text.value.length)+' / '+ar(240);
-      }
-      if(text){ text.addEventListener('input', tick); tick(); }
-      form.addEventListener('submit', function(e){
-        e.preventDefault();
-        var nm=clipName(name.value), tx=clipText(text.value);
-        name.removeAttribute('aria-invalid'); text.removeAttribute('aria-invalid');
-        if(nm.length<2){ name.setAttribute('aria-invalid','true'); say('اكتبي اسمچ.'); name.focus({preventScroll:true}); return; }
-        if(!tx){ text.setAttribute('aria-invalid','true'); say('اكتبي رسالتچ لنفسچ.'); text.focus({preventScroll:true}); return; }
-        rec.capsuleName=nm; rec.capsuleText=tx; rec.capsuleAt=new Date().toISOString();
-        rec.idx=i;
-        delete rec._editCapsule;
+    var form=result.querySelector('[data-wish]'); if(!form) return;
+    var text=form.querySelector('[name="wishText"]');
+    var count=form.querySelector('[data-count]');
+    var go=form.querySelector('[type="submit"]');
+    var msg=form.querySelector('.sw-claim-msg');
+    function say(t){ if(msg) msg.textContent=t||''; }
+    function tick(){
+      if(!count||!text) return;
+      count.textContent=ar(text.value.length)+' / '+ar(WISH_MAX);
+    }
+    if(text){ text.addEventListener('input', tick); tick(); }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var tx=clipWish(text.value);
+      text.removeAttribute('aria-invalid');
+      if(!tx){ text.setAttribute('aria-invalid','true'); say('اكتبي أمنيتچ لسنة ٢٠٢٧.'); text.focus({preventScroll:true}); return; }
+      rec.idx=i; rec.wishText=tx; rec.wishPlanted=true; rec.wishAt=new Date().toISOString();
+      saveWin(rec);
+      go.disabled=true;
+      render(i, rec);
+      postClaim({
+        action:'ny2027_wheel',
+        kind:'spin_wish', type:'spin_wish',
+        name:'بذرة أمنية', email:'',
+        prize:'بذرة أمنية ٢٠٢٧',
+        note:tx, source:'ny2027_wheel'
+      }, function(){});
+    });
+  }
+  function bindEnvelope(i, rec){
+    rec=rec||{};
+    var form=result.querySelector('[data-envelope]'); if(!form) return;
+    var text=form.querySelector('[name="envelopeText"]');
+    var count=form.querySelector('[data-count]');
+    var go=form.querySelector('[type="submit"]');
+    var msg=form.querySelector('.sw-claim-msg');
+    function say(t){ if(msg) msg.textContent=t||''; }
+    function tick(){
+      if(!count||!text) return;
+      count.textContent=ar(text.value.length)+' / '+ar(ENV_MAX);
+    }
+    if(text){ text.addEventListener('input', tick); tick(); }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var tx=clipEnv(text.value);
+      text.removeAttribute('aria-invalid');
+      if(!tx){ text.setAttribute('aria-invalid','true'); say('اكتبي سؤالچ السرّي لبنين.'); text.focus({preventScroll:true}); return; }
+      go.disabled=true; say('دا نختم الظرف…');
+      postClaim({
+        action:'ny2027_wheel',
+        kind:'spin_envelope', type:'spin_envelope',
+        name:'ظرف سؤال سرّي', email:'',
+        prize:'ظرف سؤال سرّي لبنين',
+        note:tx, source:'ny2027_wheel'
+      }, function(j){
+        j=j||{};
+        if(j.why==='net'){ go.disabled=false; say('ماكو اتصال هسه. تأكدي من الإنترنت وجربي مرة ثانية.'); return; }
+        rec.idx=i; rec.envelopeText=tx; rec.envelopeSent=true; rec.envelopeAt=new Date().toISOString();
         saveWin(rec);
-        go.disabled=true; say('دا أصمّم بطاقتچ…');
         render(i, rec);
       });
-    }
-    var dl=result.querySelector('[data-cap-dl]');
-    if(dl) dl.addEventListener('click', function(){
-      downloadCapsule(clipName(rec.capsuleName), clipText(rec.capsuleText), dl);
-    });
-    var edit=result.querySelector('[data-cap-edit]');
-    if(edit) edit.addEventListener('click', function(){
-      rec._editCapsule=true;
-      render(i, rec);
     });
   }
   function bindClaim(i, rec){
@@ -462,63 +275,63 @@
       });
     });
   }
-  // saved: win record to restore (page reload); otherwise a new intention/code is used
+  // saved: win record to restore (page reload)
   function render(i, saved){
     var p=PRIZES[i];
     saved=saved||{};
     // only «گيم أوفر» lets her spin again
     var again=p.kind==='again'?'<button type="button" class="sw-again" data-again>فرّي مرة ثانية</button>':'';
-    if(p.kind==='capsule'){
-      var editing=!!saved._editCapsule;
-      var ready=capsuleReady(saved) && !editing;
-      var capBody;
-      if(ready){
-        capBody=capsulePreviewHtml(clipName(saved.capsuleName), clipText(saved.capsuleText))+
-          '<div class="sw-cap-actions">'+
-            '<button type="button" class="sw-dl" data-cap-dl>حمّلي البطاقة</button>'+
-            '<button type="button" class="sw-cap-edit" data-cap-edit>عدّلي الرسالة</button>'+
-          '</div>';
+    if(p.kind==='wish'){
+      var planted=wishReady(saved);
+      var wishBody;
+      if(planted){
+        wishBody='<div class="sw-wish-bloom" data-bloom>'+bloomSvg()+'</div>'+gardenHtml(clipWish(saved.wishText));
       } else {
-        var nm=clipName(saved.capsuleName||'');
-        var tx=clipText(saved.capsuleText||'');
-        capBody='<form class="sw-capsule" data-capsule novalidate>'+
-          '<label class="sw-f"><span>اسمچ</span><input type="text" name="capsuleName" autocomplete="given-name" maxlength="32" placeholder="مثلاً: سارة" value="'+esc(nm)+'"></label>'+
-          '<label class="sw-f"><span>رسالتچ لنفسچ في ٢٠٢٧</span>'+
-            '<textarea name="capsuleText" rows="4" maxlength="240" placeholder="اكتبي لنفسچ شي تحبّين تتذكرينه بنهاية ٢٠٢٧...">'+esc(tx)+'</textarea>'+
-            '<span class="sw-count" data-count>'+ar(tx.length)+' / '+ar(240)+'</span>'+
+        wishBody='<form class="sw-wish" data-wish novalidate>'+
+          '<label class="sw-f"><span>أمنيتچ لسنة ٢٠٢٧</span>'+
+            '<textarea name="wishText" rows="4" maxlength="'+WISH_MAX+'" placeholder="اكتبي أمنيتچ لسنة ٢٠٢٧..."></textarea>'+
+            '<span class="sw-count" data-count>'+ar(0)+' / '+ar(WISH_MAX)+'</span>'+
           '</label>'+
-          '<button type="submit">صمّمي بطاقتچ</button>'+
+          '<button type="submit">ازرعي أمنيتچ</button>'+
           '<p class="sw-claim-msg" role="status" aria-live="polite"></p>'+
         '</form>';
       }
-      result.innerHTML='<div class="sw-card sw-done capsule" id="swCard" data-prize="'+i+'">'+
+      result.innerHTML='<div class="sw-card sw-done wish" id="swCard" data-prize="'+i+'">'+
         '<div class="sw-k">هديتچ الفورية · خانة '+ar(i+1)+' من '+ar(N)+'</div>'+
         '<h3>'+esc(p.title)+'</h3><p class="sw-sub">'+esc(p.desc)+'</p>'+
-        capBody+'</div>';
-      bindCapsule(i, saved);
+        wishBody+'</div>';
+      if(!planted) bindWish(i, saved);
       return null;
     }
-    if(p.kind==='intention'){
-      var k;
-      if(typeof saved.intentionIdx==='number'&&saved.intentionIdx>=0&&saved.intentionIdx<INTENTIONS.length){ k=saved.intentionIdx; }
-      else {
-        k=rnd(INTENTIONS.length);
-        if(k===lastIntention) k=(k+1)%INTENTIONS.length;
+    if(p.kind==='envelope'){
+      var sealed=envReady(saved);
+      var envBody;
+      if(sealed){
+        envBody='<div class="sw-env sealed" data-env-sealed>'+
+          '<span class="sw-env-stamp" aria-hidden="true">بندن</span>'+
+          '<span class="sw-env-seal" aria-hidden="true">بندن</span>'+
+          '<p class="sw-env-ok">انختم ظرفچ ووصل لبنين بسرّية ✓ انتظرِ الجواب بالستوري أو بالورشة الجاية.</p>'+
+        '</div>';
+      } else {
+        envBody='<div class="sw-env">'+
+          '<span class="sw-env-stamp" aria-hidden="true">بندن</span>'+
+          '<span class="sw-env-flap" aria-hidden="true"></span>'+
+          '<form class="sw-envelope" data-envelope novalidate>'+
+            '<label class="sw-f"><span>سؤالچ السرّي</span>'+
+              '<textarea name="envelopeText" rows="4" maxlength="'+ENV_MAX+'" placeholder="اكتبي سؤالچ السرّي لبنين هنا..."></textarea>'+
+              '<span class="sw-count" data-count>'+ar(0)+' / '+ar(ENV_MAX)+'</span>'+
+            '</label>'+
+            '<button type="submit">اختمي الظرف ودزّيه</button>'+
+            '<p class="sw-claim-msg" role="status" aria-live="polite"></p>'+
+          '</form>'+
+        '</div>';
       }
-      lastIntention=k;
-      var text=INTENTIONS[k];
-      result.innerHTML='<div class="sw-card sw-done intention" id="swCard" data-prize="'+i+'" data-intention="'+k+'">'+
+      result.innerHTML='<div class="sw-card sw-done envelope" id="swCard" data-prize="'+i+'">'+
         '<div class="sw-k">هديتچ الفورية · خانة '+ar(i+1)+' من '+ar(N)+'</div>'+
         '<h3>'+esc(p.title)+'</h3><p class="sw-sub">'+esc(p.desc)+'</p>'+
-        '<figure class="sw-intent">'+
-          '<span class="sw-intent-orn" aria-hidden="true">✦</span>'+
-          '<figcaption>نيّتچ لسنة ٢٠٢٧</figcaption>'+
-          '<blockquote class="sw-intent-msg">'+esc(text)+'</blockquote>'+
-          '<span class="sw-intent-sig">من بندن، إلچ · ٢٠٢٧</span>'+
-        '</figure>'+
-        '<div class="sw-actions"><button type="button" class="sw-copy" data-copy>انسخي بطاقتچ</button></div></div>';
-      bindCopy('[data-copy]','بطاقة نية ٢٠٢٧ من بندن:\n'+text,'انسخي بطاقتچ','اننسخت ✓');
-      return k;
+        envBody+'</div>';
+      if(!sealed) bindEnvelope(i, saved);
+      return null;
     }
     if(p.kind==='booklet'){
       result.innerHTML='<div class="sw-card sw-done win booklet" id="swCard" data-prize="'+i+'">'+
@@ -580,9 +393,8 @@
     var i=(landed===target?target:landed);
     var rec=null;
     if(PRIZES[i].kind!=='again') rec=ensureWin(i);
-    var k=render(i, rec||{});
+    render(i, rec||{});
     if(rec){
-      if(typeof k==='number') rec.intentionIdx=k;
       saveWin(rec);
       lock();
     }
@@ -627,5 +439,5 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ stage.classList.remove('restoring'); stage.style.removeProperty('--dur'); }); });
   })();
 
-  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), intentions:INTENTIONS.slice(), paintCapsule:paintCapsule};
+  window.BNDN_SPIN={spin:spin, under:slotUnderPointer, locked:function(){return locked;}, prizes:PRIZES.map(function(p){return p.title;}), garden:GARDEN.slice()};
 })();
