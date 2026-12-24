@@ -103,7 +103,7 @@ var Q=[
   ["إن الشي ينتصمم إلي أنا",{V:2}]]}
 ];
 var R={
- W:{t:"وتيرة أنسيات",tag:"دائرة جماعية",p:"دائرة صغيرة من ست بنات بس، نمشي بيها على مهلنا سوه.",l:["شهرين، بجلستين كل أسبوع","أونلاين","الدفعة الجاية: شهر ١"],href:"../wateera/",cta:"شوفي وتيرة",notify:"wateera"},
+ W:{t:"وتيرة أنسيات",tag:"دائرة جماعية",p:"دائرة صغيرة من ست بنات بس، نمشي بيها على مهلنا سوه.",l:["ست بنات بس · شهر ١ · باقي مقعدين","شهرين، بجلستين كل أسبوع","أونلاين"],href:"../wateera/",cta:"سجّلي في وتيرة",notify:"wateera"},
  C:{t:"ترنيمة المدار · جلسة وضوح",tag:"جلسة فردية",p:"جلسة وحدة بيني وبينچ، نوضّح بيها اللي يشغلچ.",l:["جلسة وحدة، 90 دقيقة","فردية، بمساحة خاصة","تحجزين وقت يناسبچ"],href:"../tarneema/",cta:"احجزي جلستچ"},
  J:{t:"ترنيمة المدار · رحلة تغيير",tag:"جلسات فردية",p:"أربع جلسات بالشهر، نمشي بيها خطوة خطوة بمساحة خاصة.",l:["4 جلسات بالشهر","فردية، بمساحة خاصة","نمشي على مقاسچ"],href:"../tarneema/",cta:"احجزي رحلتچ"},
  V:{t:"علمودك",tag:"برنامج خاص",p:"برنامج ننصممه إلچ انتِ، حسب شنو تحتاجين وشلون تمشين.",l:["يتصمم على مقاسچ","نبدأ من وينچ انتِ","بدون خطة جاهزة"],href:"../vip/",cta:"اطلبي علمودك"}
@@ -124,7 +124,7 @@ function finish(){
   var first=Q[0].o[ans[0]][1],pri=Object.keys(first)[0],best=pri,top=-1;
   ["W","C","J","V"].forEach(function(k){if(s[k]>top||(s[k]===top&&k===pri)){top=s[k];best=k}});
   if(s[pri]===top)best=pri;
-  var r=R[best],h='<p class="k">الأقرب إلچ</p><h2>'+r.t+'</h2><span class="tag">'+r.tag+'</span><p>'+r.p+'</p><ul>'+r.l.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="btns"><a class="btn cream" href="'+r.href+'">'+r.cta+'</a>'+(r.notify?'<button type="button" class="btn line" data-notify="'+r.notify+'">بلّغيني من ينفتح</button>':'')+'<button type="button" class="btn line" id="again">عيدي الأسئلة</button></div>';
+  var r=R[best],h='<p class="k">الأقرب إلچ</p><h2>'+r.t+'</h2><span class="tag">'+r.tag+'</span><p>'+r.p+'</p><ul>'+r.l.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="btns"><a class="btn cream" href="'+r.href+'">'+r.cta+'</a>'+(r.notify?'<button type="button" class="btn line" data-notify="'+r.notify+'">'+(r.notify==="wateera"?"بلّغيني للدفعة الجاية":"بلّغيني من ينفتح")+'</button>':'')+'<button type="button" class="btn line" id="again">عيدي الأسئلة</button></div>';
   $("res").innerHTML=h;$("qa").hidden=true;$("res").hidden=false;$("res").scrollIntoView({block:"start",behavior:"smooth"});
   $("again").addEventListener("click",function(){i=0;ans=[];$("res").hidden=true;$("qa").hidden=false;show();window.scrollTo({top:0,behavior:"smooth"})});
 }

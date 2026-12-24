@@ -54,7 +54,8 @@ function build(){
 function open(topic,btn){
   if(!ov)build();cur=TOPICS[topic]?topic:"other";last=btn||null;
   ov.querySelector("#bnn-f").hidden=false;ov.querySelector("#bnn-d").hidden=true;
-  ov.querySelector("#bnn-sub").textContent=TOPICS[cur]?"نبلّغچ أول ما ينفتح: "+TOPICS[cur]+".":"نبلّغچ أول ما ينفتح.";
+  ov.querySelector("#bnn-h").textContent=cur==="wateera"?"بلّغيني للدفعة الجاية":"بلّغيني من ينفتح";
+  ov.querySelector("#bnn-sub").textContent=cur==="wateera"?"نبلّغچ أول ما تنفتح الدفعة الجاية: "+TOPICS.wateera+".":(TOPICS[cur]?"نبلّغچ أول ما ينفتح: "+TOPICS[cur]+".":"نبلّغچ أول ما ينفتح.");
   say("");ov.classList.add("on");document.documentElement.style.overflow="hidden";
   setTimeout(function(){ov.querySelector("#bnn-n").focus()},50);
 }
