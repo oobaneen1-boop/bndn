@@ -85,7 +85,11 @@ header .h-cta{display:none}
 .eyebrow{font-size:13px;letter-spacing:.06em;color:var(--rose)}
 .hero .logo{height:64px;color:var(--cream);margin:10px auto 6px;display:block;width:auto}
 .hero h1{font-weight:500;font-size:21px;line-height:1.6;margin:6px 0 8px}
+.hero .hero-def{color:var(--cream);margin:0 auto 8px;max-width:30em;font-weight:400;font-size:15px;line-height:1.8}
 .hero p{color:var(--rose);margin:0 auto 24px;max-width:28em;font-weight:300}
+.cta-policy{margin:8px 0 0;font-size:12.5px;line-height:1.7;font-weight:300;text-align:center;color:var(--rose)}
+.price .cta-policy,.pricebox .cta-policy{color:rgba(248,237,229,.86)}
+.launch-until{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--rose);text-align:center}
 .ctas{display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto}
 
 /* quick links */
@@ -236,6 +240,7 @@ footer .logo{height:40px;color:var(--red)}
   .hero .txt{text-align:right}
   .hero .logo{margin:12px 0 8px;height:96px}
   .hero h1{font-size:34px}
+  .hero .hero-def{margin-right:0;font-size:16.5px}
   .hero p{margin-right:0;font-size:18px}
   .ctas{flex-direction:row;max-width:none;margin:0}
   .arch{width:380px}
@@ -574,6 +579,7 @@ footer .logo{height:40px;color:var(--red)}
       <div class="eyebrow">إنتاجية شاعرية · توازن عاطفي</div>
       <span class="logo" aria-label="بندن" style="aspect-ratio:1027/502"></span>
       <h1>عن متعة الانشغال، وجمال الفتات في الرحلة</h1>
+      <p class="hero-def">بندن: برامج وورش بالرسم والكتابة، حتى تشوفين حياتچ من زاوية ثانية.</p>
       <p>إذا تعبتي من الركض وتريدين تشوفين حياتچ من زاوية ثانية، هذا مكانچ</p>
       <a class="quiz-t hero-quiz" href="../quiz/"><span><b>مو متأكدة أي مساحة تناسبچ؟</b><span>احچيلنا حكايتچ بدقيقتين</span></span><span class="go" aria-hidden="true">←</span></a>
       <div class="ctas">
@@ -594,7 +600,7 @@ footer .logo{height:40px;color:var(--red)}
     <a class="chip" href="#booklet"><i></i>الكتيّب</a>
     <a class="chip" href="https://bndn.thewayl.com/" target="_blank" rel="noopener"><i></i>المتجر</a>
     <a class="chip" href="#newsletter"><i></i>النشرة الأحدية</a>
-    <a class="chip" href="https://chat.whatsapp.com/CQlfldqnIbUALMXve7nvPB?mode=gi_t" target="_blank" rel="noopener"><i></i>واتساب</a>
+    <a class="chip" href="https://whatsapp.com/channel/0029Vb9DkPbDZ4LXYWjE4J0a" target="_blank" rel="noopener"><i></i>قناة الواتساب</a>
     <a class="chip" href="https://instagram.com/thebndn" target="_blank" rel="noopener"><i></i>إنستغرام</a>
   </div>
 </div></div>
@@ -656,18 +662,20 @@ footer .logo{height:40px;color:var(--red)}
       <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M2 7H46M74 7H118"/><circle cx="60" cy="7" r="2.2"/><circle cx="53" cy="7" r="1.4"/><circle cx="67" cy="7" r="1.4"/></svg></div>
     <div class="cards">
       <article class="card">
-        <div class="body"><span class="tag">دائرة جماعية</span><h3>وتيرة أنسيات</h3><p class="meta">دائرة صغيرة من ست بنات بس · شهرين، بجلستين كل أسبوع · أونلاين</p><p class="meta batch">الدفعة الجاية: شهر ١</p><button type="button" class="bnn-btn batch-btn" data-notify="wateera">بلّغيني من ينفتح</button></div>
+        <div class="body"><span class="tag">دائرة جماعية</span><h3>وتيرة أنسيات</h3><p class="meta">دائرة صغيرة من ست بنات بس · شهرين، بجلستين كل أسبوع · أونلاين</p><p class="meta batch">ست بنات بس · شهر ١ · باقي مقعدين</p><button type="button" class="bnn-btn batch-btn" data-notify="wateera">بلّغيني للدفعة الجاية</button></div>
         <div class="price velvet">
           <div class="row"><span class="lbl">البرنامج كاملاً<br>على دفعتين شهريتين</span><span class="amt"><b class="ltr">$89</b><small class="ltr">135,000 IQD</small></span></div><div class="fxwrap"><button type="button" class="fxbtn" data-usd="89" data-label="وتيرة · البرنامج كاملاً">🌍 شوفي السعر بعملتچ</button></div>
           <a class="btn cream block" href="../wateera/">سجّلي في وتيرة</a>
+          <p class="cta-policy">المبلغ ما يرجع، بس إذا تحبين نحوّله لبرنامج ثاني يناسبچ أكثر.</p>
         </div>
       </article>
       <article class="card">
-        <div class="body"><span class="tag">جلسات فردية</span><h3>ترنيمة المَدار</h3><p class="meta">جلسات فردية · مساحة خاصة بيني وبينچ</p><p class="meta batch">بس ٥ بنات كل شهر</p></div>
+        <div class="body"><span class="tag">جلسات فردية</span><h3>ترنيمة المَدار</h3><p class="meta">جلسات فردية · مساحة خاصة بيني وبينچ</p><p class="meta batch">بس ٥ بنات كل شهر · الجلسة الوحدة والبرنامج الشهري</p></div>
         <div class="price velvet">
           <div class="row"><span class="lbl">جلسة واحدة<br><span class="ltr">90</span> دقيقة</span><span class="amt"><b class="ltr">$74</b><small class="ltr">112,000 IQD</small></span></div><div class="fxwrap"><button type="button" class="fxbtn" data-usd="74" data-label="جلسة واحدة">🌍 شوفي السعر بعملتچ</button></div>
           <div class="row"><span class="lbl">برنامج شهري<br><span class="ltr">4</span> جلسات</span><span class="amt"><b class="ltr">$159</b><small class="ltr">242,000 IQD</small></span></div><div class="fxwrap"><button type="button" class="fxbtn" data-usd="159" data-label="ترنيمة · 4 جلسات">🌍 شوفي السعر بعملتچ</button></div>
           <a class="btn cream block" href="../tarneema/">احجزي جلستچ</a>
+          <p class="cta-policy">المبلغ ما يرجع، بس إذا تحبين نحوّله لبرنامج ثاني يناسبچ أكثر.</p>
         </div>
       </article>
       <article class="card">
@@ -675,6 +683,7 @@ footer .logo{height:40px;color:var(--red)}
         <div class="price velvet">
           <div class="row"><span class="lbl">ما بي سعر ثابت<br>ينضبط بعد ما نرسم برنامجچ</span></div>
           <a class="btn cream block" href="../vip/">اطلبي علمودك</a>
+          <p class="cta-policy">المبلغ ما يرجع، بس إذا تحبين نحوّله لبرنامج ثاني يناسبچ أكثر.</p>
         </div>
       </article>
     </div>
@@ -840,6 +849,9 @@ footer .logo{height:40px;color:var(--red)}
         <blockquote class="bubble">حسيت بيها أمان ودعم، وگدرت أحچي اللي بقلبي من دون ما أحد يفرض عليّ شي.<span class="src-tag">من مشاركات وتيرة أنسيات</span></blockquote>
         <blockquote class="bubble">من أول استشارة اتحسنت علاقتي ويا نفسي والآخرين، وصرت أعرف أحط حدود.<span class="src-tag">من أول استشارة · ترنيمة</span></blockquote>
         <blockquote class="bubble">دخلت وتيرة وأنا شاكة، وطلعت منها متأكدة.<span class="src-tag">من مشاركات وتيرة أنسيات</span></blockquote>
+        <blockquote class="bubble">وتيرة حرفيا للتحليق ❤️<span class="src-tag">من لقاء بندن</span></blockquote>
+        <blockquote class="bubble">والله المعلومات مجنونة 🚀<span class="src-tag">من لقاء بندن</span></blockquote>
+        <blockquote class="bubble">لا تترددوا انكم تكتشفوا بندن و تحديدا وتيرة 🤍 عن تجربة<span class="src-tag">من لقاء بندن</span></blockquote>
       </div>
   </div>
 
@@ -858,11 +870,13 @@ footer .logo{height:40px;color:var(--red)}
           <div style="font-size:13.5px;color:var(--rose)">سعر الإطلاق</div>
           <div class="now"><span class="ltr">$14</span></div>
           <div class="old"><s class="ltr">$19</s></div>
+          <p class="launch-until">سعر الإطلاق لحد ٣١ شهر ١٢</p>
           <div class="fxwrap"><button type="button" class="fxbtn" data-usd="14" data-label="كتيّب فن الفراغ">🌍 شوفي السعر بعملتچ</button></div><div class="save">وفّري <span class="ltr">$5</span></div>
           <div class="btns">
             <a class="btn cream" href="https://bndn.thewayl.com/product/cmwarov8x00dk0j0tal6nyhxi" target="_blank" rel="noopener">اطلبي الكتيّب الآن</a>
             <a class="btn glass" href="booklet/index.html">تصفّحي الكتيّب</a>
           </div>
+          <p class="cta-policy">المبلغ ما يرجع، بس إذا تحبين نحوّله لبرنامج ثاني يناسبچ أكثر.</p>
         </div>
         <div class="free">
           <div><b>النسخة المجانية <span class="ltr zero" style="display:inline-block;margin-inline-start:6px;padding:0 10px;border-radius:999px;background:var(--rose);font-size:14px">$0</span></b><span>جرّبي قبل ما تقررين</span></div>
@@ -941,7 +955,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="wrap">
     <div class="sh"><div class="k">المجتمع</div><h2>تعالي نلتقي</h2></div>
     <div class="comm">
-      <a class="ccard" href="https://chat.whatsapp.com/CQlfldqnIbUALMXve7nvPB?mode=gi_t" target="_blank" rel="noopener"><div class="ph" style="background-image:url(assets/stairs.jpg)"></div><div><b>مجتمع بندن على واتساب</b><span>مساحة هادئة نلتقي فيها · تحبين تدخلين معانا؟</span></div><span class="go">←</span></a>
+      <a class="ccard" href="https://whatsapp.com/channel/0029Vb9DkPbDZ4LXYWjE4J0a" target="_blank" rel="noopener"><div class="ph" style="background-image:url(assets/stairs.jpg)"></div><div><b>قناة بندن على واتساب</b><span>مساحة هادئة نلتقي فيها · تحبين تدخلين معانا؟</span></div><span class="go">←</span></a>
       <a class="ccard" href="https://instagram.com/thebndn" target="_blank" rel="noopener"><div class="ph" style="background-image:url(assets/chess.jpg)"></div><div><b>إنستغرام</b><span class="ltr">@thebndn</span></div><span class="go">←</span></a>
     </div>
   </div>
@@ -990,7 +1004,7 @@ footer .logo{height:40px;color:var(--red)}
   <div class="wrap">
     <span class="logo"></span>
     <div class="flinks">
-      <a href="#programs">البرامج</a><a href="../free-session/">الورشة المجانية</a><a href="#booklet">الكتيّب</a><a href="https://bndn.thewayl.com/" target="_blank">المتجر</a><a href="#newsletter">النشرة الأحدية</a><a href="https://chat.whatsapp.com/CQlfldqnIbUALMXve7nvPB?mode=gi_t" target="_blank">واتساب</a><a href="https://instagram.com/thebndn" target="_blank">إنستغرام</a><a href="https://whatsapp.com/channel/0029Vb9DkPbDZ4LXYWjE4J0a" target="_blank" rel="noopener">قناة الواتساب</a><a href="#faq">الأسئلة</a>
+      <a href="#programs">البرامج</a><a href="../free-session/">الورشة المجانية</a><a href="#booklet">الكتيّب</a><a href="https://bndn.thewayl.com/" target="_blank">المتجر</a><a href="#newsletter">النشرة الأحدية</a><a href="https://instagram.com/thebndn" target="_blank">إنستغرام</a><a href="https://whatsapp.com/channel/0029Vb9DkPbDZ4LXYWjE4J0a" target="_blank" rel="noopener">قناة الواتساب</a><a href="#faq">الأسئلة</a>
     </div>
     <div class="support">
       <b>الدعم</b>
@@ -1021,19 +1035,19 @@ footer .logo{height:40px;color:var(--red)}
 </style>
 <script>
 (function(){
-const FALLBACK={USD:1,IQD:1520,SAR:3.75,AED:3.6725,KWD:0.307,QAR:3.64,BHD:0.376,OMR:0.3845,JOD:0.709,EGP:48.5,TRY:41,EUR:0.86,GBP:0.75};
+const FALLBACK={USD:1,IQD:1520,SAR:3.75,AED:3.6725,QAR:3.64,BHD:0.376,OMR:0.3845,JOD:0.709,EGP:48.5,TRY:41,EUR:0.86,GBP:0.75};
 // Announced dinar totals, rounded on purpose. 1520 is the 10 Nov 2026 CBI fallback, not a live conversion.
 const IQD_PRESET={14:21000,19:29000,74:112000,89:135000,159:242000};
-const NAMES={USD:'دولار أمريكي',IQD:'دينار عراقي',SAR:'ريال سعودي',AED:'درهم إماراتي',KWD:'دينار كويتي',QAR:'ريال قطري',BHD:'دينار بحريني',OMR:'ريال عماني',JOD:'دينار أردني',EGP:'جنيه مصري',TRY:'ليرة تركية',EUR:'يورو',GBP:'جنيه إسترليني'};
-const TZ={'Asia/Baghdad':'IQD','Asia/Riyadh':'SAR','Asia/Dubai':'AED','Asia/Kuwait':'KWD','Asia/Qatar':'QAR','Asia/Bahrain':'BHD','Asia/Muscat':'OMR','Asia/Amman':'JOD','Africa/Cairo':'EGP','Europe/Istanbul':'TRY','Europe/London':'GBP'};
-const RG={IQ:'IQD',SA:'SAR',AE:'AED',KW:'KWD',QA:'QAR',BH:'BHD',OM:'OMR',JO:'JOD',EG:'EGP',TR:'TRY',GB:'GBP',US:'USD',DE:'EUR',FR:'EUR',NL:'EUR',IT:'EUR',ES:'EUR'};
+const NAMES={USD:'دولار أمريكي',IQD:'دينار عراقي',SAR:'ريال سعودي',AED:'درهم إماراتي',QAR:'ريال قطري',BHD:'دينار بحريني',OMR:'ريال عماني',JOD:'دينار أردني',EGP:'جنيه مصري',TRY:'ليرة تركية',EUR:'يورو',GBP:'جنيه إسترليني'};
+const TZ={'Asia/Baghdad':'IQD','Asia/Riyadh':'SAR','Asia/Dubai':'AED','Asia/Qatar':'QAR','Asia/Bahrain':'BHD','Asia/Muscat':'OMR','Asia/Amman':'JOD','Africa/Cairo':'EGP','Europe/Istanbul':'TRY','Europe/London':'GBP'};
+const RG={IQ:'IQD',SA:'SAR',AE:'AED',QA:'QAR',BH:'BHD',OM:'OMR',JO:'JOD',EG:'EGP',TR:'TRY',GB:'GBP',US:'USD',DE:'EUR',FR:'EUR',NL:'EUR',IT:'EUR',ES:'EUR'};
 let rates=FALLBACK,live=false;
 try{const c=JSON.parse(localStorage.getItem('bndn_fx')||'null');if(c&&Date.now()-c.t<12*36e5){rates=c.r;live=true}}catch(e){}
 if(!live)fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{if(j.result==='success'){rates=j.rates;live=true;localStorage.setItem('bndn_fx',JSON.stringify({t:Date.now(),r:j.rates}));render()}}).catch(()=>{});
 function detect(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
  if(TZ[tz])return TZ[tz];if(tz.startsWith('Europe/'))return 'EUR';
  const m=(navigator.language||'').match(/-([A-Z]{2})/);return (m&&RG[m[1]])||'USD'}
-function nice(v,c){let n;if(v>=10000)n=Math.round(v/250)*250;else if(v>=1000)n=Math.round(v/50)*50;else if(v>=100)n=Math.round(v);else if(['KWD','BHD','OMR','JOD'].includes(c))n=Math.round(v*10)/10;else n=Math.round(v);
+function nice(v,c){let n;if(v>=10000)n=Math.round(v/250)*250;else if(v>=1000)n=Math.round(v/50)*50;else if(v>=100)n=Math.round(v);else if(['BHD','OMR','JOD'].includes(c))n=Math.round(v*10)/10;else n=Math.round(v);
  return n.toLocaleString('en-US',{maximumFractionDigits:1})}
 const ov=document.createElement('div');ov.className='fxov';
 ov.innerHTML='<div class="fxsheet" role="dialog" aria-modal="true"><div class="grab"></div><h4 id="fxl"></h4><div class="fxamt" id="fxa"></div><div class="fxsub" id="fxs"></div><label for="fxc">اختاري عملة ثانية</label><select id="fxc">'+Object.keys(NAMES).map(k=>'<option value="'+k+'">'+NAMES[k]+' ('+k+')</option>').join('')+'</select><p class="fxnote">السعر تقريبي، والدفع يكون بالدولار</p><button class="fxclose" type="button">تمام</button></div>';
