@@ -47,9 +47,21 @@ main{position:relative;min-height:100vh;padding:72px 48px 72px;overflow:hidden}
 .orn{display:block;margin:30px auto 10px;width:120px;color:var(--accent);opacity:.6}
 h2{font-family:Amiri,"Times New Roman",serif;font-weight:400;font-size:28px;color:var(--accent);margin:0 0 2px;text-align:center}
 .hint{color:var(--soft);font-size:15px;margin:0 0 18px;text-align:center}
-.workshop{margin:0 0 28px}
-.workshop:last-child{margin-bottom:0}
-.ws-title{font-family:Amiri,"Times New Roman",serif;font-weight:400;font-size:24px;line-height:1.45;color:var(--accent);margin:0 0 14px;text-align:center}
+.ws-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px;padding:6px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.5);box-shadow:0 8px 24px rgba(20,0,5,.28),inset 0 1px 0 rgba(255,255,255,.42)}
+.ws-tab{appearance:none;-webkit-appearance:none;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;cursor:pointer;border-radius:16px;min-height:68px;padding:8px 10px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;line-height:1.3;transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s}
+.ws-tab-title{font-family:Amiri,"Times New Roman",serif;font-size:20px;font-weight:400}
+.ws-tab-count{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:400;color:var(--soft);background:rgba(248,237,229,.12);border:1px solid rgba(255,255,255,.28)}
+.ws-tab[aria-selected="true"]{background:linear-gradient(165deg,rgba(248,237,229,.96),rgba(243,214,204,.9));color:#591114;border-color:rgba(248,237,229,.98);box-shadow:0 6px 16px rgba(20,0,5,.22);text-shadow:none}
+.ws-tab[aria-selected="true"] .ws-tab-count{background:#591114;color:#f8ede5;border-color:#591114}
+.ws-tab:hover{border-color:rgba(255,255,255,.38)}
+.ws-tab[aria-selected="true"]:hover{border-color:rgba(248,237,229,.98)}
+.ws-tab:focus-visible{outline:2px solid #f8ede5;outline-offset:2px}
+.ws-tab:active{transform:translateY(1px)}
+.workshop{margin:0}
+.workshop[hidden]{display:none!important}
+.workshop.is-in{animation:wsIn .28s ease}
+@keyframes wsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.workshop.is-in{animation:none}.ws-tab{transition:none}}
 .sessions{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .ses{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.5);border-radius:18px;padding:16px 18px 14px;box-shadow:0 8px 24px rgba(20,0,5,.3),inset 0 1px 0 rgba(255,255,255,.45);color:#fff;text-shadow:0 1px 6px rgba(30,5,10,.35)}
 .ses-head{display:flex;align-items:center;gap:14px}
@@ -113,6 +125,9 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
   .gate{max-width:600px;margin-left:auto;margin-right:auto;padding:30px 34px 26px}
 
   .col{max-width:980px}
+  .ws-tabs{max-width:640px;margin-left:auto;margin-right:auto}
+  .ws-tab{min-height:74px}
+  .ws-tab-title{font-size:22px}
   .sessions{grid-template-columns:1fr 1fr;gap:20px}
   .hero{max-width:380px}
   main{padding-top:84px;padding-bottom:90px}
@@ -125,7 +140,9 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
   .glass-label h1{font-size:32px}
   .ses{padding:14px 14px 12px}
   .ses-t h3{font-size:23px}
-  .ws-title{font-size:22px}
+  .ws-tab{min-height:62px;padding:7px 6px 8px}
+  .ws-tab-title{font-size:17px}
+  .ws-tab-count{font-size:12px;min-height:22px;padding:0 8px}
   .ses .desc{font-size:15px}
   .num{width:42px;height:42px;font-size:22px}
   .btn{width:100%}
@@ -186,8 +203,18 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
 <h2 id="ses-h">تسجيلات الورشة</h2>
 <p class="hint">اضغطي على زر التشغيل، وتگدرين توقفين وترجعين بأي وقت.</p>
 
-<section class="workshop" aria-labelledby="ws-new-h">
-<h3 class="ws-title" id="ws-new-h">الورشة الجديدة (٢٤ شهر ١٢ · ٦ تسجيلات)</h3>
+<div class="ws-tabs" role="tablist" aria-label="اختاري الورشة">
+<button type="button" class="ws-tab" role="tab" id="tab-ws-1" aria-controls="ws-1" aria-selected="true" tabindex="0">
+<span class="ws-tab-title">ورشة ٢٤ شهر ١٢</span>
+<span class="ws-tab-count">٦ تسجيلات</span>
+</button>
+<button type="button" class="ws-tab" role="tab" id="tab-ws-2" aria-controls="ws-2" aria-selected="false" tabindex="-1">
+<span class="ws-tab-title">الورشة الأولى</span>
+<span class="ws-tab-count">٤ تسجيلات</span>
+</button>
+</div>
+
+<section class="workshop" id="ws-1" role="tabpanel" aria-labelledby="tab-ws-1">
 <ol class="sessions">
 <li class="ses">
   <div class="ses-head"><span class="num" aria-hidden="true">١</span><div class="ses-t"><h3>طاقة سنة ٢٠٢٧ والمرحلة الجاية</h3><span class="dur">الجزء الأول · ٠٣:٢٦</span></div></div>
@@ -240,8 +267,7 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
 </ol>
 </section>
 
-<section class="workshop" aria-labelledby="ws-old-h">
-<h3 class="ws-title" id="ws-old-h">الورشة الأولى (٤ تسجيلات)</h3>
+<section class="workshop" id="ws-2" role="tabpanel" aria-labelledby="tab-ws-2" hidden>
 <ol class="sessions">
 <li class="ses">
   <div class="ses-head"><span class="num" aria-hidden="true">١</span><div class="ses-t"><h3>النية</h3><span class="dur">الجزء الأول · ٣٠:٠٣</span></div></div>
@@ -301,6 +327,82 @@ html.gated .ses audio,html.gated .ses .dl,html.gated .ses .err{display:none}
     var s=a.querySelector('source');
     if(s)s.addEventListener('error',function(){a.closest('.ses').classList.add('failed')});
   });
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.ws-tab'));
+  var panels={
+    'ws-1': document.getElementById('ws-1'),
+    'ws-2': document.getElementById('ws-2')
+  };
+  if(!tabs.length||!panels['ws-1']||!panels['ws-2']) return;
+
+  function pausePanel(panel){
+    if(!panel) return;
+    [].slice.call(panel.querySelectorAll('audio')).forEach(function(a){
+      if(!a.paused) a.pause();
+    });
+  }
+
+  function idFromLocation(){
+    var hash=(location.hash||'').replace(/^#/,'');
+    if(hash==='ws-1'||hash==='ws-2') return hash;
+    var q='';
+    try{ q=new URLSearchParams(location.search).get('ws')||new URLSearchParams(location.search).get('tab')||''; }catch(e){}
+    if(q==='2'||q==='ws-2') return 'ws-2';
+    if(q==='1'||q==='ws-1') return 'ws-1';
+    return 'ws-1';
+  }
+
+  function show(id, opts){
+    opts=opts||{};
+    if(id!=='ws-1'&&id!=='ws-2') id='ws-1';
+    tabs.forEach(function(tab){
+      var on=tab.getAttribute('aria-controls')===id;
+      tab.setAttribute('aria-selected', on?'true':'false');
+      tab.tabIndex=on?0:-1;
+    });
+    Object.keys(panels).forEach(function(key){
+      var panel=panels[key];
+      var on=key===id;
+      if(!on){
+        pausePanel(panel);
+        panel.hidden=true;
+        panel.classList.remove('is-in');
+      }else{
+        panel.hidden=false;
+        if(!opts.silent){
+          panel.classList.remove('is-in');
+          void panel.offsetWidth;
+          panel.classList.add('is-in');
+        }
+      }
+    });
+    if(opts.updateHash){
+      try{ history.replaceState(null,'', '#'+id); }catch(e){ location.hash=id; }
+    }
+  }
+
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){
+      show(tab.getAttribute('aria-controls'), {updateHash:true});
+    });
+    tab.addEventListener('keydown', function(ev){
+      var next=i;
+      if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){
+        next=ev.key==='ArrowLeft'? (i+1)%tabs.length : (i-1+tabs.length)%tabs.length;
+      }else if(ev.key==='Home'){ next=0; }
+      else if(ev.key==='End'){ next=tabs.length-1; }
+      else return;
+      ev.preventDefault();
+      tabs[next].focus();
+      show(tabs[next].getAttribute('aria-controls'), {updateHash:true});
+    });
+  });
+
+  window.addEventListener('hashchange', function(){ show(idFromLocation()); });
+  show(idFromLocation(), {silent:true});
 })();
 </script>
 <script src="../account/config.js"></script>
